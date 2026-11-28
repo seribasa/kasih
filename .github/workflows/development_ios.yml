@@ -111,7 +111,7 @@ concurrency:
 jobs:
   ios:
     name: iOS (${{ matrix.gateway }}, ${{ inputs.artifact_type }}${{ inputs.upload_to_testflight && '+testflight' || '' }})
-    runs-on: macos-26
+    runs-on: macos-15
     environment: development
     timeout-minutes: 60
     strategy:
@@ -121,13 +121,13 @@ jobs:
     env:
       DEVELOPER_DIR: ${{ inputs.xcode_path != '' && inputs.xcode_path || '/Applications/Xcode_26.3.app/Contents/Developer' }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v4
         with:
           persist-credentials: false
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@v4
         with:
-          node-version: '26'
+          node-version: '22'
 
       - uses: subosito/flutter-action@v2
         with:
@@ -191,7 +191,7 @@ jobs:
 
       - name: Upload simulator APP
         if: inputs.artifact_type != 'ipa' && inputs.artifact_type != 'testflight'
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v4
         with:
           name: e-patient-${{ matrix.gateway }}-simulator-app-${{ github.run_id }}
           path: build/ios/artifacts/*.app.zip
@@ -236,7 +236,7 @@ jobs:
 
       - name: Upload signed IPA
         if: inputs.artifact_type != 'app'
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v4
         with:
           name: e-patient-${{ matrix.gateway }}-signed-ipa-${{ github.run_id }}
           path: ${{ steps.locate-ipa.outputs.ipa_path }}
