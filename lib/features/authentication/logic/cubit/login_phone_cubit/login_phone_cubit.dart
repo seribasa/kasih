@@ -64,6 +64,7 @@ class LoginPhoneCubit extends Cubit<LoginPhoneState> {
   }
 
   Future<void> sendOtp() async {
+    if (state.status.isInProgress) return;
     if (state.phone.isNotValid) {
       emit(
         state.copyWith(
@@ -96,6 +97,7 @@ class LoginPhoneCubit extends Cubit<LoginPhoneState> {
   }
 
   Future<void> verifyOtp() async {
+    if (state.status.isInProgress) return;
     if (state.otpCode.isNotValid) {
       emit(
         state.copyWith(
@@ -105,9 +107,18 @@ class LoginPhoneCubit extends Cubit<LoginPhoneState> {
       );
       return;
     }
+    final phone = state.verId;
+    if (phone == null || phone.isEmpty) {
+      emit(
+        state.copyWith(
+          status: FormzSubmissionStatus.failure,
+          errorMessage: 'Sesi OTP tidak valid',
+        ),
+      );
+      return;
+    }
     emit(state.copyWith(status: FormzSubmissionStatus.inProgress));
     try {
-      final phone = state.verId ?? _formattedPhoneNumber;
       await _authRepository.verifyPhoneOtp(
         phone: phone,
         token: state.otpCode.value.trim(),
@@ -131,8 +142,18 @@ class LoginPhoneCubit extends Cubit<LoginPhoneState> {
   }
 
   Future<void> resendOtp() async {
+    if (state.status.isInProgress) return;
+    final phone = state.verId;
+    if (phone == null || phone.isEmpty) {
+      emit(
+        state.copyWith(
+          status: FormzSubmissionStatus.failure,
+          errorMessage: 'Sesi OTP tidak valid',
+        ),
+      );
+      return;
+    }
     try {
-      final phone = state.verId ?? _formattedPhoneNumber;
       await _authRepository.resendPhoneOtp(phone: phone);
     } catch (e) {
       emit(
