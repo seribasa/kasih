@@ -102,9 +102,10 @@ jobs:
           upload-sarif: 'true'
 
       - name: Scan for Secrets (Gitleaks)
-        uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          GITLEAKS_VERSION="8.24.2"
+          curl -sSL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" | tar -xz -C /usr/local/bin gitleaks
+          gitleaks detect --source . --verbose --redact
 
       - name: Scan Dependencies (OSV)
         uses: google/osv-scanner-action/osv-scanner-action@v2.7.1
