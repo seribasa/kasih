@@ -63,11 +63,16 @@ class AuthRepository {
 
   Future<void> insertUserToDatabase({required UserProfile user}) async {
     try {
+      if (supabaseClient.auth.currentUser == null) {
+        throw Exception('User not authenticated');
+      }
+      if (user.email != null && user.email!.isNotEmpty) {
+        await supabaseClient.auth.updateUser(UserAttributes(email: user.email));
+      }
       final userId = supabaseClient.auth.currentUser?.id;
       if (userId == null) {
         throw Exception('User not authenticated');
       }
-      await supabaseClient.auth.updateUser(UserAttributes(email: user.email));
       final userResult = user.toSeribaseMap();
       return await supabaseClient
           .from(_tableName)

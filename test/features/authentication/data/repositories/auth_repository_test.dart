@@ -200,5 +200,27 @@ void main() {
 
       verifyNever(() => mockSupabase.from(any()));
     });
+
+    test('throws if session becomes null after updateUser', () async {
+      registerFallbackValue(UserAttributes());
+      final mockUser = MockUser();
+      var callCount = 0;
+      when(() => mockGoTrue.currentUser).thenAnswer((_) {
+        callCount++;
+        return callCount == 1 ? mockUser : null;
+      });
+      when(
+        () => mockGoTrue.updateUser(any()),
+      ).thenAnswer((_) async => UserResponse.fromJson({'user': null}));
+
+      await expectLater(
+        authRepository.insertUserToDatabase(
+          user: UserProfile(email: 'user@example.com'),
+        ),
+        throwsA(isA<Exception>()),
+      );
+
+      verifyNever(() => mockSupabase.from(any()));
+    });
   });
 }
