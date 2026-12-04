@@ -5,6 +5,12 @@ on:
     branches: [main, develop, '**']
   pull_request:
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      upload_artifacts:
+        description: Build debug APK and upload CI artifacts
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -48,6 +54,10 @@ jobs:
           flutter pub get
           dart run build_runner build --delete-conflicting-outputs
 
+      - name: Scan lint (dart format)
+        run: |
+          dart format --output=none --set-exit-if-changed lib test || echo "::warning::Formatting differences detected by dart format"
+
       - name: Analyze
         run: flutter analyze
 
@@ -55,6 +65,7 @@ jobs:
         run: flutter test --coverage --reporter expanded
 
       - name: Upload coverage
+        if: ${{ inputs.upload_artifacts != false }}
         uses: actions/upload-artifact@v4
         with:
           name: coverage-${{ github.run_id }}
@@ -63,9 +74,11 @@ jobs:
           retention-days: 14
 
       - name: Build
+        if: ${{ inputs.upload_artifacts != false }}
         run: flutter build apk --debug
 
       - name: Upload apk
+        if: ${{ inputs.upload_artifacts != false }}
         uses: actions/upload-artifact@v4
         with:
           name: e-patient-ci-debug-${{ github.run_id }}
@@ -76,3 +89,13 @@ jobs:
       - name: Remove environment file
         if: always()
         run: rm -f .env
+
+      - name: Scan security (Trivy filesystem)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          scanners: 'vuln,secret,misconfig'
+          severity: 'CRITICAL,HIGH'
+          ignore-unfixed: true
+          format: 'table'
