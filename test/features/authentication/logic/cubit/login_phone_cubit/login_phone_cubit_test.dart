@@ -276,6 +276,22 @@ void main() {
         ).called(1);
       },
     );
+
+    blocTest<LoginPhoneCubit, LoginPhoneState>(
+      'ignores sendOtp when already inProgress',
+      build: () => LoginPhoneCubit(authRepository),
+      seed:
+          () => LoginPhoneState(
+            phone: Phone.dirty(phone),
+            countryCode: CountryCode.dirty(countryCode),
+            status: FormzSubmissionStatus.inProgress,
+          ),
+      act: (cubit) => cubit.sendOtp(),
+      expect: () => <LoginPhoneState>[],
+      verify: (_) {
+        verifyZeroInteractions(authRepository);
+      },
+    );
   });
 
   group("verifyOtp", () {
@@ -336,6 +352,49 @@ void main() {
         ).called(1);
       },
     );
+
+    blocTest<LoginPhoneCubit, LoginPhoneState>(
+      'emits failure when verId is missing',
+      build: () => LoginPhoneCubit(authRepository),
+      seed:
+          () => LoginPhoneState(
+            phone: Phone.dirty(phone),
+            countryCode: CountryCode.dirty(countryCode),
+            otpCode: OTP.dirty(otp),
+          ),
+      act: (cubit) => cubit.verifyOtp(),
+      expect:
+          () => [
+            LoginPhoneState(
+              phone: Phone.dirty(phone),
+              countryCode: CountryCode.dirty(countryCode),
+              otpCode: OTP.dirty(otp),
+              status: FormzSubmissionStatus.failure,
+              errorMessage: 'Sesi OTP tidak valid',
+            ),
+          ],
+      verify: (_) {
+        verifyZeroInteractions(authRepository);
+      },
+    );
+
+    blocTest<LoginPhoneCubit, LoginPhoneState>(
+      'ignores verifyOtp when already inProgress',
+      build: () => LoginPhoneCubit(authRepository),
+      seed:
+          () => LoginPhoneState(
+            phone: Phone.dirty(phone),
+            countryCode: CountryCode.dirty(countryCode),
+            otpCode: OTP.dirty(otp),
+            verId: '+629999999999',
+            status: FormzSubmissionStatus.inProgress,
+          ),
+      act: (cubit) => cubit.verifyOtp(),
+      expect: () => <LoginPhoneState>[],
+      verify: (_) {
+        verifyZeroInteractions(authRepository);
+      },
+    );
   });
 
   group("resendOtp", () {
@@ -358,6 +417,29 @@ void main() {
         verify(
           authRepository.resendPhoneOtp(phone: '+628888888888'),
         ).called(1);
+      },
+    );
+
+    blocTest<LoginPhoneCubit, LoginPhoneState>(
+      'emits failure when verId is missing on resendOtp',
+      build: () => LoginPhoneCubit(authRepository),
+      seed:
+          () => LoginPhoneState(
+            phone: Phone.dirty(phone),
+            countryCode: CountryCode.dirty(countryCode),
+          ),
+      act: (cubit) => cubit.resendOtp(),
+      expect:
+          () => [
+            LoginPhoneState(
+              phone: Phone.dirty(phone),
+              countryCode: CountryCode.dirty(countryCode),
+              status: FormzSubmissionStatus.failure,
+              errorMessage: 'Sesi OTP tidak valid',
+            ),
+          ],
+      verify: (_) {
+        verifyZeroInteractions(authRepository);
       },
     );
   });

@@ -142,7 +142,9 @@ class _LoginButton extends StatelessWidget {
           ),
           loading: state.status.isInProgress,
           onPressed:
-              state.phone.isValid && state.countryCode.isValid
+              !state.status.isInProgress &&
+                      state.phone.isValid &&
+                      state.countryCode.isValid
                   ? () {
                     dismissKeyboard(context);
                     context.read<LoginPhoneCubit>().sendOtp();

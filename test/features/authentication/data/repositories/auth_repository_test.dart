@@ -4,6 +4,7 @@ import 'package:mock_supabase_http_client/mock_supabase_http_client.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:test/test.dart';
+import 'package:kasih/features/authentication/data/models/user_profile.dart';
 import 'package:kasih/features/authentication/data/repositories/auth_repository.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' as supabase;
 import 'package:flutter_test/flutter_test.dart' as flutter_test;
@@ -175,6 +176,29 @@ void main() {
       );
 
       verifyNever(() => mockSupabase.storage);
+    });
+  });
+
+  group('insertUserToDatabase', () {
+    late AuthRepository authRepository;
+    late MockSupabaseClient mockSupabase;
+    setUp(() {
+      mockSupabase = MockSupabaseClient();
+      authRepository = AuthRepository(sharedPreferences, mockSupabase);
+      when(() => mockSupabase.auth).thenReturn(mockGoTrue);
+    });
+
+    test('throws when currentUser is null without updating user or db', () async {
+      when(() => mockGoTrue.currentUser).thenReturn(null);
+
+      await expectLater(
+        authRepository.insertUserToDatabase(
+          user: UserProfile(email: 'user@example.com'),
+        ),
+        throwsA(isA<Exception>()),
+      );
+
+      verifyNever(() => mockSupabase.from(any()));
     });
   });
 }
