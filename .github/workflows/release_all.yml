@@ -119,6 +119,10 @@ jobs:
             core.setOutput('release_tag', tag);
 
   static_analysis:
+    permissions:
+      contents: read
+      security-events: write
+      pull-requests: write
     uses: ./.github/workflows/flutter_ci.yml
     with:
       upload_artifacts: false

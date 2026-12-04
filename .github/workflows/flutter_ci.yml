@@ -14,6 +14,8 @@ on:
 
 permissions:
   contents: read
+  security-events: write
+  pull-requests: write
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
@@ -28,6 +30,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Set up JDK 17
@@ -86,16 +89,29 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+      - name: Run Flutterscan (OWASP Mobile)
+        uses: scapia-oss/flutterscan@v1.0.0
+        with:
+          input_path: '.'
+
+      - name: Run Flutter Security Analyzer (MASVS SARIF)
+        uses: eCaleb/flutter-security-analyzer@main
+        with:
+          path: '.'
+          fail-on: 'high'
+          upload-sarif: 'true'
+
+      - name: Scan for Secrets (Gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Scan Dependencies (OSV)
+        uses: google/osv-scanner-action/osv-scanner-action@v1
+        with:
+          scan-args: |-
+            --lockfile=pubspec.lock
+
       - name: Remove environment file
         if: always()
         run: rm -f .env
-
-      - name: Scan security (Trivy filesystem)
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          scan-type: 'fs'
-          scan-ref: '.'
-          scanners: 'vuln,secret,misconfig'
-          severity: 'CRITICAL,HIGH'
-          ignore-unfixed: true
-          format: 'table'
