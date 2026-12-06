@@ -1,8 +1,8 @@
-import 'package:kasih/core/utils/constant.dart';
-import 'package:kasih/routers/route_paths/vaccination_route_paths.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:kasih/core/utils/constant.dart';
+import 'package:kasih/routers/route_paths/vaccination_route_paths.dart';
 
 class VaccinationScreen extends StatelessWidget {
   const VaccinationScreen({super.key});
@@ -20,7 +20,7 @@ class VaccinationScreen extends StatelessWidget {
         ),
       ),
       body: SizedBox.expand(
-        child: Container(
+        child: ColoredBox(
           color: Colors.black,
           child: Card(
             margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),

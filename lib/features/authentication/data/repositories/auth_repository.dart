@@ -1,14 +1,14 @@
 import 'dart:developer';
 import 'dart:io';
-import 'package:kasih/core/utils/oauth_redirect.dart';
-import 'package:flutter/foundation.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:injectable/injectable.dart';
+import 'package:kasih/core/utils/oauth_redirect.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' as supabase;
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../models/user_profile.dart';
 
@@ -115,7 +115,7 @@ class AuthRepository {
           .upload(
             id,
             file,
-            fileOptions: const FileOptions(cacheControl: '3600', upsert: true),
+            fileOptions: const FileOptions(upsert: true),
             retryAttempts: 3,
           );
       final fullPath = supabaseClient.storage.from('avatars').getPublicUrl(id);

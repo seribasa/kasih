@@ -1,6 +1,6 @@
+import 'package:equatable/equatable.dart';
 import 'package:kasih/core/extension.dart';
 import 'package:kasih/features/health_worker/data/models/clinic_model.dart';
-import 'package:equatable/equatable.dart';
 
 class HealthWorkerModel extends Equatable {
   final String? id;

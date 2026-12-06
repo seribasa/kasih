@@ -34,8 +34,6 @@ class NotificationService extends ChangeNotifier {
       channelName,
       importance: Importance.max,
       priority: Priority.high,
-      playSound: true,
-      enableVibration: true,
       enableLights: true,
       styleInformation: DefaultStyleInformation(true, true),
     );
@@ -95,7 +93,6 @@ class NotificationService extends ChangeNotifier {
       channelName,
       color: Colors.black,
       enableLights: true,
-      enableVibration: true,
       largeIcon: DrawableResourceAndroidBitmap("ic_launcher"),
       styleInformation: MediaStyleInformation(
         htmlFormatContent: true,
@@ -126,8 +123,6 @@ class NotificationService extends ChangeNotifier {
       channelId,
       channelName,
       enableLights: true,
-      playSound: true,
-      enableVibration: true,
     );
 
     final ios = DarwinNotificationDetails();

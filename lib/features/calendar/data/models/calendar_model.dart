@@ -1,8 +1,8 @@
 import 'dart:collection';
 
+import 'package:equatable/equatable.dart';
 import 'package:kasih/core/extension.dart';
 import 'package:kasih/features/calendar/data/models/hive_calendar_activity_model.dart';
-import 'package:equatable/equatable.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 class CalendarModel extends Equatable {
@@ -86,7 +86,7 @@ class CalendarModel extends Equatable {
   }
 
   static List<CalendarModel> vaccinationSchedules(
-    uid,
+    String? uid,
     DateTime tglLahir,
     String namaAnak,
   ) =>

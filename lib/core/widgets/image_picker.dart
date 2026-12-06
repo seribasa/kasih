@@ -29,8 +29,8 @@ class ModalPickerImage {
     return null;
   }
 
-  static void showPicker(BuildContext context, Function(File) callback) {
-    showModalBottomSheet(
+  static void showPicker(BuildContext context, void Function(File) callback) {
+    showModalBottomSheet<void>(
       context: context,
       builder: (BuildContext bc) {
         return SafeArea(

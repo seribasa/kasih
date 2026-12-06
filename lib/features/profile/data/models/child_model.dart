@@ -1,5 +1,5 @@
-import 'package:kasih/core/utils/datetime_extension.dart';
 import 'package:equatable/equatable.dart';
+import 'package:kasih/core/utils/datetime_extension.dart';
 
 class ChildModel extends Equatable {
   final String? id;

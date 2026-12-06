@@ -1,5 +1,5 @@
-import 'package:kasih/core/models/pagination_model.dart';
 import 'package:injectable/injectable.dart';
+import 'package:kasih/core/models/pagination_model.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../health_worker/data/models/clinic_model.dart';
@@ -34,7 +34,7 @@ class ClinicRepository {
 
       final data = fetch.data;
       final result = BasePagination<ClinicModel>(
-        data: data['data'].map<ClinicModel>((e) {
+        data: data['data'].map<ClinicModel>((dynamic e) {
           return ClinicModel.fromSeribase(e);
         }).toList(),
         metadata: MetadataPaginationModel.fromMap(data['metadata']),

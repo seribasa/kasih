@@ -1,7 +1,7 @@
-import 'package:kasih/features/profile/data/models/child_model.dart';
-import 'package:kasih/routers/route_paths/profile_route_paths.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:kasih/features/profile/data/models/child_model.dart';
+import 'package:kasih/routers/route_paths/profile_route_paths.dart';
 
 import '../features/profile/logic/blocs/childBloc/child_profile_bloc.dart';
 import '../features/profile/presentation/screens/child_profile_screen.dart';

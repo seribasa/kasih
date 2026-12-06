@@ -1,16 +1,16 @@
-import 'package:kasih/core/widgets/error.dart';
-import 'package:kasih/features/health_worker/data/models/health_worker_model.dart';
-import 'package:kasih/features/health_worker/logic/blocs/healthWorkerBloc/health_worker_bloc.dart';
-import 'package:kasih/features/profile/data/models/child_model.dart';
-import 'package:kasih/core/widgets/search_bar.dart';
-import 'package:kasih/injection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
+import 'package:kasih/core/widgets/error.dart';
+import 'package:kasih/core/widgets/search_bar.dart';
+import 'package:kasih/features/health_worker/data/models/health_worker_model.dart';
+import 'package:kasih/features/health_worker/logic/blocs/healthWorkerBloc/health_worker_bloc.dart';
+import 'package:kasih/features/profile/data/models/child_model.dart';
+import 'package:kasih/injection.dart';
 
 class ChooseHealthWorkerScreen extends StatelessWidget {
   final ChildModel child;
-  final Function(HealthWorkerModel)? onSelected;
+  final void Function(HealthWorkerModel)? onSelected;
 
   const ChooseHealthWorkerScreen({
     super.key,
@@ -29,7 +29,7 @@ class ChooseHealthWorkerScreen extends StatelessWidget {
 
 class _ChooseHealthWorkerScaffold extends StatefulWidget {
   final ChildModel child;
-  final Function(HealthWorkerModel)? onSelected;
+  final void Function(HealthWorkerModel)? onSelected;
 
   const _ChooseHealthWorkerScaffold({required this.child, this.onSelected});
 
@@ -183,7 +183,7 @@ class _ChooseHealthWorkerScaffoldState
 
 class _ListTileHealthWorker extends StatelessWidget {
   final HealthWorkerModel healthWorker;
-  final Function(HealthWorkerModel)? onSelected;
+  final void Function(HealthWorkerModel)? onSelected;
 
   const _ListTileHealthWorker({required this.healthWorker, this.onSelected});
 

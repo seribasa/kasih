@@ -1,7 +1,7 @@
-import 'package:kasih/routers/route_paths/profile_route_paths.dart';
-import 'package:kasih/routers/route_paths/root_route_paths.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:kasih/routers/route_paths/profile_route_paths.dart';
+import 'package:kasih/routers/route_paths/root_route_paths.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -22,7 +22,7 @@ class _HomeScreenState extends State<HomeScreen> {
         title: Text('Utama', style: TextStyle(fontWeight: FontWeight.w700)),
         centerTitle: true,
       ),
-      body: Container(
+      body: ColoredBox(
         color: Colors.black,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),

@@ -1,17 +1,18 @@
 import 'package:country_code_picker/country_code_picker.dart';
-import 'package:kasih/core/utils/constant.dart';
-import 'package:kasih/features/authentication/presentation/screens/auth/otp_screen.dart';
-import 'package:kasih/core/widgets/snackbar_custom.dart';
-import 'package:kasih/routers/route_paths/auth_route_paths.dart';
-import 'package:kasih/core/utils/string_extension.dart';
-import 'package:go_router/go_router.dart';
-import '../../../../core/widgets/button_custom.dart';
-import '../../../../core/widgets/text_form_custom.dart';
-import '../../../../core/utils/dismiss_keyboard.dart';
-import '../../logic/cubit/login_phone_cubit/login_phone_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
+import 'package:go_router/go_router.dart';
+import 'package:kasih/core/utils/constant.dart';
+import 'package:kasih/core/utils/string_extension.dart';
+import 'package:kasih/core/widgets/snackbar_custom.dart';
+import 'package:kasih/features/authentication/presentation/screens/auth/otp_screen.dart';
+import 'package:kasih/routers/route_paths/auth_route_paths.dart';
+
+import '../../../../core/utils/dismiss_keyboard.dart';
+import '../../../../core/widgets/button_custom.dart';
+import '../../../../core/widgets/text_form_custom.dart';
+import '../../logic/cubit/login_phone_cubit/login_phone_cubit.dart';
 
 class LoginPhoneForm extends StatelessWidget {
   const LoginPhoneForm({super.key});
@@ -97,9 +98,6 @@ class _PhoneInput extends StatelessWidget {
                           .read<LoginPhoneCubit>()
                           .countryCodeChanged(countryCode.dialCode.orEmpty),
                   initialSelection: 'ID',
-                  showCountryOnly: false,
-                  showOnlyCountryWhenClosed: false,
-                  alignLeft: false,
                 ),
                 Expanded(
                   child: TextFormCustom(

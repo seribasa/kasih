@@ -1,6 +1,6 @@
-import 'package:kasih/features/healthy_book/data/models/checkup_model.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:kasih/features/healthy_book/data/models/checkup_model.dart';
 
 class TabBarVaccineScreen extends StatelessWidget {
   final List<CheckupModel>? checkup;
@@ -13,7 +13,6 @@ class TabBarVaccineScreen extends StatelessWidget {
       return Center(child: Text('Belum ada data'));
     }
     return SingleChildScrollView(
-      scrollDirection: Axis.vertical,
       child: Padding(
         padding: const EdgeInsets.all(20.0),
         child: DataTable(

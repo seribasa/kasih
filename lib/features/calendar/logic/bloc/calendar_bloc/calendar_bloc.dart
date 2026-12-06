@@ -2,12 +2,12 @@ import 'dart:collection';
 import 'dart:developer';
 
 import 'package:bloc/bloc.dart';
-import 'package:kasih/features/calendar/data/models/calendar_model.dart';
-import 'package:kasih/core/utils/datetime_extension.dart';
-import 'package:kasih/core/utils/string_extension.dart';
 import 'package:equatable/equatable.dart';
 import 'package:formz/formz.dart';
 import 'package:injectable/injectable.dart';
+import 'package:kasih/core/utils/datetime_extension.dart';
+import 'package:kasih/core/utils/string_extension.dart';
+import 'package:kasih/features/calendar/data/models/calendar_model.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 import '../../../../../core/extension.dart';
@@ -15,7 +15,6 @@ import '../../../../../services/notifications.dart';
 import '../../../data/repositories/calendar_repository.dart';
 
 part 'calendar_event.dart';
-
 part 'calendar_state.dart';
 
 @injectable
@@ -113,7 +112,6 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
       emit(
         state.copyWith(
           statusAddEvent: FormzSubmissionStatus.initial,
-          dateTimeForm: null,
           activityForm: emptyString,
         ),
       );
@@ -154,7 +152,6 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
       emit(
         state.copyWith(
           statusUpdateEvent: FormzSubmissionStatus.initial,
-          dateTimeForm: null,
           activityForm: emptyString,
         ),
       );
@@ -187,7 +184,6 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
       emit(
         state.copyWith(
           statusDeleteEvent: FormzSubmissionStatus.initial,
-          dateTimeForm: null,
           activityForm: emptyString,
         ),
       );

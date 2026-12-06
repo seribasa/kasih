@@ -30,11 +30,11 @@ class ChildProfileBloc extends Bloc<ChildProfileEvent, ChildProfileState> {
     on<UpdateProfilePhotoEvent>(_onUpdateAvatarEvent);
   }
 
-  void _onInitialEvent(OnInitialEvent event, Emitter emit) {
+  void _onInitialEvent(OnInitialEvent event, Emitter<ChildProfileState> emit) {
     emit(state.copyWith(child: event.child));
   }
 
-  Future<void> _onGetChildrenEvent(OnGetChildrenEvent event, Emitter emit) async {
+  Future<void> _onGetChildrenEvent(OnGetChildrenEvent event, Emitter<ChildProfileState> emit) async {
     emit(state.copyWith(statusGetChildren: FormzSubmissionStatus.inProgress));
     try {
       final children = await _childRepository.getAllChildren();
@@ -54,13 +54,13 @@ class ChildProfileBloc extends Bloc<ChildProfileEvent, ChildProfileState> {
     }
   }
 
-  void _onChangeNameEvent(OnChangeNameEvent event, Emitter emit) {
+  void _onChangeNameEvent(OnChangeNameEvent event, Emitter<ChildProfileState> emit) {
     emit(state.copyWith(child: state.child?.copyWith(nama: event.name)));
   }
 
   void _onChangeIdentityNumberEvent(
     OnChangeIdentityNumberEvent event,
-    Emitter emit,
+    Emitter<ChildProfileState> emit,
   ) {
     emit(
       state.copyWith(child: state.child?.copyWith(nik: event.identityNumber)),
@@ -69,7 +69,7 @@ class ChildProfileBloc extends Bloc<ChildProfileEvent, ChildProfileState> {
 
   void _onChangePlaceOfBirthEvent(
     OnChangePlaceOfBirthEvent event,
-    Emitter emit,
+    Emitter<ChildProfileState> emit,
   ) {
     emit(
       state.copyWith(
@@ -78,7 +78,7 @@ class ChildProfileBloc extends Bloc<ChildProfileEvent, ChildProfileState> {
     );
   }
 
-  void _onChangeDateOfBirthEvent(OnChangeDateOfBirthEvent event, Emitter emit) {
+  void _onChangeDateOfBirthEvent(OnChangeDateOfBirthEvent event, Emitter<ChildProfileState> emit) {
     emit(
       state.copyWith(
         child: state.child?.copyWith(tanggalLahir: event.dateOfBirth),
@@ -86,19 +86,19 @@ class ChildProfileBloc extends Bloc<ChildProfileEvent, ChildProfileState> {
     );
   }
 
-  void _onChangeGenderEvent(OnChangeGenderEvent event, Emitter emit) {
+  void _onChangeGenderEvent(OnChangeGenderEvent event, Emitter<ChildProfileState> emit) {
     emit(
       state.copyWith(child: state.child?.copyWith(jenisKelamin: event.gender)),
     );
   }
 
-  void _onChangeBloodTypeEvent(OnChangeBloodTypeEvent event, Emitter emit) {
+  void _onChangeBloodTypeEvent(OnChangeBloodTypeEvent event, Emitter<ChildProfileState> emit) {
     emit(
       state.copyWith(child: state.child?.copyWith(golDarah: event.bloodType)),
     );
   }
 
-  Future<void> _onUpdateChildEvent(UpdateProfileEvent event, Emitter emit) async {
+  Future<void> _onUpdateChildEvent(UpdateProfileEvent event, Emitter<ChildProfileState> emit) async {
     emit(state.copyWith(statusUpdate: FormzSubmissionStatus.inProgress));
     try {
       if (state.child == null) {
@@ -118,7 +118,6 @@ class ChildProfileBloc extends Bloc<ChildProfileEvent, ChildProfileState> {
       emit(state.copyWith(statusUpdate: FormzSubmissionStatus.success));
       emit(
         state.copyWith(
-          child: null,
           statusUpdate: FormzSubmissionStatus.initial,
         ),
       );
@@ -141,7 +140,7 @@ class ChildProfileBloc extends Bloc<ChildProfileEvent, ChildProfileState> {
     }
   }
 
-  Future<void> _onCreateChildEvent(CreateProfileEvent event, Emitter emit) async {
+  Future<void> _onCreateChildEvent(CreateProfileEvent event, Emitter<ChildProfileState> emit) async {
     emit(state.copyWith(statusCreate: FormzSubmissionStatus.inProgress));
     try {
       if (state.child == null) {
@@ -161,7 +160,6 @@ class ChildProfileBloc extends Bloc<ChildProfileEvent, ChildProfileState> {
       emit(
         state.copyWith(
           statusCreate: FormzSubmissionStatus.success,
-          child: null,
         ),
       );
       emit(state.copyWith(statusCreate: FormzSubmissionStatus.initial));
@@ -184,7 +182,7 @@ class ChildProfileBloc extends Bloc<ChildProfileEvent, ChildProfileState> {
     }
   }
 
-  Future<void> _onUpdateAvatarEvent(UpdateProfilePhotoEvent event, Emitter emit) async {
+  Future<void> _onUpdateAvatarEvent(UpdateProfilePhotoEvent event, Emitter<ChildProfileState> emit) async {
     emit(state.copyWith(statusUpdateAvatar: FormzSubmissionStatus.inProgress));
     try {
       final url = await _childRepository.updateChildAvatar(

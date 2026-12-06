@@ -1,10 +1,11 @@
 import 'dart:io';
-import 'package:kasih/core/utils/constant.dart';
-import 'package:kasih/features/authentication/logic/bloc/authentication_bloc/authentication_bloc.dart';
-import 'package:kasih/injection.dart';
-import 'package:kasih/features/onboarding/data/models/onboarding.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kasih/core/utils/constant.dart';
+import 'package:kasih/features/authentication/logic/bloc/authentication_bloc/authentication_bloc.dart';
+import 'package:kasih/features/onboarding/data/models/onboarding.dart';
+import 'package:kasih/injection.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class OnboardScreen extends StatefulWidget {
@@ -48,7 +49,7 @@ class _OnboardScreenState extends State<OnboardScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return DecoratedBox(
       decoration: const BoxDecoration(color: Colors.white),
       child: Scaffold(
         backgroundColor: Colors.white,
@@ -149,8 +150,6 @@ class ButtonStart extends StatelessWidget {
             ),
           ],
           gradient: LinearGradient(
-            begin: Alignment.centerLeft,
-            end: Alignment.centerRight,
             colors: [
               Theme.of(context).colorScheme.secondary,
               Theme.of(context).primaryColor,

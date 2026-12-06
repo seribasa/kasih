@@ -1,12 +1,11 @@
 import 'package:bloc_test/bloc_test.dart';
-import 'package:kasih/core/extension.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:formz/formz.dart';
+import 'package:kasih/core/utils/string_extension.dart';
 import 'package:kasih/features/calendar/data/models/calendar_model.dart';
 import 'package:kasih/features/calendar/data/repositories/calendar_repository.dart';
 import 'package:kasih/features/calendar/logic/bloc/calendar_bloc/calendar_bloc.dart';
 import 'package:kasih/services/notifications.dart';
-import 'package:kasih/core/utils/string_extension.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:formz/formz.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:table_calendar/table_calendar.dart';
@@ -27,7 +26,7 @@ void main() {
     blocTest<CalendarBloc, CalendarState>(
       'emits [] when nothing is added',
       build: () => CalendarBloc(notificationService, calendarRepository),
-      expect: () => [],
+      expect: () => <CalendarState>[],
     );
   });
 
@@ -81,7 +80,7 @@ void main() {
       expect: () => [
         CalendarState(status: FormzSubmissionStatus.inProgress),
         CalendarState(status: FormzSubmissionStatus.failure),
-        CalendarState(status: FormzSubmissionStatus.initial),
+        CalendarState(),
       ],
     );
   });
@@ -162,9 +161,6 @@ void main() {
           groupedEvents: [event].groupEventsByDate(),
         ),
         CalendarState(
-          statusAddEvent: FormzSubmissionStatus.initial,
-          dateTimeForm: null,
-          activityForm: emptyString,
           events: [event],
           groupedEvents: [event].groupEventsByDate(),
         ),
@@ -191,7 +187,7 @@ void main() {
       expect: () => [
         CalendarState(statusAddEvent: FormzSubmissionStatus.inProgress),
         CalendarState(statusAddEvent: FormzSubmissionStatus.failure),
-        CalendarState(statusAddEvent: FormzSubmissionStatus.initial),
+        CalendarState(),
       ],
     );
 
@@ -216,7 +212,7 @@ void main() {
       expect: () => [
         CalendarState(statusAddEvent: FormzSubmissionStatus.inProgress),
         CalendarState(statusAddEvent: FormzSubmissionStatus.failure),
-        CalendarState(statusAddEvent: FormzSubmissionStatus.initial),
+        CalendarState(),
       ],
     );
   });
@@ -251,9 +247,6 @@ void main() {
           groupedEvents: [event].groupEventsByDate(),
         ),
         CalendarState(
-          statusUpdateEvent: FormzSubmissionStatus.initial,
-          dateTimeForm: null,
-          activityForm: emptyString,
           events: [event],
           groupedEvents: [event].groupEventsByDate(),
         ),
@@ -280,7 +273,7 @@ void main() {
       expect: () => [
         CalendarState(statusUpdateEvent: FormzSubmissionStatus.inProgress),
         CalendarState(statusUpdateEvent: FormzSubmissionStatus.failure),
-        CalendarState(statusUpdateEvent: FormzSubmissionStatus.initial),
+        CalendarState(),
       ],
     );
 
@@ -307,7 +300,7 @@ void main() {
       expect: () => [
         CalendarState(statusUpdateEvent: FormzSubmissionStatus.inProgress),
         CalendarState(statusUpdateEvent: FormzSubmissionStatus.failure),
-        CalendarState(statusUpdateEvent: FormzSubmissionStatus.initial),
+        CalendarState(),
       ],
     );
   });
@@ -350,9 +343,6 @@ void main() {
           groupedEvents: <CalendarModel>[].groupEventsByDate(),
         ),
         CalendarState(
-          statusDeleteEvent: FormzSubmissionStatus.initial,
-          dateTimeForm: null,
-          activityForm: emptyString,
           events: [],
           groupedEvents: <CalendarModel>[].groupEventsByDate(),
         ),
@@ -415,9 +405,6 @@ void main() {
           groupedEvents: <CalendarModel>[mockEvent1].groupEventsByDate(),
         ),
         CalendarState(
-          statusDeleteEvent: FormzSubmissionStatus.initial,
-          dateTimeForm: null,
-          activityForm: emptyString,
           events: <CalendarModel>[mockEvent1],
           groupedEvents: <CalendarModel>[mockEvent1].groupEventsByDate(),
         ),
@@ -443,7 +430,7 @@ void main() {
       expect: () => [
         CalendarState(statusDeleteEvent: FormzSubmissionStatus.inProgress),
         CalendarState(statusDeleteEvent: FormzSubmissionStatus.failure),
-        CalendarState(statusDeleteEvent: FormzSubmissionStatus.initial),
+        CalendarState(),
       ],
     );
 
@@ -470,7 +457,7 @@ void main() {
       expect: () => [
         CalendarState(statusDeleteEvent: FormzSubmissionStatus.inProgress),
         CalendarState(statusDeleteEvent: FormzSubmissionStatus.failure),
-        CalendarState(statusDeleteEvent: FormzSubmissionStatus.initial),
+        CalendarState(),
       ],
     );
   });

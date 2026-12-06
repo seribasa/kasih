@@ -1,12 +1,12 @@
 import 'package:bloc_test/bloc_test.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:formz/formz.dart';
 import 'package:kasih/features/authentication/data/models/email.dart';
 import 'package:kasih/features/authentication/data/models/password.dart';
 import 'package:kasih/features/authentication/data/repositories/auth_repository.dart';
-import 'package:formz/formz.dart';
+import 'package:kasih/features/authentication/logic/cubit/login_cubit/login_cubit.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:kasih/features/authentication/logic/cubit/login_cubit/login_cubit.dart';
 
 @GenerateMocks([AuthRepository])
 import 'login_cubit_test.mocks.dart';
@@ -69,7 +69,7 @@ void main() {
       build: () => LoginCubit(authRepository),
       seed: () => LoginState(isShowPassword: true),
       act: (cubit) => cubit.showHidePassword(),
-      expect: () => [LoginState(isShowPassword: false)],
+      expect: () => [LoginState()],
     );
   });
   group('logInWithSeribaseOauth', () {

@@ -1,18 +1,18 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:formz/formz.dart';
+import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:kasih/core/utils/constant.dart';
+import 'package:kasih/core/widgets/button_custom.dart';
+import 'package:kasih/core/widgets/snackbar_custom.dart';
 import 'package:kasih/features/authentication/logic/bloc/authentication_bloc/authentication_bloc.dart';
 import 'package:kasih/features/health_worker/data/models/health_worker_model.dart';
 import 'package:kasih/features/profile/data/models/child_model.dart';
 import 'package:kasih/features/vaccination/data/models/appointment_model.dart';
 import 'package:kasih/features/vaccination/logic/blocs/appointmentBloc/appointment_bloc.dart';
 import 'package:kasih/injection.dart';
-import 'package:kasih/core/widgets/button_custom.dart';
-import 'package:kasih/core/widgets/snackbar_custom.dart';
 import 'package:kasih/routers/route_paths/vaccination_route_paths.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:formz/formz.dart';
-import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 
 import '../../../../core/widgets/picker.dart';
 
@@ -119,7 +119,7 @@ class _VaccinationRegisterScaffoldState
         body: BlocBuilder<AppointmentBloc, AppointmentState>(
           builder: (context, state) {
             return SizedBox.expand(
-              child: Container(
+              child: ColoredBox(
                 color: Colors.black,
                 child: Card(
                   margin: const EdgeInsets.symmetric(
@@ -170,13 +170,11 @@ class _VaccinationRegisterScaffoldState
                               labelText: 'Tanggal',
                               enabledBorder: OutlineInputBorder(
                                 borderSide: BorderSide(
-                                  color: Colors.black,
                                   width: 2.0,
                                 ),
                               ),
                               border: OutlineInputBorder(
                                 borderSide: BorderSide(
-                                  color: Colors.black,
                                   width: 2.0,
                                 ),
                               ),
@@ -290,13 +288,11 @@ class _VaccinationRegisterScaffoldState
                               floatingLabelBehavior: FloatingLabelBehavior.auto,
                               enabledBorder: OutlineInputBorder(
                                 borderSide: BorderSide(
-                                  color: Colors.black,
                                   width: 2.0,
                                 ),
                               ),
                               border: OutlineInputBorder(
                                 borderSide: BorderSide(
-                                  color: Colors.black,
                                   width: 2.0,
                                 ),
                               ),

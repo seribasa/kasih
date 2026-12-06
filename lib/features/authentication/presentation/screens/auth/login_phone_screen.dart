@@ -1,11 +1,11 @@
-import 'package:kasih/injection.dart';
-
-import '../../../logic/cubit/login_phone_cubit/login_phone_cubit.dart';
-import '../../widgets/login_phone_form.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kasih/injection.dart';
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
+
+import '../../../logic/cubit/login_phone_cubit/login_phone_cubit.dart';
+import '../../widgets/login_phone_form.dart';
 
 class LoginPhoneScreen extends StatelessWidget {
   const LoginPhoneScreen({super.key});

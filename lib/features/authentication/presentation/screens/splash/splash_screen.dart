@@ -1,5 +1,5 @@
-import 'package:kasih/core/widgets/snackbar_custom.dart';
 import 'package:flutter/material.dart';
+import 'package:kasih/core/widgets/snackbar_custom.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class SplashScreen extends StatefulWidget {

@@ -1,9 +1,17 @@
 # Configures the Dart static analyzer for errors, warnings, and lints.
 # Baseline matches seribasa/e-nakes (`package:flutter_lints/flutter.yaml`)
-# with targeted async, resource-cleanup, and type-safety rules.
+# with strict type safety, async/resource-cleanup, and Flutter best-practice rules.
 include: package:flutter_lints/flutter.yaml
 
 analyzer:
+  language:
+    strict-inference: true
+    strict-raw-types: true
+  errors:
+    unawaited_futures: error
+    cancel_subscriptions: error
+    close_sinks: error
+    use_build_context_synchronously: error
   exclude:
     - '**/*.g.dart'
     - '**/*.mocks.dart'
@@ -18,15 +26,23 @@ linter:
     cancel_subscriptions: true
     close_sinks: true
     avoid_void_async: true
+    avoid_slow_async_io: true
     unnecessary_await_in_return: true
 
     # Type & runtime safety
     always_declare_return_types: true
     avoid_type_to_string: true
 
-    # Maintainability & hygiene
+    # Flutter widget & performance hygiene
+    use_colored_box: true
+    use_decorated_box: true
+    avoid_redundant_argument_values: true
+
+    # Maintainability & formatting hygiene
     avoid_print: true
     prefer_final_fields: true
     prefer_final_locals: true
+    directives_ordering: true
+    require_trailing_commas: true
     constant_identifier_names: false
     depend_on_referenced_packages: false

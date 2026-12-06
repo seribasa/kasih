@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:kasih/features/profile/data/models/child_model.dart';
 import 'package:injectable/injectable.dart';
+import 'package:kasih/features/profile/data/models/child_model.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 @injectable
@@ -70,7 +70,7 @@ class ChildRepository {
       await supabaseClient.storage.from('avatars').upload(
             id,
             file,
-            fileOptions: const FileOptions(cacheControl: '3600', upsert: true),
+            fileOptions: const FileOptions(upsert: true),
             retryAttempts: 3,
           );
       final fullPath =
@@ -100,7 +100,7 @@ class ChildRepository {
           .from(_tableName)
           .update({'avatar_url': url})
           .eq('id', id)
-          .catchError((e) {
+          .catchError((Object e) {
             _deleteImage(id);
             throw e;
           });

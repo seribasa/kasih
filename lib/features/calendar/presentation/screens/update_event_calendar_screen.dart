@@ -1,19 +1,19 @@
-import 'package:kasih/core/extension.dart';
-import 'package:kasih/core/widgets/top_app_bar.dart';
-import 'package:kasih/core/widgets/snackbar_custom.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
 import 'package:go_router/go_router.dart';
+import 'package:kasih/core/extension.dart';
+import 'package:kasih/core/widgets/snackbar_custom.dart';
+import 'package:kasih/core/widgets/top_app_bar.dart';
 
 import '../../../../core/utils/constant.dart';
+import '../../../../core/utils/dismiss_keyboard.dart';
 import '../../../../core/utils/themes/padding_constant.dart';
+import '../../../../core/widgets/button_custom.dart';
 import '../../../../core/widgets/picker.dart';
 import '../../../../core/widgets/spacer.dart';
 import '../../../../core/widgets/text.dart';
-import '../../../../core/widgets/button_custom.dart';
 import '../../../../core/widgets/text_form_custom.dart';
-import '../../../../core/utils/dismiss_keyboard.dart';
 import '../../data/models/calendar_model.dart';
 import '../../logic/bloc/calendar_bloc/calendar_bloc.dart';
 
@@ -85,7 +85,7 @@ class UpdateEventCalendar extends StatelessWidget {
                     hintText: state.dateTimeForm == null
                         ? event.date?.formattedDate()
                         : state.dateTimeForm.formattedDate(),
-                    validator: (value) {
+                    validator: (dynamic value) {
                       if (value == null || value.isEmpty) {
                         return 'Tanggal tidak boleh kosong';
                       }
@@ -99,7 +99,7 @@ class UpdateEventCalendar extends StatelessWidget {
                 initialValue: event.activity,
                 label: 'Aktivitas',
                 hintText: 'Masukkan aktivitas',
-                validator: (value) {
+                validator: (dynamic value) {
                   if (value == null || value.isEmpty) {
                     return 'Aktivitas tidak boleh kosong';
                   }

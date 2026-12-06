@@ -2,13 +2,15 @@ import 'dart:async';
 import 'dart:developer';
 
 import 'package:bloc/bloc.dart';
-import 'package:kasih/features/splash/data/repositories/splash_repository.dart';
+import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
+import 'package:kasih/features/splash/data/repositories/splash_repository.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+
 import '../../../data/models/user_profile.dart';
 import '../../../data/repositories/auth_repository.dart';
-import 'package:equatable/equatable.dart';
+
 part 'authentication_event.dart';
 part 'authentication_state.dart';
 
@@ -100,7 +102,7 @@ class AuthenticationBloc
     final isSeenOnboarding = await splashRepository.isSeen();
     await authRepository.signOut().then((_) {
       emit(Unauthenticated(isSeenOnboarding: isSeenOnboarding));
-    }).catchError((error) {
+    }).catchError((Object error) {
       log(error.toString(), name: 'Error LoggedOut');
       emit(
         const AuthenticationError(

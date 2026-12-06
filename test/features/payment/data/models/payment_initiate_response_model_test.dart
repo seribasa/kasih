@@ -1,5 +1,5 @@
-import 'package:kasih/features/payment/data/models/payment_initiate_response_model.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kasih/features/payment/data/models/payment_initiate_response_model.dart';
 
 void main() {
   group('PaymentInitiateResponseModel', () {
@@ -51,7 +51,7 @@ void main() {
     test('should handle null values correctly', () {
       // arrange
       final nullModel = PaymentInitiateResponseModel();
-      final nullMap = {};
+      final nullMap = <String, dynamic>{};
 
       // act
       final result = nullModel.toSeribase();

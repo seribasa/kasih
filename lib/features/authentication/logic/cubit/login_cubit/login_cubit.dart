@@ -1,10 +1,11 @@
 import 'package:bloc/bloc.dart';
+import 'package:equatable/equatable.dart';
+import 'package:formz/formz.dart';
 import 'package:injectable/injectable.dart';
+
 import '../../../data/models/email.dart';
 import '../../../data/models/password.dart';
 import '../../../data/repositories/auth_repository.dart';
-import 'package:equatable/equatable.dart';
-import 'package:formz/formz.dart';
 
 part 'login_state.dart';
 

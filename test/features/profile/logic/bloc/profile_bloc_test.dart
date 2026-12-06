@@ -1,14 +1,14 @@
 import 'dart:io';
 
 import 'package:bloc_test/bloc_test.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:formz/formz.dart';
 import 'package:kasih/core/utils/list_constant.dart';
 import 'package:kasih/features/authentication/data/models/user_profile.dart';
 import 'package:kasih/features/authentication/data/repositories/auth_repository.dart';
 import 'package:kasih/features/profile/logic/blocs/parentBloc/profile_bloc.dart';
-import 'package:formz/formz.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
-import 'package:flutter_test/flutter_test.dart';
 
 import 'profile_bloc_test.mocks.dart';
 
@@ -16,7 +16,7 @@ import 'profile_bloc_test.mocks.dart';
 void main() {
   const momName = 'momName';
   const placeOfBirth = 'placeOfBirth';
-  final dateOfBirth = DateTime(2021, 1, 1);
+  final dateOfBirth = DateTime(2021);
   const identityNumber = '1111111111111111';
   const familyCardNumber = '2222222222222222';
   final job = ListConstant.JOB[0];
@@ -39,8 +39,7 @@ void main() {
     });
 
     final ProfileState initialState = ProfileState(
-      statusGet: FormzSubmissionStatus.initial,
-      statusUpdate: FormzSubmissionStatus.initial,
+      
     );
 
     blocTest<ProfileBloc, ProfileState>(

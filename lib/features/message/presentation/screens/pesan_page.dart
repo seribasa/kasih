@@ -24,7 +24,7 @@ class _PesanPageState extends State<PesanPage> {
         ),
       ),
       body: SizedBox.expand(
-        child: Container(
+        child: ColoredBox(
           color: Colors.black,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),

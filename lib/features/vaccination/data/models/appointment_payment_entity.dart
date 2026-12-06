@@ -1,6 +1,6 @@
+import 'package:equatable/equatable.dart';
 import 'package:kasih/features/payment/data/models/order_model.dart';
 import 'package:kasih/features/vaccination/data/models/appointment_model.dart';
-import 'package:equatable/equatable.dart';
 
 class AppointmentOrderEntity extends Equatable {
   final AppointmentModel? appointment;

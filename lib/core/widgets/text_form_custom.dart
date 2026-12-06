@@ -14,7 +14,7 @@ class TextFormCustom extends StatelessWidget {
   final String? initialValue;
   final TextEditingController? controller;
   final TextInputType? keyboardType;
-  final Function(String)? onChanged;
+  final void Function(String)? onChanged;
   final String? errorText;
   const TextFormCustom({super.key, 
     this.labelIcon,
@@ -38,7 +38,6 @@ class TextFormCustom extends StatelessWidget {
       children: [
         (label != null)
             ? Row(
-                mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   Text(
                     label!,

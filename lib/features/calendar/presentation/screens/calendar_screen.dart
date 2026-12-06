@@ -1,14 +1,14 @@
-import 'package:kasih/core/extension.dart';
-import 'package:kasih/core/utils/constant.dart';
-import 'package:kasih/features/calendar/data/models/calendar_model.dart';
-import 'package:kasih/injection.dart';
-import 'package:kasih/routers/route_paths/calendar_route_paths.dart';
-import 'package:kasih/core/utils/any_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:kasih/core/extension.dart';
+import 'package:kasih/core/utils/any_extension.dart';
+import 'package:kasih/core/utils/constant.dart';
+import 'package:kasih/features/calendar/data/models/calendar_model.dart';
+import 'package:kasih/injection.dart';
+import 'package:kasih/routers/route_paths/calendar_route_paths.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 import '../../../../core/widgets/error.dart';
@@ -104,8 +104,8 @@ class _CalendarSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final calendarBloc = context.read<CalendarBloc>();
-    CalendarBuilders calendarBuilder() {
-      return CalendarBuilders(
+    CalendarBuilders<CalendarModel> calendarBuilder() {
+      return CalendarBuilders<CalendarModel>(
         markerBuilder: (context, date, events) {
           if (events.isNotEmpty) {
             return Positioned(
@@ -114,7 +114,6 @@ class _CalendarSection extends StatelessWidget {
                 padding: EdgeInsets.all(1.0),
                 decoration: BoxDecoration(
                   color: Theme.of(context).colorScheme.secondary,
-                  shape: BoxShape.rectangle,
                 ),
                 constraints: BoxConstraints(minWidth: 15.0, minHeight: 15.0),
                 child: Center(
@@ -153,11 +152,9 @@ class _CalendarSection extends StatelessWidget {
           calendarStyle: CalendarStyle(
             todayDecoration: BoxDecoration(
               color: Theme.of(context).primaryColor,
-              shape: BoxShape.rectangle,
             ),
             selectedDecoration: BoxDecoration(
               color: Colors.black,
-              shape: BoxShape.rectangle,
             ),
           ),
           firstDay: kFirstDay,
@@ -316,7 +313,7 @@ class _ListRowEvent {
               if (event.readOnly == false) {
                 return PopupMenuButton(
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.zero,
+                    
                   ),
                   onSelected: (item) {
                     selectedItem(context, item, event);
@@ -371,7 +368,7 @@ class _ListRowEvent {
       content: Text(AppConstant.DELETE_CONFIRMATION_QUESTION),
       actions: [cancelButton, continueButton],
     );
-    showDialog(
+    showDialog<void>(
       context: context,
       builder: (BuildContext context) {
         return alert;
@@ -379,7 +376,7 @@ class _ListRowEvent {
     );
   }
 
-  void selectedItem(BuildContext context, item, CalendarModel data) {
+  void selectedItem(BuildContext context, int item, CalendarModel data) {
     switch (item) {
       case 0:
         context.push(

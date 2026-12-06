@@ -1,8 +1,8 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:kasih/core/pair.dart';
 import 'package:kasih/core/widgets/spacer.dart';
 import 'package:kasih/core/widgets/text.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_form_builder/flutter_form_builder.dart';
 
 class DropdownPeltops extends StatelessWidget {
   const DropdownPeltops({
@@ -14,7 +14,7 @@ class DropdownPeltops extends StatelessWidget {
     required this.listItem,
     this.name,
   });
-  final Function(String?)? onChanged;
+  final void Function(String?)? onChanged;
   final String? name;
   final String label;
   final String initialValue;

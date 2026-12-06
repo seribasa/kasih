@@ -1,11 +1,11 @@
-import 'package:kasih/core/extension.dart';
-import 'package:kasih/core/widgets/error.dart';
-import 'package:kasih/features/profile/presentation/screens/child_profile_screen.dart';
-import 'package:kasih/routers/route_paths/profile_route_paths.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
 import 'package:go_router/go_router.dart';
+import 'package:kasih/core/extension.dart';
+import 'package:kasih/core/widgets/error.dart';
+import 'package:kasih/features/profile/presentation/screens/child_profile_screen.dart';
+import 'package:kasih/routers/route_paths/profile_route_paths.dart';
 
 import '../../../../core/utils/constant.dart';
 import '../../../../core/widgets/top_app_bar.dart';
@@ -14,7 +14,7 @@ import '../../data/models/child_model.dart';
 import '../../logic/blocs/childBloc/child_profile_bloc.dart';
 
 class ListChildrenScreen extends StatelessWidget {
-  final Function(ChildModel?)? onSelected;
+  final void Function(ChildModel?)? onSelected;
 
   const ListChildrenScreen({super.key, this.onSelected});
 

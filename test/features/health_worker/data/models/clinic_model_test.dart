@@ -79,9 +79,7 @@ void main() {
           id: '1',
           name: 'Clinic Name',
           address: '123 Street',
-          motto: null,
           phoneNumber: '1234567890',
-          photos: null,
         );
 
         final map = clinic.toSeribase();
@@ -109,7 +107,7 @@ void main() {
           'Health First',
           '1234567890',
           ['photo1.jpg', 'photo2.jpg'],
-          [],
+          <dynamic>[],
         ]);
       });
     });

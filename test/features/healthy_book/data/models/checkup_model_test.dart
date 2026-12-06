@@ -1,5 +1,5 @@
-import 'package:kasih/features/healthy_book/data/models/checkup_model.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kasih/features/healthy_book/data/models/checkup_model.dart';
 
 void main() {
   late CheckupModel checkupModel;
@@ -59,8 +59,6 @@ void main() {
         idPasien: 'idPasien',
         idDokter: 'idDokter',
         createdAt: dateNow,
-        updatedAt: null,
-        deletedAt: null,
       );
       expect(result, expected);
     });

@@ -110,7 +110,6 @@ void main() {
           avatarURL: '',
           verified: false,
           placeOfBirth: '',
-          dateOfBirth: null,
           noKK: '',
           noKTP: '',
         );
@@ -211,7 +210,7 @@ void main() {
       });
 
       test('returns true when both momName and dadName are null', () {
-        final profile = UserProfile(momName: null, dadName: null);
+        final profile = UserProfile();
         expect(profile.isNameEmpty, true);
       });
 

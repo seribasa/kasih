@@ -1,13 +1,13 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:formz/formz.dart';
+import 'package:go_router/go_router.dart';
 import 'package:kasih/core/utils/constant.dart';
 import 'package:kasih/core/widgets/snackbar_custom.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/widgets/button_custom.dart';
 import '../../../../core/widgets/text_form_custom.dart';
 import '../../logic/cubit/signup_cubit/signup_cubit.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:formz/formz.dart';
 
 class SignUpForm extends StatelessWidget {
   const SignUpForm({super.key});

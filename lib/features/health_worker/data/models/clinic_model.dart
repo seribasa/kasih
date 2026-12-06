@@ -1,5 +1,5 @@
-import 'package:kasih/features/health_worker/data/models/health_worker_model.dart';
 import 'package:equatable/equatable.dart';
+import 'package:kasih/features/health_worker/data/models/health_worker_model.dart';
 
 class ClinicModel extends Equatable {
   final String? id, name, address, motto, phoneNumber;
@@ -47,7 +47,7 @@ class ClinicModel extends Equatable {
       schedules: () {
         try {
           return List<Schedule>.from(
-            data['clinic_schedules'].map((x) => Schedule.fromSeribase(x)),
+            data['clinic_schedules'].map((dynamic x) => Schedule.fromSeribase(x)),
           );
         } catch (e) {
           return <Schedule>[];

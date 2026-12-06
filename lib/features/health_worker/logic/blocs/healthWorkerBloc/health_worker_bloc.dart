@@ -1,14 +1,13 @@
 import 'package:bloc/bloc.dart';
-import 'package:kasih/core/models/pagination_model.dart';
 import 'package:equatable/equatable.dart';
 import 'package:formz/formz.dart';
 import 'package:injectable/injectable.dart';
+import 'package:kasih/core/models/pagination_model.dart';
 
 import '../../../data/models/health_worker_model.dart';
 import '../../../data/repositories/health_worker_repository.dart';
 
 part 'health_worker_event.dart';
-
 part 'health_worker_state.dart';
 
 @injectable

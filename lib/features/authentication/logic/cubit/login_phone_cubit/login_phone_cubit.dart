@@ -1,12 +1,13 @@
 import 'package:bloc/bloc.dart';
+import 'package:equatable/equatable.dart';
+import 'package:formz/formz.dart';
 import 'package:injectable/injectable.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+
 import '../../../data/models/country_code.dart';
 import '../../../data/models/otp.dart';
 import '../../../data/models/phone.dart';
 import '../../../data/repositories/auth_repository.dart';
-import 'package:equatable/equatable.dart';
-import 'package:formz/formz.dart';
 
 part 'login_phone_state.dart';
 

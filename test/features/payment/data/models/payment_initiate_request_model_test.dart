@@ -1,5 +1,5 @@
-import 'package:kasih/features/payment/data/models/payment_initiate_request_model.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kasih/features/payment/data/models/payment_initiate_request_model.dart';
 
 void main() {
   group('PaymentInitiateRequestModel', () {
@@ -36,7 +36,7 @@ void main() {
       expect(result, isA<Map<String, dynamic>>());
       expect(result['gateway'], tPaymentModel.gateway);
       expect(result['currency'], tPaymentModel.currency);
-      expect(result['items'], isA<List>());
+      expect(result['items'], isA<List<dynamic>>());
     });
 
     test('should return null items when items data is null', () {
@@ -81,7 +81,7 @@ void main() {
       // assert
       expect(result.gateway, 'new_gateway');
       expect(result.currency, 'USD');
-      expect(result.items, []);
+      expect(result.items, <ItemModel>[]);
     });
   });
 

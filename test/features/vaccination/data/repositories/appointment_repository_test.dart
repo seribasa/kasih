@@ -1,13 +1,13 @@
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:kasih/features/authentication/data/models/user_profile.dart';
 import 'package:kasih/features/health_worker/data/models/health_worker_model.dart';
 import 'package:kasih/features/health_worker/data/repositories/health_worker_repository.dart';
 import 'package:kasih/features/payment/data/models/payment_initiate_request_model.dart';
 import 'package:kasih/features/payment/data/repositories/payment_repository.dart';
-import 'package:kasih/features/vaccination/data/models/appointment_payment_entity.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:kasih/features/vaccination/data/repositories/appointment_repository.dart';
 import 'package:kasih/features/vaccination/data/models/appointment_model.dart';
+import 'package:kasih/features/vaccination/data/models/appointment_payment_entity.dart';
+import 'package:kasih/features/vaccination/data/repositories/appointment_repository.dart';
 import 'package:mock_supabase_http_client/mock_supabase_http_client.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -101,7 +101,7 @@ void main() {
             method: HttpMethod.get,
             headers: any(named: 'headers'),
           ),
-        ).thenAnswer((_) async => FunctionResponse(status: 400, data: null));
+        ).thenAnswer((_) async => FunctionResponse(status: 400));
 
         expect(
           () => repository.getAppointment(id: 'test-id'),
@@ -181,7 +181,7 @@ void main() {
             method: HttpMethod.get,
             headers: any(named: 'headers'),
           ),
-        ).thenAnswer((_) async => FunctionResponse(status: 404, data: null));
+        ).thenAnswer((_) async => FunctionResponse(status: 404));
 
         expect(
           () => repository.getAppointment(id: 'test-id'),
@@ -255,7 +255,6 @@ void main() {
         when(
           () => functionsClient.invoke(
             any(),
-            method: HttpMethod.post,
             body: any(named: 'body'),
             headers: any(named: 'headers'),
           ),
@@ -298,7 +297,6 @@ void main() {
           when(
             () => functionsClient.invoke(
               any(),
-              method: HttpMethod.post,
               body: any(named: 'body'),
               headers: any(named: 'headers'),
             ),
@@ -328,7 +326,6 @@ void main() {
         when(
           () => functionsClient.invoke(
             any(),
-            method: HttpMethod.post,
             body: any(named: 'body'),
             headers: any(named: 'headers'),
           ),

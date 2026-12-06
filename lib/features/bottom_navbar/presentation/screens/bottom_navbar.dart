@@ -1,14 +1,14 @@
-import 'package:kasih/routers/route_paths/root_route_paths.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:go_router/go_router.dart';
+import 'package:kasih/routers/route_paths/root_route_paths.dart';
 
 import '../../../../core/utils/constant.dart';
 import '../../../../core/widgets/snackbar_custom.dart';
+import '../../../authentication/logic/bloc/authentication_bloc/authentication_bloc.dart';
 import '../../../home/presentation/screens/home_screen.dart';
 import '../../../message/presentation/screens/pesan_page.dart';
-import '../../../authentication/logic/bloc/authentication_bloc/authentication_bloc.dart';
 import '../../../profile/presentation/screens/profile_screen.dart';
 import '../../logic/buttom_navbar/bottom_navbar_cubit.dart';
 
@@ -27,7 +27,6 @@ class BottomNavbarWrapper extends StatelessWidget {
       child: BlocProvider(
         create: (context) => BottomNavbarCubit(),
         child: Scaffold(
-          extendBodyBehindAppBar: false,
           body: BlocBuilder<AuthenticationBloc, AuthenticationState>(
             builder: (context, state) {
               if (state is Authenticated) {

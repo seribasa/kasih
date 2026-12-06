@@ -1,10 +1,10 @@
-import 'package:kasih/core/widgets/error.dart';
-import 'package:kasih/features/contact/logic/clinic_bloc/clinic_bloc.dart';
-import 'package:kasih/injection.dart';
-import 'package:kasih/core/widgets/search_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
+import 'package:kasih/core/widgets/error.dart';
+import 'package:kasih/core/widgets/search_bar.dart';
+import 'package:kasih/features/contact/logic/clinic_bloc/clinic_bloc.dart';
+import 'package:kasih/injection.dart';
 
 class ClinicListScreen extends StatelessWidget {
   final String name;
@@ -77,7 +77,7 @@ class _ClinicListScaffoldState extends State<_ClinicListScaffold>
         ),
       ),
       body: SizedBox.expand(
-        child: Container(
+        child: ColoredBox(
           color: Colors.black,
           child: Card(
             margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
