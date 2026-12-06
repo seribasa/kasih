@@ -10,12 +10,12 @@ import '../../widgets/otp_form.dart';
 class OTPScreenArguments {
   final String phone;
   final String countryCode;
-  final String verId;
+  final String otpPhone;
 
   OTPScreenArguments({
     required this.phone,
     required this.countryCode,
-    required this.verId,
+    required this.otpPhone,
   });
 }
 
@@ -32,7 +32,7 @@ class OTPScreen extends StatelessWidget {
                 getIt<LoginPhoneCubit>()
                   ..phoneChanged(state.phone)
                   ..countryCodeChanged(state.countryCode)
-                  ..verIdChanged(state.verId),
+                  ..otpPhoneChanged(state.otpPhone),
         child: Scaffold(
           appBar: AppBar(
             centerTitle: true,

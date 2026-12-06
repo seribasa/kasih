@@ -21,19 +21,19 @@ class LoginPhoneForm extends StatelessWidget {
       listenWhen:
           (previous, current) =>
               previous.status != current.status ||
-              (previous.verId == null && current.verId != null),
+              (previous.otpPhone == null && current.otpPhone != null),
       listener: (context, state) {
         if (state.status.isFailure) {
           snackbarCustom(
             state.errorMessage ?? 'Authentication Failure',
           ).show(context);
-        } else if (state.status.isSuccess && state.verId != null) {
+        } else if (state.status.isSuccess && state.otpPhone != null) {
           context.pushReplacement(
             AuthRoutePaths.otp.fullPath,
             extra: OTPScreenArguments(
               phone: state.phone.value,
               countryCode: state.countryCode.value,
-              verId: state.verId.orEmpty,
+              otpPhone: state.otpPhone.orEmpty,
             ),
           );
         }

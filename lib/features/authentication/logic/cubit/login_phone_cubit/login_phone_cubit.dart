@@ -49,8 +49,8 @@ class LoginPhoneCubit extends Cubit<LoginPhoneState> {
     );
   }
 
-  void verIdChanged(String value) {
-    emit(state.copyWith(verId: value, status: FormzSubmissionStatus.initial));
+  void otpPhoneChanged(String value) {
+    emit(state.copyWith(otpPhone: value, status: FormzSubmissionStatus.initial));
   }
 
   String get _formattedPhoneNumber {
@@ -78,7 +78,7 @@ class LoginPhoneCubit extends Cubit<LoginPhoneState> {
     try {
       final phone = _formattedPhoneNumber;
       await _authRepository.signInWithPhone(phone: phone);
-      emit(state.copyWith(status: FormzSubmissionStatus.success, verId: phone));
+      emit(state.copyWith(status: FormzSubmissionStatus.success, otpPhone: phone));
     } on AuthException catch (e) {
       emit(
         state.copyWith(
@@ -107,7 +107,7 @@ class LoginPhoneCubit extends Cubit<LoginPhoneState> {
       );
       return;
     }
-    final phone = state.verId;
+    final phone = state.otpPhone;
     if (phone == null || phone.isEmpty) {
       emit(
         state.copyWith(
@@ -143,7 +143,7 @@ class LoginPhoneCubit extends Cubit<LoginPhoneState> {
 
   Future<void> resendOtp() async {
     if (state.status.isInProgress) return;
-    final phone = state.verId;
+    final phone = state.otpPhone;
     if (phone == null || phone.isEmpty) {
       emit(
         state.copyWith(

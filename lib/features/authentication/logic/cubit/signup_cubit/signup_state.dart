@@ -9,7 +9,6 @@ class SignUpState extends Equatable {
     this.phone = const Phone.initial(),
     this.countryCode = const CountryCode.initial(),
     this.otpCode = const OTP.initial(),
-    this.verId,
     this.status = FormzSubmissionStatus.initial,
     this.errorMessage,
     this.isShowPassword = false,
@@ -20,7 +19,6 @@ class SignUpState extends Equatable {
   final Phone phone;
   final CountryCode countryCode;
   final OTP otpCode;
-  final String? verId;
   final FormzSubmissionStatus status;
   final String? errorMessage;
   final bool isShowPassword;
@@ -32,7 +30,6 @@ class SignUpState extends Equatable {
         phone,
         countryCode,
         otpCode,
-        verId,
         status,
         errorMessage,
         isShowPassword,
@@ -44,7 +41,6 @@ class SignUpState extends Equatable {
     Phone? phone,
     CountryCode? countryCode,
     OTP? otpCode,
-    String? verId,
     FormzSubmissionStatus? status,
     String? errorMessage,
     bool? isShowPassword,
@@ -55,7 +51,6 @@ class SignUpState extends Equatable {
       phone: phone ?? this.phone,
       countryCode: countryCode ?? this.countryCode,
       otpCode: otpCode ?? this.otpCode,
-      verId: verId ?? this.verId,
       status: status ?? this.status,
       errorMessage: errorMessage ?? this.errorMessage,
       isShowPassword: isShowPassword ?? this.isShowPassword,
