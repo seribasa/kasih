@@ -8,8 +8,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class OnboardScreen extends StatefulWidget {
+  const OnboardScreen({super.key});
+
   @override
-  _OnboardScreenState createState() => _OnboardScreenState();
+  State<OnboardScreen> createState() => _OnboardScreenState();
 }
 
 class _OnboardScreenState extends State<OnboardScreen> {
@@ -34,7 +36,7 @@ class _OnboardScreenState extends State<OnboardScreen> {
   void initState() {
     super.initState();
     mySLides = getSlides();
-    controller = new PageController();
+    controller = PageController();
     prefs = getIt<SharedPreferences>();
   }
 
@@ -50,7 +52,7 @@ class _OnboardScreenState extends State<OnboardScreen> {
       decoration: const BoxDecoration(color: Colors.white),
       child: Scaffold(
         backgroundColor: Colors.white,
-        body: Container(
+        body: SizedBox(
           height: MediaQuery.of(context).size.height - 100,
           child: PageView(
             controller: controller,
@@ -91,15 +93,13 @@ class _OnboardScreenState extends State<OnboardScreen> {
                         ),
                       ),
                     ),
-                    Container(
-                      child: Row(
-                        children: [
-                          for (int i = 0; i < 2; i++)
-                            i == slideIndex
-                                ? _buildPageIndicator(true)
-                                : _buildPageIndicator(false),
-                        ],
-                      ),
+                    Row(
+                      children: [
+                        for (int i = 0; i < 2; i++)
+                          i == slideIndex
+                              ? _buildPageIndicator(true)
+                              : _buildPageIndicator(false),
+                      ],
                     ),
                     TextButton(
                       onPressed: () {
@@ -132,7 +132,7 @@ class _OnboardScreenState extends State<OnboardScreen> {
 
 class ButtonStart extends StatelessWidget {
   final void Function()? onTap;
-  const ButtonStart({Key? key, this.onTap}) : super(key: key);
+  const ButtonStart({super.key, this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -172,7 +172,7 @@ class ButtonStart extends StatelessWidget {
 class SlideTile extends StatelessWidget {
   String? imagePath, title, desc;
 
-  SlideTile({this.imagePath, this.title, this.desc});
+  SlideTile({super.key, this.imagePath, this.title, this.desc});
 
   @override
   Widget build(BuildContext context) {

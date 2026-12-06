@@ -4,8 +4,10 @@ import 'package:flutter_svg/svg.dart';
 import '../../../../core/utils/constant.dart';
 
 class PesanPage extends StatefulWidget {
+  const PesanPage({super.key});
+
   @override
-  _PesanPageState createState() => _PesanPageState();
+  State<PesanPage> createState() => _PesanPageState();
 }
 
 class _PesanPageState extends State<PesanPage> {

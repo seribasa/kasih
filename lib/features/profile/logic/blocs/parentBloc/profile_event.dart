@@ -10,7 +10,7 @@ abstract class ProfileEvent extends Equatable {
 class ProfileGetEvent extends ProfileEvent {}
 
 class ProfileUpdateEvent extends ProfileEvent {
-  ProfileUpdateEvent();
+  const ProfileUpdateEvent();
 
   @override
   List<Object> get props => [];
@@ -19,7 +19,7 @@ class ProfileUpdateEvent extends ProfileEvent {
 class ProfileUpdateAvatarEvent extends ProfileEvent {
   final File file;
 
-  ProfileUpdateAvatarEvent(this.file);
+  const ProfileUpdateAvatarEvent(this.file);
 
   @override
   List<Object> get props => [file];
@@ -28,7 +28,7 @@ class ProfileUpdateAvatarEvent extends ProfileEvent {
 class OnChangeNameEvent extends ProfileEvent {
   final String name;
 
-  OnChangeNameEvent(this.name);
+  const OnChangeNameEvent(this.name);
 
   @override
   List<Object> get props => [name];
@@ -37,7 +37,7 @@ class OnChangeNameEvent extends ProfileEvent {
 class OnChangePlaceOfBirthEvent extends ProfileEvent {
   final String placeOfBirth;
 
-  OnChangePlaceOfBirthEvent(this.placeOfBirth);
+  const OnChangePlaceOfBirthEvent(this.placeOfBirth);
 
   @override
   List<Object> get props => [placeOfBirth];
@@ -46,7 +46,7 @@ class OnChangePlaceOfBirthEvent extends ProfileEvent {
 class OnChangeDateOfBirthEvent extends ProfileEvent {
   final DateTime dateOfBirth;
 
-  OnChangeDateOfBirthEvent(this.dateOfBirth);
+  const OnChangeDateOfBirthEvent(this.dateOfBirth);
 
   @override
   List<Object> get props => [dateOfBirth];
@@ -55,7 +55,7 @@ class OnChangeDateOfBirthEvent extends ProfileEvent {
 class OnChangeIdentityNumberEvent extends ProfileEvent {
   final String identityNumber;
 
-  OnChangeIdentityNumberEvent(this.identityNumber);
+  const OnChangeIdentityNumberEvent(this.identityNumber);
 
   @override
   List<Object> get props => [identityNumber];
@@ -64,7 +64,7 @@ class OnChangeIdentityNumberEvent extends ProfileEvent {
 class OnChangeFamilyCardNumberEvent extends ProfileEvent {
   final String familyCardNumber;
 
-  OnChangeFamilyCardNumberEvent(this.familyCardNumber);
+  const OnChangeFamilyCardNumberEvent(this.familyCardNumber);
 
   @override
   List<Object> get props => [familyCardNumber];
@@ -73,7 +73,7 @@ class OnChangeFamilyCardNumberEvent extends ProfileEvent {
 class OnChangeJobEvent extends ProfileEvent {
   final String job;
 
-  OnChangeJobEvent(this.job);
+  const OnChangeJobEvent(this.job);
 
   @override
   List<Object> get props => [job];
@@ -82,14 +82,14 @@ class OnChangeJobEvent extends ProfileEvent {
 class OnChangeBloodTypeEvent extends ProfileEvent {
   final String bloodType;
 
-  OnChangeBloodTypeEvent(this.bloodType);
+  const OnChangeBloodTypeEvent(this.bloodType);
 
   @override
   List<Object> get props => [bloodType];
 }
 
 class VerifyEmailEvent extends ProfileEvent {
-  VerifyEmailEvent();
+  const VerifyEmailEvent();
 
   @override
   List<Object> get props => [];

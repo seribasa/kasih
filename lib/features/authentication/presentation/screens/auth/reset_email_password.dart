@@ -8,7 +8,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 
 class ResetEmailPasswordScreen extends StatelessWidget {
-  const ResetEmailPasswordScreen({Key? key}) : super(key: key);
+  const ResetEmailPasswordScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

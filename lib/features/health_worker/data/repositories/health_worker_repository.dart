@@ -45,14 +45,14 @@ class HealthWorkerRepository {
 
       return result;
     } catch (e) {
-      throw e;
+      rethrow;
     }
   }
 
   Future<HealthWorkerModel?> getHealthWorkerById(String id) async {
     try {
       final fetch = await supabaseClient.functions.invoke(
-        'get-health-worker/${id}',
+        'get-health-worker/$id',
         method: HttpMethod.get,
       );
 
@@ -69,7 +69,7 @@ class HealthWorkerRepository {
 
       return result;
     } catch (e) {
-      throw e;
+      rethrow;
     }
   }
 }

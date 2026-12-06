@@ -15,7 +15,7 @@ class CheckupBloc extends Bloc<CheckupEvent, CheckupState> {
   CheckupBloc(this.repository) : super(CheckupState()) {
     on<OnGetCheckupsEvent>(_onGetCheckups);
   }
-  void _onGetCheckups(
+  Future<void> _onGetCheckups(
     OnGetCheckupsEvent event,
     Emitter<CheckupState> emit,
   ) async {

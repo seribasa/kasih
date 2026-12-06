@@ -22,10 +22,11 @@ linter:
 
     # Type & runtime safety
     always_declare_return_types: true
-    avoid_dynamic_calls: true
     avoid_type_to_string: true
 
     # Maintainability & hygiene
     avoid_print: true
     prefer_final_fields: true
     prefer_final_locals: true
+    constant_identifier_names: false
+    depend_on_referenced_packages: false

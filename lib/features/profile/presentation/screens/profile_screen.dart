@@ -15,7 +15,7 @@ import '../../../../core/widgets/button_custom.dart';
 import '../../../authentication/logic/bloc/authentication_bloc/authentication_bloc.dart';
 
 class ProfilePage extends StatelessWidget {
-  const ProfilePage({Key? key}) : super(key: key);
+  const ProfilePage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +60,7 @@ class ProfilePage extends StatelessWidget {
 }
 
 class _LogoutButton extends StatelessWidget {
-  const _LogoutButton({Key? key}) : super(key: key);
+  const _LogoutButton();
 
   void _showLogoutDialog(BuildContext context) {
     showDialog(

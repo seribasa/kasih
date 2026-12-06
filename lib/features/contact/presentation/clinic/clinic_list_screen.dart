@@ -7,9 +7,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
 
 class ClinicListScreen extends StatelessWidget {
-  final name;
+  final String name;
 
-  const ClinicListScreen({Key? key, this.name = 'klinik'}) : super(key: key);
+  const ClinicListScreen({super.key, this.name = 'klinik'});
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +23,7 @@ class ClinicListScreen extends StatelessWidget {
 class _ClinicListScaffold extends StatefulWidget {
   final String name;
 
-  const _ClinicListScaffold(this.name, {Key? key}) : super(key: key);
+  const _ClinicListScaffold(this.name);
 
   @override
   State<_ClinicListScaffold> createState() => _ClinicListScaffoldState();

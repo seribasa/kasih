@@ -4,10 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({Key? key}) : super(key: key);
+  const HomeScreen({super.key});
 
   @override
-  _HomeScreenState createState() => _HomeScreenState();
+  State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
@@ -109,7 +109,7 @@ class TombolMenu extends StatelessWidget {
   final IconData? icon;
   final String? label;
 
-  TombolMenu({Key? key, this.icon, this.label, this.onTap}) : super(key: key);
+  const TombolMenu({super.key, this.icon, this.label, this.onTap});
 
   @override
   Widget build(BuildContext context) {

@@ -35,6 +35,7 @@ class CheckupModel extends Equatable {
 
   static String tableName = 'checkups';
 
+  @override
   List<Object?> get props => [
         beratBadan,
         tinggiBadan,

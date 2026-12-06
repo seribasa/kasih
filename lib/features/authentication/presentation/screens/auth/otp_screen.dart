@@ -21,7 +21,7 @@ class OTPScreenArguments {
 
 class OTPScreen extends StatelessWidget {
   final OTPScreenArguments state;
-  const OTPScreen({Key? key, required this.state}) : super(key: key);
+  const OTPScreen({super.key, required this.state});
 
   @override
   Widget build(BuildContext context) {

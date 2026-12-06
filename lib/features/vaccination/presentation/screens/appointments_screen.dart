@@ -11,9 +11,9 @@ import '../../../../routers/route_paths/vaccination_route_paths.dart';
 import '../../logic/blocs/appointmentBloc/appointment_bloc.dart';
 
 class AppointmentsScreen extends StatelessWidget {
-  final page;
+  final dynamic page;
 
-  const AppointmentsScreen({Key? key, this.page}) : super(key: key);
+  const AppointmentsScreen({super.key, this.page});
 
   @override
   Widget build(BuildContext context) {

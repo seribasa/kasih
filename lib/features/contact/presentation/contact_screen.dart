@@ -5,6 +5,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
 class ContactScreen extends StatelessWidget {
+  const ContactScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

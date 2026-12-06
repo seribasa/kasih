@@ -16,7 +16,7 @@ import '../../logic/blocs/childBloc/child_profile_bloc.dart';
 class ListChildrenScreen extends StatelessWidget {
   final Function(ChildModel?)? onSelected;
 
-  const ListChildrenScreen({Key? key, this.onSelected}) : super(key: key);
+  const ListChildrenScreen({super.key, this.onSelected});
 
   @override
   Widget build(BuildContext context) {

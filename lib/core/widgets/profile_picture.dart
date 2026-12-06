@@ -6,8 +6,7 @@ class ProfilePictureFromUrl extends StatelessWidget {
   final String? url;
   final VoidCallback? onPressedCamera;
 
-  const ProfilePictureFromUrl({Key? key, this.url, this.onPressedCamera})
-      : super(key: key);
+  const ProfilePictureFromUrl({super.key, this.url, this.onPressedCamera});
 
   @override
   Widget build(BuildContext context) {

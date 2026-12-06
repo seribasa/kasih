@@ -14,7 +14,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
 
 class LoginEmailForm extends StatelessWidget {
-  const LoginEmailForm({Key? key}) : super(key: key);
+  const LoginEmailForm({super.key});
 
   @override
   Widget build(BuildContext context) {

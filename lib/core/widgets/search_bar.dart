@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 class SearchBarPeltops extends StatelessWidget {
   final Function(String)? onChanged;
-  const SearchBarPeltops({Key? key, this.onChanged}) : super(key: key);
+  const SearchBarPeltops({super.key, this.onChanged});
 
   @override
   Widget build(BuildContext context) {

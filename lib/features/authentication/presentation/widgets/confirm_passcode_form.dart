@@ -10,7 +10,7 @@ import '../../logic/cubit/local_auth_cubit/local_auth_cubit.dart';
 import 'package:formz/formz.dart';
 
 class ConfirmPasscodeForm extends StatelessWidget {
-  const ConfirmPasscodeForm({Key? key}) : super(key: key);
+  const ConfirmPasscodeForm({super.key});
 
   @override
   Widget build(BuildContext context) {

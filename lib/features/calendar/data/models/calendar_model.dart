@@ -13,7 +13,7 @@ class CalendarModel extends Equatable {
   final bool? readOnly;
   final DateTime? createdDate;
 
-  CalendarModel({
+  const CalendarModel({
     this.uid,
     this.activity,
     this.date,
@@ -93,7 +93,7 @@ class CalendarModel extends Equatable {
       [
         CalendarModel(
           uid: uid,
-          activity: 'Hepatitis B' + ' (' + namaAnak + ')',
+          activity: 'Hepatitis B ($namaAnak)',
           date: DateTime(
             tglLahir.year,
             tglLahir.month + 2,
@@ -104,7 +104,7 @@ class CalendarModel extends Equatable {
         ),
         CalendarModel(
           uid: uid,
-          activity: 'Hepatitis B' + ' (' + namaAnak + ')',
+          activity: 'Hepatitis B ($namaAnak)',
           date: DateTime(
             tglLahir.year,
             tglLahir.month + 3,
@@ -115,7 +115,7 @@ class CalendarModel extends Equatable {
         ),
         CalendarModel(
           uid: uid,
-          activity: 'Hepatitis B' + ' (' + namaAnak + ')',
+          activity: 'Hepatitis B ($namaAnak)',
           date: DateTime(
             tglLahir.year,
             tglLahir.month + 4,
@@ -126,7 +126,7 @@ class CalendarModel extends Equatable {
         ),
         CalendarModel(
           uid: uid,
-          activity: 'Polio' + ' (' + namaAnak + ')',
+          activity: 'Polio ($namaAnak)',
           date: DateTime(
             tglLahir.year,
             tglLahir.month + 1,
@@ -137,7 +137,7 @@ class CalendarModel extends Equatable {
         ),
         CalendarModel(
           uid: uid,
-          activity: 'Polio' + ' (' + namaAnak + ')',
+          activity: 'Polio ($namaAnak)',
           date: DateTime(
             tglLahir.year,
             tglLahir.month + 2,
@@ -148,7 +148,7 @@ class CalendarModel extends Equatable {
         ),
         CalendarModel(
           uid: uid,
-          activity: 'Polio' + ' (' + namaAnak + ')',
+          activity: 'Polio ($namaAnak)',
           date: DateTime(
             tglLahir.year,
             tglLahir.month + 3,
@@ -159,7 +159,7 @@ class CalendarModel extends Equatable {
         ),
         CalendarModel(
           uid: uid,
-          activity: 'Polio' + ' (' + namaAnak + ')',
+          activity: 'Polio ($namaAnak)',
           date: DateTime(
             tglLahir.year,
             tglLahir.month + 4,
@@ -170,7 +170,7 @@ class CalendarModel extends Equatable {
         ),
         CalendarModel(
           uid: uid,
-          activity: 'Polio' + ' (' + namaAnak + ')',
+          activity: 'Polio ($namaAnak)',
           date: DateTime(
             tglLahir.year,
             tglLahir.month + 18,
@@ -181,7 +181,7 @@ class CalendarModel extends Equatable {
         ),
         CalendarModel(
           uid: uid,
-          activity: 'BCG' + ' (' + namaAnak + ')',
+          activity: 'BCG ($namaAnak)',
           date: DateTime(
             tglLahir.year,
             tglLahir.month + 2,
@@ -192,7 +192,7 @@ class CalendarModel extends Equatable {
         ),
         CalendarModel(
           uid: uid,
-          activity: 'DPT' + ' (' + namaAnak + ')',
+          activity: 'DPT ($namaAnak)',
           date: DateTime(
             tglLahir.year,
             tglLahir.month + 2,
@@ -203,7 +203,7 @@ class CalendarModel extends Equatable {
         ),
         CalendarModel(
           uid: uid,
-          activity: 'DPT' + ' (' + namaAnak + ')',
+          activity: 'DPT ($namaAnak)',
           date: DateTime(
             tglLahir.year,
             tglLahir.month + 3,
@@ -214,7 +214,7 @@ class CalendarModel extends Equatable {
         ),
         CalendarModel(
           uid: uid,
-          activity: 'DPT' + ' (' + namaAnak + ')',
+          activity: 'DPT ($namaAnak)',
           date: DateTime(
             tglLahir.year,
             tglLahir.month + 4,
@@ -225,7 +225,7 @@ class CalendarModel extends Equatable {
         ),
         CalendarModel(
           uid: uid,
-          activity: 'HIB' + ' (' + namaAnak + ')',
+          activity: 'HIB ($namaAnak)',
           date: DateTime(
             tglLahir.year,
             tglLahir.month + 2,
@@ -236,7 +236,7 @@ class CalendarModel extends Equatable {
         ),
         CalendarModel(
           uid: uid,
-          activity: 'HIB' + '(' + namaAnak + ')',
+          activity: 'HIB($namaAnak)',
           date: DateTime(
             tglLahir.year,
             tglLahir.month + 3,
@@ -247,7 +247,7 @@ class CalendarModel extends Equatable {
         ),
         CalendarModel(
           uid: uid,
-          activity: 'HIB' + '(' + namaAnak + ')',
+          activity: 'HIB($namaAnak)',
           date: DateTime(
             tglLahir.year,
             tglLahir.month + 4,
@@ -258,7 +258,7 @@ class CalendarModel extends Equatable {
         ),
         CalendarModel(
           uid: uid,
-          activity: 'HIB' + ' (' + namaAnak + ')',
+          activity: 'HIB ($namaAnak)',
           date: DateTime(
             tglLahir.year,
             tglLahir.month + 15,
@@ -269,7 +269,7 @@ class CalendarModel extends Equatable {
         ),
         CalendarModel(
           uid: uid,
-          activity: 'PCV' + ' (' + namaAnak + ')',
+          activity: 'PCV ($namaAnak)',
           date: DateTime(
             tglLahir.year,
             tglLahir.month + 2,
@@ -280,7 +280,7 @@ class CalendarModel extends Equatable {
         ),
         CalendarModel(
           uid: uid,
-          activity: 'PCV' + ' (' + namaAnak + ')',
+          activity: 'PCV ($namaAnak)',
           date: DateTime(
             tglLahir.year,
             tglLahir.month + 4,
@@ -291,7 +291,7 @@ class CalendarModel extends Equatable {
         ),
         CalendarModel(
           uid: uid,
-          activity: 'PCV' + ' (' + namaAnak + ')',
+          activity: 'PCV ($namaAnak)',
           date: DateTime(
             tglLahir.year,
             tglLahir.month + 6,
@@ -302,7 +302,7 @@ class CalendarModel extends Equatable {
         ),
         CalendarModel(
           uid: uid,
-          activity: 'PCV' + ' (' + namaAnak + ')',
+          activity: 'PCV ($namaAnak)',
           date: DateTime(
             tglLahir.year,
             tglLahir.month + 12,
@@ -313,7 +313,7 @@ class CalendarModel extends Equatable {
         ),
         CalendarModel(
           uid: uid,
-          activity: 'Rotavirus' + ' (' + namaAnak + ')',
+          activity: 'Rotavirus ($namaAnak)',
           date: DateTime(
             tglLahir.year,
             tglLahir.month + 2,
@@ -324,7 +324,7 @@ class CalendarModel extends Equatable {
         ),
         CalendarModel(
           uid: uid,
-          activity: 'Rotavirus' + ' (' + namaAnak + ')',
+          activity: 'Rotavirus ($namaAnak)',
           date: DateTime(
             tglLahir.year,
             tglLahir.month + 4,
@@ -335,7 +335,7 @@ class CalendarModel extends Equatable {
         ),
         CalendarModel(
           uid: uid,
-          activity: 'Rotavirus' + ' (' + namaAnak + ')',
+          activity: 'Rotavirus ($namaAnak)',
           date: DateTime(
             tglLahir.year,
             tglLahir.month + 6,
@@ -346,7 +346,7 @@ class CalendarModel extends Equatable {
         ),
         CalendarModel(
           uid: uid,
-          activity: 'Infuenza' + ' (' + namaAnak + ')',
+          activity: 'Infuenza ($namaAnak)',
           date: DateTime(
             tglLahir.year,
             tglLahir.month + 6,
@@ -357,7 +357,7 @@ class CalendarModel extends Equatable {
         ),
         CalendarModel(
           uid: uid,
-          activity: 'MR' + ' (' + namaAnak + ')',
+          activity: 'MR ($namaAnak)',
           date: DateTime(
             tglLahir.year,
             tglLahir.month + 9,
@@ -368,7 +368,7 @@ class CalendarModel extends Equatable {
         ),
         CalendarModel(
           uid: uid,
-          activity: 'MR' + ' (' + namaAnak + ')',
+          activity: 'MR ($namaAnak)',
           date: DateTime(
             tglLahir.year,
             tglLahir.month + 18,
@@ -379,7 +379,7 @@ class CalendarModel extends Equatable {
         ),
         CalendarModel(
           uid: uid,
-          activity: 'JE' + ' (' + namaAnak + ')',
+          activity: 'JE ($namaAnak)',
           date: DateTime(
             tglLahir.year,
             tglLahir.month + 12,
@@ -390,7 +390,7 @@ class CalendarModel extends Equatable {
         ),
         CalendarModel(
           uid: uid,
-          activity: 'JE' + ' (' + namaAnak + ')',
+          activity: 'JE ($namaAnak)',
           date: DateTime(
             tglLahir.year,
             tglLahir.month + 24,
@@ -401,7 +401,7 @@ class CalendarModel extends Equatable {
         ),
         CalendarModel(
           uid: uid,
-          activity: 'Varisela' + ' (' + namaAnak + ')',
+          activity: 'Varisela ($namaAnak)',
           date: DateTime(
             tglLahir.year,
             tglLahir.month + 12,
@@ -412,7 +412,7 @@ class CalendarModel extends Equatable {
         ),
         CalendarModel(
           uid: uid,
-          activity: 'Varisela' + ' (' + namaAnak + ')',
+          activity: 'Varisela ($namaAnak)',
           date: DateTime(
             tglLahir.year,
             tglLahir.month + 18,
@@ -423,7 +423,7 @@ class CalendarModel extends Equatable {
         ),
         CalendarModel(
           uid: uid,
-          activity: 'Hepatitis A' + ' (' + namaAnak + ')',
+          activity: 'Hepatitis A ($namaAnak)',
           date: DateTime(
             tglLahir.year,
             tglLahir.month + 12,
@@ -434,7 +434,7 @@ class CalendarModel extends Equatable {
         ),
         CalendarModel(
           uid: uid,
-          activity: 'Hepatitis A' + ' (' + namaAnak + ')',
+          activity: 'Hepatitis A ($namaAnak)',
           date: DateTime(
             tglLahir.year,
             tglLahir.month + 24,
@@ -445,7 +445,7 @@ class CalendarModel extends Equatable {
         ),
         CalendarModel(
           uid: uid,
-          activity: 'Tifoid' + ' (' + namaAnak + ')',
+          activity: 'Tifoid ($namaAnak)',
           date: DateTime(
             tglLahir.year,
             tglLahir.month + 24,
@@ -473,12 +473,12 @@ extension CalendarModelExtension on List<CalendarModel> {
       return key.day * 1000000 + key.month * 10000 + key.year;
     }
 
-    var _groupedEvents = LinkedHashMap<DateTime, List<CalendarModel>>(
+    final groupedEvents = LinkedHashMap<DateTime, List<CalendarModel>>(
       equals: isSameDay,
       hashCode: getHashCode,
     );
 
-    this.forEach((event) {
+    forEach((event) {
       if (event.date == null) return;
       final date = DateTime.utc(
         event.date!.year,
@@ -486,9 +486,9 @@ extension CalendarModelExtension on List<CalendarModel> {
         event.date!.day,
         12,
       );
-      if (_groupedEvents[date] == null) _groupedEvents[date] = [];
-      _groupedEvents[date]?.add(event);
+      if (groupedEvents[date] == null) groupedEvents[date] = [];
+      groupedEvents[date]?.add(event);
     });
-    return _groupedEvents;
+    return groupedEvents;
   }
 }

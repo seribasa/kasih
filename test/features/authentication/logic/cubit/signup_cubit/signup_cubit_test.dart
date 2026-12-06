@@ -9,7 +9,7 @@ import 'package:formz/formz.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:kasih/features/authentication/logic/cubit/signup_cubit/signup_cubit.dart';
 
 @GenerateMocks([AuthRepository])

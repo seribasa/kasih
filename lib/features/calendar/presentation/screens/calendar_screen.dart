@@ -16,7 +16,7 @@ import '../../../../core/widgets/snackbar_custom.dart';
 import '../../logic/bloc/calendar_bloc/calendar_bloc.dart';
 
 class CalendarScreen extends StatelessWidget {
-  const CalendarScreen({Key? key}) : super(key: key);
+  const CalendarScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -103,7 +103,7 @@ class _CalendarSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final _calendarBloc = context.read<CalendarBloc>();
+    final calendarBloc = context.read<CalendarBloc>();
     CalendarBuilders calendarBuilder() {
       return CalendarBuilders(
         markerBuilder: (context, date, events) {
@@ -169,18 +169,18 @@ class _CalendarSection extends StatelessWidget {
           },
           onDaySelected: (selectedDay, focusedDay) {
             if (!isSameDay(state.selectedDate ?? DateTime.now(), selectedDay)) {
-              _calendarBloc.add(SetSelectedDate(selectedDate: selectedDay));
-              _calendarBloc.add(SetFocusedDate(focusedDate: focusedDay));
+              calendarBloc.add(SetSelectedDate(selectedDate: selectedDay));
+              calendarBloc.add(SetFocusedDate(focusedDate: focusedDay));
             }
           },
           onFormatChanged: (format) {
             if (state.format != format) {
-              _calendarBloc.add(SetFormat(format: format));
+              calendarBloc.add(SetFormat(format: format));
             }
           },
           onPageChanged: (focusedDay) {
-            _calendarBloc.add(SetFocusedDate(focusedDate: focusedDay));
-            _calendarBloc.add(SetCurrentPageDate(currentPageDate: focusedDay));
+            calendarBloc.add(SetFocusedDate(focusedDate: focusedDay));
+            calendarBloc.add(SetCurrentPageDate(currentPageDate: focusedDay));
           },
         );
       },
@@ -213,7 +213,7 @@ class _HeaderDetailCalendarSection extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'Daftar aktivitas : ' + dateString,
+                  'Daftar aktivitas : $dateString',
                   style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
                 ),
                 CircleAvatar(
@@ -347,15 +347,15 @@ class _ListRowEvent {
   void confirmDeleteDialog(BuildContext context, CalendarModel event) {
     // set up the buttons
     final cancelButton = ElevatedButton(
-      child: Text(
-        AppConstant.NO,
-        style: TextStyle(color: Theme.of(context).scaffoldBackgroundColor),
-      ),
       onPressed: () {
         context.pop();
       },
       style: ElevatedButton.styleFrom(
         backgroundColor: Theme.of(context).primaryColor,
+      ),
+      child: Text(
+        AppConstant.NO,
+        style: TextStyle(color: Theme.of(context).scaffoldBackgroundColor),
       ),
     );
     final continueButton = TextButton(

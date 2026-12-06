@@ -33,7 +33,7 @@ void main() async {
 
   await Hive.initFlutter();
   Hive.registerAdapter(CalendarActivityHiveAdapter());
-  NotificationService().initialize();
+  await NotificationService().initialize();
   tz.initializeTimeZones();
   tz.setLocalLocation(tz.getLocation('Asia/Jakarta'));
   if (kDebugMode) {

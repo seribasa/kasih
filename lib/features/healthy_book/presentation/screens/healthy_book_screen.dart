@@ -5,6 +5,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
 class HealthyBookScreen extends StatelessWidget {
+  const HealthyBookScreen({super.key});
+
   void _navigateToPatientMedicalHistoryScreen(BuildContext context) {
     context.push(HealthyBookRoutePaths.chooseChildMedicalRecord.fullPath);
   }

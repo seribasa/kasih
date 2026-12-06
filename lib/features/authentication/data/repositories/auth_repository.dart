@@ -43,7 +43,7 @@ class AuthRepository {
     required String phone,
     required String token,
   }) async {
-    return await supabaseClient.auth.verifyOTP(
+    return supabaseClient.auth.verifyOTP(
       phone: phone,
       token: token,
       type: OtpType.sms,
@@ -58,7 +58,7 @@ class AuthRepository {
     required String email,
     required String password,
   }) async {
-    return await supabaseClient.auth.signUp(email: email, password: password);
+    return supabaseClient.auth.signUp(email: email, password: password);
   }
 
   Future<void> insertUserToDatabase({required UserProfile user}) async {
@@ -77,16 +77,16 @@ class AuthRepository {
   }
 
   Future<void> signOut() async {
-    return await supabaseClient.auth.signOut();
+    return supabaseClient.auth.signOut();
   }
 
   Future<bool> isSignedIn() async {
-    final currentUser = await supabaseClient.auth.currentUser;
+    final currentUser = supabaseClient.auth.currentUser;
     return currentUser != null;
   }
 
   Future<UserProfile?> getUser() async {
-    final user = await supabaseClient.auth.currentUser;
+    final user = supabaseClient.auth.currentUser;
     if (user == null) return null;
     final userExpand = await supabaseClient
         .from(_tableName)
@@ -158,7 +158,7 @@ class AuthRepository {
   }
 
   Future<bool> logInWithSeribaseOauth() async {
-    return await supabaseClient.auth.signInWithOAuth(
+    return supabaseClient.auth.signInWithOAuth(
       supabase.OAuthProvider.keycloak,
       scopes: 'openid',
       redirectTo:

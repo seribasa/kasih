@@ -5,11 +5,11 @@ import 'package:intl/intl.dart';
 class TabBarDiagnosisScreen extends StatelessWidget {
   final List<CheckupModel>? checkup;
 
-  const TabBarDiagnosisScreen({Key? key, this.checkup}) : super(key: key);
+  const TabBarDiagnosisScreen({super.key, this.checkup});
 
   @override
   Widget build(BuildContext context) {
-    if (checkup == null || checkup?.length == 0) {
+    if (checkup == null || checkup!.isEmpty) {
       return Center(child: Text('Belum ada data'));
     }
     return SingleChildScrollView(

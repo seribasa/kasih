@@ -22,7 +22,7 @@ class AppointmentBloc extends Bloc<AppointmentEvent, AppointmentState> {
     on<ChangeSortCriteriaEvent>(_onChangeSortCriteria);
   }
 
-  void _onLoadAppointments(LoadAppointmentsEvent event, Emitter emit) async {
+  Future<void> _onLoadAppointments(LoadAppointmentsEvent event, Emitter emit) async {
     emit(
       state.copyWith(statusGetAppointments: FormzSubmissionStatus.inProgress),
     );
@@ -47,7 +47,7 @@ class AppointmentBloc extends Bloc<AppointmentEvent, AppointmentState> {
     }
   }
 
-  void _onCreateAppointment(CreateAppointmentEvent event, Emitter emit) async {
+  Future<void> _onCreateAppointment(CreateAppointmentEvent event, Emitter emit) async {
     emit(state.copyWith(statusSubmit: FormzSubmissionStatus.inProgress));
     try {
       final appointment = event.appointment;
@@ -68,7 +68,7 @@ class AppointmentBloc extends Bloc<AppointmentEvent, AppointmentState> {
     }
   }
 
-  void _onUpdateAppointment(UpdateAppointmentEvent event, Emitter emit) async {
+  Future<void> _onUpdateAppointment(UpdateAppointmentEvent event, Emitter emit) async {
     emit(state.copyWith(statusSubmit: FormzSubmissionStatus.inProgress));
     try {
       final appointment = event.appointment;
@@ -89,7 +89,7 @@ class AppointmentBloc extends Bloc<AppointmentEvent, AppointmentState> {
     }
   }
 
-  void _onLoadAppointment(LoadAppointmentEvent event, Emitter emit) async {
+  Future<void> _onLoadAppointment(LoadAppointmentEvent event, Emitter emit) async {
     emit(
       state.copyWith(statusGetAppointment: FormzSubmissionStatus.inProgress),
     );
@@ -113,7 +113,7 @@ class AppointmentBloc extends Bloc<AppointmentEvent, AppointmentState> {
     }
   }
 
-  void _onChangeSortCriteria(
+  Future<void> _onChangeSortCriteria(
     ChangeSortCriteriaEvent event,
     Emitter emit,
   ) async {

@@ -10,7 +10,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
 
 class ResetEmailPasswordForm extends StatelessWidget {
-  const ResetEmailPasswordForm({Key? key}) : super(key: key);
+  const ResetEmailPasswordForm({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -69,15 +69,15 @@ class _ResetButton extends StatelessWidget {
       builder: (context, state) {
         return ButtonCustom(
           loading: state.status.isInProgress,
-          child: Text(
-            AppConstant.RESET_PASSWORD_LINK_ACTION,
-            style: TextStyle(fontSize: 15.0, color: Colors.white),
-          ),
           onPressed: state.email.isValid
               ? () => context
                   .read<ResetPasswordCubit>()
                   .resetPasswordFormSubmitted()
               : null,
+          child: Text(
+            AppConstant.RESET_PASSWORD_LINK_ACTION,
+            style: TextStyle(fontSize: 15.0, color: Colors.white),
+          ),
         );
       },
     );

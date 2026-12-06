@@ -98,6 +98,6 @@ class CalendarRepository {
     final box = await hiveInterface.openBox<CalendarActivityHive>(
       'calendar_activity',
     );
-    return await box.clear();
+    return box.clear();
   }
 }

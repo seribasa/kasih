@@ -16,7 +16,7 @@ class TextFormCustom extends StatelessWidget {
   final TextInputType? keyboardType;
   final Function(String)? onChanged;
   final String? errorText;
-  TextFormCustom({
+  const TextFormCustom({super.key, 
     this.labelIcon,
     this.labelIconText,
     this.label,

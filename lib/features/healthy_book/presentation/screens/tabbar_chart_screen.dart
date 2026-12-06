@@ -9,8 +9,7 @@ import '../../data/models/chart/height_chart.dart';
 class TabBarChartScreen extends StatelessWidget {
   final List<CheckupModel>? checkup;
   final ChildModel? child;
-  const TabBarChartScreen({Key? key, this.checkup, required this.child})
-      : super(key: key);
+  const TabBarChartScreen({super.key, this.checkup, required this.child});
 
   @override
   Widget build(BuildContext context) {

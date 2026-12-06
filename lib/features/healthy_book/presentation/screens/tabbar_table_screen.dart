@@ -5,7 +5,7 @@ import 'package:intl/intl.dart';
 class TabBarTableScreen extends StatelessWidget {
   final List<CheckupModel>? checkup;
 
-  const TabBarTableScreen({Key? key, this.checkup}) : super(key: key);
+  const TabBarTableScreen({super.key, this.checkup});
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +26,7 @@ class TabBarTableScreen extends StatelessWidget {
         ],
       );
     });
-    if (checkup == null || checkup?.length == 0) {
+    if (checkup == null || checkup!.isEmpty) {
       return Center(child: Text('Belum ada data'));
     }
 

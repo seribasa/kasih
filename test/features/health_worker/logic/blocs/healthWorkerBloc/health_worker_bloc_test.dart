@@ -5,7 +5,7 @@ import 'package:kasih/core/models/pagination_model.dart';
 import 'package:kasih/features/health_worker/data/models/health_worker_model.dart';
 import 'package:formz/formz.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 class MockHealthWorkerRepository extends Mock
     implements HealthWorkerRepository {}

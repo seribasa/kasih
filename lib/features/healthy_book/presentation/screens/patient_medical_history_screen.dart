@@ -15,7 +15,7 @@ import '../../logic/blocs/checkupBloc/checkup_bloc.dart';
 class PatientMedicalHistoryScreen extends StatelessWidget {
   final ChildModel? child;
 
-  const PatientMedicalHistoryScreen({Key? key, this.child}) : super(key: key);
+  const PatientMedicalHistoryScreen({super.key, this.child});
 
   @override
   Widget build(BuildContext context) {
@@ -54,13 +54,13 @@ class PatientMedicalHistoryScreen extends StatelessWidget {
 class PatientMedicalHistoryScaffold extends StatelessWidget {
   final ChildModel? child;
 
-  const PatientMedicalHistoryScaffold({Key? key, this.child}) : super(key: key);
+  const PatientMedicalHistoryScaffold({super.key, this.child});
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Container(
+        SizedBox(
           width: double.infinity,
           height: MediaQuery.of(context).size.height / 6,
           child: Card(

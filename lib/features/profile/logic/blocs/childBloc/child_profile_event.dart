@@ -7,14 +7,14 @@ abstract class ChildProfileEvent extends Equatable {
 class OnInitialEvent extends ChildProfileEvent {
   final ChildModel? child;
 
-  OnInitialEvent({this.child});
+  const OnInitialEvent({this.child});
 
   @override
   List<Object?> get props => [child];
 }
 
 class OnGetChildrenEvent extends ChildProfileEvent {
-  OnGetChildrenEvent();
+  const OnGetChildrenEvent();
 
   @override
   List<Object> get props => [];
@@ -23,7 +23,7 @@ class OnGetChildrenEvent extends ChildProfileEvent {
 class OnChangeNameEvent extends ChildProfileEvent {
   final String name;
 
-  OnChangeNameEvent(this.name);
+  const OnChangeNameEvent(this.name);
 
   @override
   List<Object> get props => [name];
@@ -32,7 +32,7 @@ class OnChangeNameEvent extends ChildProfileEvent {
 class OnChangeIdentityNumberEvent extends ChildProfileEvent {
   final String identityNumber;
 
-  OnChangeIdentityNumberEvent(this.identityNumber);
+  const OnChangeIdentityNumberEvent(this.identityNumber);
 
   @override
   List<Object> get props => [identityNumber];
@@ -41,7 +41,7 @@ class OnChangeIdentityNumberEvent extends ChildProfileEvent {
 class OnChangePlaceOfBirthEvent extends ChildProfileEvent {
   final String placeOfBirth;
 
-  OnChangePlaceOfBirthEvent(this.placeOfBirth);
+  const OnChangePlaceOfBirthEvent(this.placeOfBirth);
 
   @override
   List<Object> get props => [placeOfBirth];
@@ -50,7 +50,7 @@ class OnChangePlaceOfBirthEvent extends ChildProfileEvent {
 class OnChangeDateOfBirthEvent extends ChildProfileEvent {
   final DateTime dateOfBirth;
 
-  OnChangeDateOfBirthEvent(this.dateOfBirth);
+  const OnChangeDateOfBirthEvent(this.dateOfBirth);
 
   @override
   List<Object> get props => [dateOfBirth];
@@ -59,7 +59,7 @@ class OnChangeDateOfBirthEvent extends ChildProfileEvent {
 class OnChangeGenderEvent extends ChildProfileEvent {
   final String gender;
 
-  OnChangeGenderEvent(this.gender);
+  const OnChangeGenderEvent(this.gender);
 
   @override
   List<Object> get props => [gender];
@@ -68,21 +68,21 @@ class OnChangeGenderEvent extends ChildProfileEvent {
 class OnChangeBloodTypeEvent extends ChildProfileEvent {
   final String bloodType;
 
-  OnChangeBloodTypeEvent(this.bloodType);
+  const OnChangeBloodTypeEvent(this.bloodType);
 
   @override
   List<Object> get props => [bloodType];
 }
 
 class UpdateProfileEvent extends ChildProfileEvent {
-  UpdateProfileEvent();
+  const UpdateProfileEvent();
 
   @override
   List<Object> get props => [];
 }
 
 class CreateProfileEvent extends ChildProfileEvent {
-  CreateProfileEvent();
+  const CreateProfileEvent();
 
   @override
   List<Object> get props => [];
@@ -92,7 +92,7 @@ class UpdateProfilePhotoEvent extends ChildProfileEvent {
   final String id;
   final File photo;
 
-  UpdateProfilePhotoEvent({required this.photo, required this.id});
+  const UpdateProfilePhotoEvent({required this.photo, required this.id});
 
   @override
   List<Object> get props => [photo];

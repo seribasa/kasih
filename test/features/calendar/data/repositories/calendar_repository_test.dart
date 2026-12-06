@@ -112,7 +112,7 @@ void main() {
       );
 
       // Assert
-      expect(() async => await result, isA<void>());
+      expect(() async => result, isA<void>());
     });
   });
 
@@ -254,7 +254,7 @@ void main() {
         when(box.values).thenReturn([testEvent]);
 
         final res = calendarRepository.deleteEventLocal(eventModel);
-        expect(() async => await res, isA<void>());
+        expect(() async => res, isA<void>());
       },
     );
 

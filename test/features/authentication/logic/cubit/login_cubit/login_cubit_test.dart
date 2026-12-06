@@ -5,7 +5,7 @@ import 'package:kasih/features/authentication/data/repositories/auth_repository.
 import 'package:formz/formz.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:kasih/features/authentication/logic/cubit/login_cubit/login_cubit.dart';
 
 @GenerateMocks([AuthRepository])

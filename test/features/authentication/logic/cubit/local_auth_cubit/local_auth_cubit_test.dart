@@ -4,7 +4,7 @@ import 'package:formz/formz.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:kasih/features/authentication/logic/cubit/local_auth_cubit/local_auth_cubit.dart';
 
 @GenerateMocks([SharedPreferences])

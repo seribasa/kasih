@@ -13,7 +13,7 @@ import '../../../profile/presentation/screens/profile_screen.dart';
 import '../../logic/buttom_navbar/bottom_navbar_cubit.dart';
 
 class BottomNavbarWrapper extends StatelessWidget {
-  const BottomNavbarWrapper({Key? key}) : super(key: key);
+  const BottomNavbarWrapper({super.key});
 
   @override
   Widget build(BuildContext context) {

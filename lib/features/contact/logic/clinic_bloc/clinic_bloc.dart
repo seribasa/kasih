@@ -36,7 +36,7 @@ class ClinicBloc extends Bloc<ClinicEvent, ClinicState> {
     add(GetClinics());
   }
 
-  void _onGetClinics(GetClinics event, Emitter<ClinicState> emit) async {
+  Future<void> _onGetClinics(GetClinics event, Emitter<ClinicState> emit) async {
     emit(state.copyWith(statusGetClinic: FormzSubmissionStatus.inProgress));
     try {
       final clinics = await clinicRepository.getClinics(

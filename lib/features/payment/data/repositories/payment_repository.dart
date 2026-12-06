@@ -61,7 +61,7 @@ class PaymentRepository {
 
       return result;
     } catch (e) {
-      throw e;
+      rethrow;
     }
   }
 
@@ -89,7 +89,7 @@ class PaymentRepository {
 
       return result;
     } catch (e) {
-      throw e;
+      rethrow;
     }
   }
 }

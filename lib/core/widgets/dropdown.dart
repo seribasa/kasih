@@ -6,14 +6,14 @@ import 'package:flutter_form_builder/flutter_form_builder.dart';
 
 class DropdownPeltops extends StatelessWidget {
   const DropdownPeltops({
-    Key? key,
+    super.key,
     this.onChanged,
     required this.label,
     required this.initialValue,
     this.hint,
     required this.listItem,
     this.name,
-  }) : super(key: key);
+  });
   final Function(String?)? onChanged;
   final String? name;
   final String label;
@@ -45,7 +45,7 @@ class DropdownPeltops extends StatelessWidget {
               .map(
                 (val) => DropdownMenuItem(
                   value: val.first,
-                  child: Text('${val.second}'),
+                  child: Text(val.second),
                 ),
               )
               .toList(),

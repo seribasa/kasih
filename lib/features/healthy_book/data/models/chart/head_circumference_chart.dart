@@ -131,8 +131,8 @@ class _LineChart extends StatelessWidget {
     );
 
     return Padding(
-      child: Text(value.toInt().toString(), style: style),
       padding: const EdgeInsets.only(top: 10.0),
+      child: Text(value.toInt().toString(), style: style),
     );
   }
 
@@ -263,10 +263,10 @@ class GrafikLingkarKepala extends StatefulWidget {
   final List<CheckupModel>? listData;
   final bool isBoy;
   const GrafikLingkarKepala({
-    Key? key,
+    super.key,
     required this.listData,
     required this.isBoy,
-  }) : super(key: key);
+  });
 
   @override
   State<StatefulWidget> createState() => GrafikLingkarKepalaState();
@@ -310,7 +310,7 @@ class GrafikLingkarKepalaState extends State<GrafikLingkarKepala> {
           },
           onHorizontalDragUpdate: (dragUpdDet) {
             setState(() {
-              double primDelta = dragUpdDet.primaryDelta ?? 0.0;
+              final double primDelta = dragUpdDet.primaryDelta ?? 0.0;
 
               if (primDelta != 0) {
                 if (primDelta.isNegative) {

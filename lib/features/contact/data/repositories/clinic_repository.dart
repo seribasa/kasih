@@ -42,7 +42,7 @@ class ClinicRepository {
 
       return result;
     } catch (e) {
-      throw e;
+      rethrow;
     }
   }
 }

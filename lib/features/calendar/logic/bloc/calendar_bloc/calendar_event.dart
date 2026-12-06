@@ -8,7 +8,7 @@ abstract class CalendarEvent extends Equatable {
 }
 
 class CalendarEventLoaded extends CalendarEvent {
-  CalendarEventLoaded();
+  const CalendarEventLoaded();
 
   @override
   List<Object> get props => [];
@@ -17,7 +17,7 @@ class CalendarEventLoaded extends CalendarEvent {
 class SetSelectedDate extends CalendarEvent {
   final DateTime? selectedDate;
 
-  SetSelectedDate({required this.selectedDate});
+  const SetSelectedDate({required this.selectedDate});
 
   @override
   List<Object?> get props => [selectedDate];
@@ -26,7 +26,7 @@ class SetSelectedDate extends CalendarEvent {
 class SetFocusedDate extends CalendarEvent {
   final DateTime focusedDate;
 
-  SetFocusedDate({required this.focusedDate});
+  const SetFocusedDate({required this.focusedDate});
 
   @override
   List<Object> get props => [focusedDate];
@@ -35,7 +35,7 @@ class SetFocusedDate extends CalendarEvent {
 class SetCurrentPageDate extends CalendarEvent {
   final DateTime currentPageDate;
 
-  SetCurrentPageDate({required this.currentPageDate});
+  const SetCurrentPageDate({required this.currentPageDate});
 
   @override
   List<Object> get props => [currentPageDate];
@@ -44,7 +44,7 @@ class SetCurrentPageDate extends CalendarEvent {
 class SetFormat extends CalendarEvent {
   final CalendarFormat format;
 
-  SetFormat({required this.format});
+  const SetFormat({required this.format});
 
   @override
   List<Object> get props => [format];
@@ -53,7 +53,7 @@ class SetFormat extends CalendarEvent {
 class AddEvent extends CalendarEvent {
   final CalendarModel event;
 
-  AddEvent({required this.event});
+  const AddEvent({required this.event});
 
   @override
   List<Object> get props => [event];
@@ -62,7 +62,7 @@ class AddEvent extends CalendarEvent {
 class UpdateEvent extends CalendarEvent {
   final CalendarModel event;
 
-  UpdateEvent({required this.event});
+  const UpdateEvent({required this.event});
 
   @override
   List<Object> get props => [event];
@@ -71,7 +71,7 @@ class UpdateEvent extends CalendarEvent {
 class DeleteEvent extends CalendarEvent {
   final CalendarModel event;
 
-  DeleteEvent({required this.event});
+  const DeleteEvent({required this.event});
 
   @override
   List<Object> get props => [event];
@@ -80,7 +80,7 @@ class DeleteEvent extends CalendarEvent {
 class SetDateTimeForm extends CalendarEvent {
   final DateTime? value;
 
-  SetDateTimeForm({required this.value});
+  const SetDateTimeForm({required this.value});
 
   @override
   List<Object?> get props => [value];
@@ -89,7 +89,7 @@ class SetDateTimeForm extends CalendarEvent {
 class SetActivityForm extends CalendarEvent {
   final String? value;
 
-  SetActivityForm({required this.value});
+  const SetActivityForm({required this.value});
 
   @override
   List<Object?> get props => [value];

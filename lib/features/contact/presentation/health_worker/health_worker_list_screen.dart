@@ -9,8 +9,7 @@ import 'package:formz/formz.dart';
 class HealthWorkerListScreen extends StatelessWidget {
   final String name;
 
-  const HealthWorkerListScreen({Key? key, required this.name})
-    : super(key: key);
+  const HealthWorkerListScreen({super.key, required this.name});
 
   @override
   Widget build(BuildContext context) {

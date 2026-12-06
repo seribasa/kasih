@@ -21,7 +21,7 @@ class HealthWorkerBloc extends Bloc<HealthWorkerEvent, HealthWorkerState> {
     on<ChangeSearch>(_onChangeSearch);
   }
 
-  void _onGetHealthWorkers(
+  Future<void> _onGetHealthWorkers(
     GetHealthWorkers event,
     Emitter<HealthWorkerState> emit,
   ) async {

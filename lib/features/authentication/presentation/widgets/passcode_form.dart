@@ -11,7 +11,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
 
 class PasscodeForm extends StatelessWidget {
-  const PasscodeForm({Key? key}) : super(key: key);
+  const PasscodeForm({super.key});
   @override
   Widget build(BuildContext context) {
     return BlocListener<LocalAuthCubit, LocalAuthState>(
@@ -41,7 +41,7 @@ class PasscodeForm extends StatelessWidget {
 }
 
 class _TextHeader extends StatelessWidget {
-  const _TextHeader({Key? key}) : super(key: key);
+  const _TextHeader();
 
   @override
   Widget build(BuildContext context) {
@@ -95,7 +95,7 @@ class _PasscodeInput extends StatelessWidget {
 }
 
 class _NextButton extends StatelessWidget {
-  const _NextButton({Key? key}) : super(key: key);
+  const _NextButton();
   @override
   Widget build(BuildContext context) {
     return BlocListener<LocalAuthCubit, LocalAuthState>(

@@ -13,6 +13,6 @@ extension StringExtension on String? {
     if (this?.startsWith('0') == true) {
       return this?.replaceFirst('0', '') ?? '';
     }
-    return this.orEmpty;
+    return orEmpty;
   }
 }

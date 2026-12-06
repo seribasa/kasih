@@ -21,10 +21,10 @@ class VaccinationRegisterScreen extends StatelessWidget {
   final HealthWorkerModel nakes;
 
   const VaccinationRegisterScreen({
-    Key? key,
+    super.key,
     required this.anak,
     required this.nakes,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -58,13 +58,13 @@ class _VaccinationRegisterScaffoldState
   final kFirstDay = DateTime.now().add(Duration(days: 1));
   final kLastDay = DateTime(DateTime.now().year + 1);
 
-  setSelectedRadioTile(Schedule? val) {
+  void setSelectedRadioTile(Schedule? val) {
     setState(() {
       selectedRadioTile = val;
     });
   }
 
-  setNoteValue(String val) {
+  void setNoteValue(String val) {
     setState(() {
       _note = val;
     });
@@ -137,8 +137,7 @@ class _VaccinationRegisterScaffoldState
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Nama Nakes: ' +
-                                (widget.healthWorker.fullName ?? '-'),
+                            'Nama Nakes: ${widget.healthWorker.fullName ?? '-'}',
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 15,
@@ -153,7 +152,7 @@ class _VaccinationRegisterScaffoldState
                                 SizedBox(height: 5),
                               ],
                             );
-                          }).toList(),
+                          }),
                           SizedBox(height: 20),
                           TextField(
                             readOnly: true,

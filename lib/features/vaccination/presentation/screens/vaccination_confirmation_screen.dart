@@ -23,8 +23,7 @@ import '../../logic/blocs/appointmentBloc/appointment_bloc.dart';
 class VaccinationConfirmationScreen extends StatelessWidget {
   final String appointmentId;
 
-  const VaccinationConfirmationScreen({Key? key, required this.appointmentId})
-    : super(key: key);
+  const VaccinationConfirmationScreen({super.key, required this.appointmentId});
 
   @override
   Widget build(BuildContext context) {
@@ -301,7 +300,9 @@ class _PaymentButtonsRow extends StatelessWidget {
                 if (gateway == 'midtrans') {
                   final paymentUrl = payment?.redirectUrl ?? '';
                   final paymentUri = Uri.parse(paymentUrl);
-                  if (await canLaunchUrl(paymentUri)) {
+                  final canLaunch = await canLaunchUrl(paymentUri);
+                  if (!context.mounted) return;
+                  if (canLaunch) {
                     await showDialog(
                       context: context,
                       builder: (context) {
@@ -348,11 +349,13 @@ class _PaymentButtonsRow extends StatelessWidget {
                   );
                   await stripe.Stripe.instance.presentPaymentSheet();
                 }
+                if (!context.mounted) return;
                 context.read<AppointmentBloc>().add(
                   LoadAppointmentEvent(appointmentId),
                 );
               } catch (e) {
                 log('Error launching payment: $e');
+                if (!context.mounted) return;
                 snackbarCustom(
                   'Terjadi kesalahan saat melakukan pembayaran',
                 ).show(context);

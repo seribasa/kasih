@@ -13,10 +13,10 @@ class ChooseHealthWorkerScreen extends StatelessWidget {
   final Function(HealthWorkerModel)? onSelected;
 
   const ChooseHealthWorkerScreen({
-    Key? key,
+    super.key,
     required this.child,
     this.onSelected,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -102,7 +102,7 @@ class _ChooseHealthWorkerScaffoldState
                 ),
               ),
               Expanded(
-                child: Container(
+                child: SizedBox(
                   width: double.infinity,
                   child: BlocListener<HealthWorkerBloc, HealthWorkerState>(
                     listener: (context, state) {

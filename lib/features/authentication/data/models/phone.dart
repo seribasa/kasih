@@ -16,7 +16,7 @@ class Phone extends FormzInput<String, PhoneValidationError> {
   const Phone.initial() : super.pure('');
 
   /// {@macro phone}
-  const Phone.dirty([String value = '']) : super.dirty(value);
+  const Phone.dirty([super.value = '']) : super.dirty();
 
   /// E.164 national significant numbers: 6 to 15 digits, with optional leading zero.
   /// Supports Indonesian numbers (8-13 digits) as well as international numbers

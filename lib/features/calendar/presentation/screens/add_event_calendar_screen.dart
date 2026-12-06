@@ -19,7 +19,7 @@ import '../../data/models/calendar_model.dart';
 import '../../logic/bloc/calendar_bloc/calendar_bloc.dart';
 
 class AddEventCalendarScreen extends StatelessWidget {
-  const AddEventCalendarScreen({Key? key}) : super(key: key);
+  const AddEventCalendarScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +31,7 @@ class AddEventCalendarScreen extends StatelessWidget {
 }
 
 class AddEventCalendar extends StatelessWidget {
-  const AddEventCalendar({Key? key}) : super(key: key);
+  const AddEventCalendar({super.key});
 
   @override
   Widget build(BuildContext context) {

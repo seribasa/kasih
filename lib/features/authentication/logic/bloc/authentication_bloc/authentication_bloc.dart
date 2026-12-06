@@ -55,17 +55,17 @@ class AuthenticationBloc
     });
   }
 
-  void _splash() async {
+  Future<void> _splash() async {
     Future.delayed(const Duration(seconds: 3), () {
       add(AppStarted());
     });
   }
 
-  void _onAppStarted(
+  Future<void> _onAppStarted(
     AppStarted event,
     Emitter<AuthenticationState> emit,
   ) async {
-    print('AppStarted');
+    log('AppStarted');
     emit(Loading());
     try {
       final isSignedIn = await authRepository.isSignedIn();
@@ -85,7 +85,7 @@ class AuthenticationBloc
     }
   }
 
-  void _onLoggedIn(LoggedIn event, Emitter<AuthenticationState> emit) async {
+  Future<void> _onLoggedIn(LoggedIn event, Emitter<AuthenticationState> emit) async {
     emit(Loading());
     final data = await authRepository.getUser();
     if (data == null) {
@@ -95,7 +95,7 @@ class AuthenticationBloc
     emit(Authenticated(user: data));
   }
 
-  void _onLoggedOut(LoggedOut event, Emitter<AuthenticationState> emit) async {
+  Future<void> _onLoggedOut(LoggedOut event, Emitter<AuthenticationState> emit) async {
     emit(Loading());
     final isSeenOnboarding = await splashRepository.isSeen();
     await authRepository.signOut().then((_) {

@@ -8,7 +8,7 @@ import 'package:kasih/features/profile/logic/blocs/childBloc/child_profile_bloc.
 import 'package:formz/formz.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 import 'child_profile_bloc_test.mocks.dart';
 

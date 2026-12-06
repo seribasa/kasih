@@ -213,7 +213,7 @@ class _ChildProfileScaffold extends StatelessWidget {
 class _HeaderChildProfile extends StatelessWidget {
   final ChildModel? child;
 
-  const _HeaderChildProfile({Key? key, required this.child}) : super(key: key);
+  const _HeaderChildProfile({required this.child});
 
   @override
   Widget build(BuildContext context) {
@@ -225,7 +225,7 @@ class _HeaderChildProfile extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             _PhotoProfile(url: child?.photoURL, id: child?.id),
-            Text('Umur: ' + (child?.umurAnak ?? emptyString)),
+            Text('Umur: ${child?.umurAnak ?? emptyString}'),
           ],
         ),
       ),
@@ -236,7 +236,7 @@ class _HeaderChildProfile extends StatelessWidget {
 class _SaveButton extends StatelessWidget {
   final ChildProfileScreenMode mode;
 
-  const _SaveButton({Key? key, required this.mode}) : super(key: key);
+  const _SaveButton({required this.mode});
 
   @override
   Widget build(BuildContext context) {
@@ -266,8 +266,7 @@ class _PhotoProfile extends StatelessWidget {
   final String? id;
   final String? url;
 
-  const _PhotoProfile({Key? key, required this.url, required this.id})
-    : super(key: key);
+  const _PhotoProfile({required this.url, required this.id});
 
   @override
   Widget build(BuildContext context) {

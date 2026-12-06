@@ -14,7 +14,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
 
 class LoginPhoneForm extends StatelessWidget {
-  const LoginPhoneForm({Key? key}) : super(key: key);
+  const LoginPhoneForm({super.key});
   @override
   Widget build(BuildContext context) {
     return BlocListener<LoginPhoneCubit, LoginPhoneState>(
@@ -136,10 +136,6 @@ class _LoginButton extends StatelessWidget {
     return BlocBuilder<LoginPhoneCubit, LoginPhoneState>(
       builder: (context, state) {
         return ButtonCustom(
-          child: const Text(
-            'Kirim Kode OTP',
-            style: TextStyle(fontSize: 15.0, color: Colors.white),
-          ),
           loading: state.status.isInProgress,
           onPressed:
               state.phone.isValid && state.countryCode.isValid
@@ -148,6 +144,10 @@ class _LoginButton extends StatelessWidget {
                     context.read<LoginPhoneCubit>().sendOtp();
                   }
                   : null,
+          child: const Text(
+            'Kirim Kode OTP',
+            style: TextStyle(fontSize: 15.0, color: Colors.white),
+          ),
         );
       },
     );
