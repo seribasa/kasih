@@ -1,8 +1,8 @@
 import 'dart:collection';
 
+import 'package:flutter_test/flutter_test.dart';
 import 'package:kasih/features/calendar/data/models/calendar_model.dart';
 import 'package:kasih/features/calendar/data/models/hive_calendar_activity_model.dart';
-import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('CalendarModel', () {
@@ -10,7 +10,6 @@ void main() {
       uid: 'testUid',
       activity: 'testActivity',
       date: DateTime.now(),
-      readOnly: false,
       documentID: 'testDocumentID',
     );
 
@@ -107,28 +106,24 @@ void main() {
           uid: 'testUid',
           activity: 'testActivity',
           date: date1,
-          readOnly: false,
           documentID: 'testDocumentID',
         ),
         CalendarModel(
           uid: 'testUid2',
           activity: 'testActivity2',
           date: date1,
-          readOnly: false,
           documentID: 'testDocumentID2',
         ),
         CalendarModel(
           uid: 'testUid3',
           activity: 'testActivity3',
           date: date2,
-          readOnly: false,
           documentID: 'testDocumentID3',
         ),
         CalendarModel(
           uid: 'testUid4',
           activity: 'testActivity4',
           date: date2,
-          readOnly: false,
           documentID: 'testDocumentID4',
         ),
       ];
@@ -153,7 +148,6 @@ void main() {
       uid: 'testUid',
       activity: 'testActivity',
       date: DateTime.now(),
-      readOnly: false,
       documentID: 'testDocumentID',
     );
 
@@ -168,7 +162,6 @@ void main() {
             uid: 'testUid2',
             activity: 'testActivity',
             date: DateTime.now(),
-            readOnly: false,
             documentID: 'testDocumentID',
           );
       expect(result, equals(false));
@@ -181,7 +174,7 @@ void main() {
       () {
         final result = CalendarModel.vaccinationSchedules(
           'testUid',
-          DateTime(2024, 1, 1),
+          DateTime(2024),
           'childName',
         );
         expect(result, isA<List<CalendarModel>>());

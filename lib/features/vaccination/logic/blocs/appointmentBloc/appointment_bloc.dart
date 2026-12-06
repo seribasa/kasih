@@ -1,13 +1,12 @@
 import 'package:bloc/bloc.dart';
-import 'package:kasih/features/vaccination/data/models/appointment_model.dart';
-import 'package:kasih/features/vaccination/data/models/appointment_payment_entity.dart';
-import 'package:kasih/features/vaccination/data/repositories/appointment_repository.dart';
 import 'package:equatable/equatable.dart';
 import 'package:formz/formz.dart';
 import 'package:injectable/injectable.dart';
+import 'package:kasih/features/vaccination/data/models/appointment_model.dart';
+import 'package:kasih/features/vaccination/data/models/appointment_payment_entity.dart';
+import 'package:kasih/features/vaccination/data/repositories/appointment_repository.dart';
 
 part 'appointment_event.dart';
-
 part 'appointment_state.dart';
 
 @injectable
@@ -22,7 +21,7 @@ class AppointmentBloc extends Bloc<AppointmentEvent, AppointmentState> {
     on<ChangeSortCriteriaEvent>(_onChangeSortCriteria);
   }
 
-  void _onLoadAppointments(LoadAppointmentsEvent event, Emitter emit) async {
+  Future<void> _onLoadAppointments(LoadAppointmentsEvent event, Emitter<AppointmentState> emit) async {
     emit(
       state.copyWith(statusGetAppointments: FormzSubmissionStatus.inProgress),
     );
@@ -47,7 +46,7 @@ class AppointmentBloc extends Bloc<AppointmentEvent, AppointmentState> {
     }
   }
 
-  void _onCreateAppointment(CreateAppointmentEvent event, Emitter emit) async {
+  Future<void> _onCreateAppointment(CreateAppointmentEvent event, Emitter<AppointmentState> emit) async {
     emit(state.copyWith(statusSubmit: FormzSubmissionStatus.inProgress));
     try {
       final appointment = event.appointment;
@@ -68,7 +67,7 @@ class AppointmentBloc extends Bloc<AppointmentEvent, AppointmentState> {
     }
   }
 
-  void _onUpdateAppointment(UpdateAppointmentEvent event, Emitter emit) async {
+  Future<void> _onUpdateAppointment(UpdateAppointmentEvent event, Emitter<AppointmentState> emit) async {
     emit(state.copyWith(statusSubmit: FormzSubmissionStatus.inProgress));
     try {
       final appointment = event.appointment;
@@ -89,7 +88,7 @@ class AppointmentBloc extends Bloc<AppointmentEvent, AppointmentState> {
     }
   }
 
-  void _onLoadAppointment(LoadAppointmentEvent event, Emitter emit) async {
+  Future<void> _onLoadAppointment(LoadAppointmentEvent event, Emitter<AppointmentState> emit) async {
     emit(
       state.copyWith(statusGetAppointment: FormzSubmissionStatus.inProgress),
     );
@@ -113,9 +112,9 @@ class AppointmentBloc extends Bloc<AppointmentEvent, AppointmentState> {
     }
   }
 
-  void _onChangeSortCriteria(
+  Future<void> _onChangeSortCriteria(
     ChangeSortCriteriaEvent event,
-    Emitter emit,
+    Emitter<AppointmentState> emit,
   ) async {
     emit(state.copyWith(sortCriteria: event.sortCriteria));
   }

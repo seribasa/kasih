@@ -1,5 +1,11 @@
 import 'dart:developer';
 
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_stripe/flutter_stripe.dart' as stripe;
+import 'package:formz/formz.dart';
+import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:kasih/core/extension.dart';
 import 'package:kasih/core/utils/constant.dart';
 import 'package:kasih/core/widgets/button_custom.dart';
@@ -7,13 +13,7 @@ import 'package:kasih/core/widgets/error.dart';
 import 'package:kasih/features/payment/data/models/order_model.dart';
 import 'package:kasih/injection.dart';
 import 'package:kasih/routers/route_paths/root_route_paths.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_stripe/flutter_stripe.dart' as stripe;
-import 'package:formz/formz.dart';
-import 'package:go_router/go_router.dart';
 import 'package:qr_flutter/qr_flutter.dart';
-import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
@@ -23,8 +23,7 @@ import '../../logic/blocs/appointmentBloc/appointment_bloc.dart';
 class VaccinationConfirmationScreen extends StatelessWidget {
   final String appointmentId;
 
-  const VaccinationConfirmationScreen({Key? key, required this.appointmentId})
-    : super(key: key);
+  const VaccinationConfirmationScreen({super.key, required this.appointmentId});
 
   @override
   Widget build(BuildContext context) {
@@ -80,7 +79,7 @@ class _VaccinationConfirmationScaffold extends StatelessWidget {
             }
             return DateFormat('dd MMMM yyyy').format(appointment!.date!);
           }();
-          return Container(
+          return ColoredBox(
             color: Colors.black,
             child: Card(
               margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -301,8 +300,10 @@ class _PaymentButtonsRow extends StatelessWidget {
                 if (gateway == 'midtrans') {
                   final paymentUrl = payment?.redirectUrl ?? '';
                   final paymentUri = Uri.parse(paymentUrl);
-                  if (await canLaunchUrl(paymentUri)) {
-                    await showDialog(
+                  final canLaunch = await canLaunchUrl(paymentUri);
+                  if (!context.mounted) return;
+                  if (canLaunch) {
+                    await showDialog<void>(
                       context: context,
                       builder: (context) {
                         return Dialog.fullscreen(
@@ -341,18 +342,19 @@ class _PaymentButtonsRow extends StatelessWidget {
                   await stripe.Stripe.instance.initPaymentSheet(
                     paymentSheetParameters: stripe.SetupPaymentSheetParameters(
                       paymentIntentClientSecret: payment?.token,
-                      customFlow: false,
                       style: ThemeMode.light,
                       merchantDisplayName: 'Kasih',
                     ),
                   );
                   await stripe.Stripe.instance.presentPaymentSheet();
                 }
+                if (!context.mounted) return;
                 context.read<AppointmentBloc>().add(
                   LoadAppointmentEvent(appointmentId),
                 );
               } catch (e) {
                 log('Error launching payment: $e');
+                if (!context.mounted) return;
                 snackbarCustom(
                   'Terjadi kesalahan saat melakukan pembayaran',
                 ).show(context);

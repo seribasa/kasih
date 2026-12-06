@@ -5,9 +5,17 @@ on:
     branches: [main, develop, '**']
   pull_request:
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      upload_artifacts:
+        description: Build debug APK and upload CI artifacts
+        type: boolean
+        default: true
 
 permissions:
   contents: read
+  security-events: write
+  pull-requests: write
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
@@ -22,6 +30,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Set up JDK 17
@@ -48,6 +57,10 @@ jobs:
           flutter pub get
           dart run build_runner build --delete-conflicting-outputs
 
+      - name: Scan lint (dart format)
+        run: |
+          dart format --output=none --set-exit-if-changed lib test || echo "::warning::Formatting differences detected by dart format"
+
       - name: Analyze
         run: flutter analyze
 
@@ -55,6 +68,7 @@ jobs:
         run: flutter test --coverage --reporter expanded
 
       - name: Upload coverage
+        if: ${{ inputs.upload_artifacts != false }}
         uses: actions/upload-artifact@v4
         with:
           name: coverage-${{ github.run_id }}
@@ -63,15 +77,41 @@ jobs:
           retention-days: 14
 
       - name: Build
+        if: ${{ inputs.upload_artifacts != false }}
         run: flutter build apk --debug
 
       - name: Upload apk
+        if: ${{ inputs.upload_artifacts != false }}
         uses: actions/upload-artifact@v4
         with:
           name: e-patient-ci-debug-${{ github.run_id }}
           path: build/app/outputs/flutter-apk/app-debug.apk
           if-no-files-found: error
           retention-days: 7
+
+      - name: Run Flutterscan (OWASP Mobile)
+        uses: scapia-oss/flutterscan@v1.0.0
+        with:
+          input_path: '.'
+
+      - name: Run Flutter Security Analyzer (MASVS SARIF)
+        uses: eCaleb/flutter-security-analyzer@main
+        with:
+          path: '.'
+          fail-on: 'high'
+          upload-sarif: 'true'
+
+      - name: Scan for Secrets (Gitleaks)
+        run: |
+          GITLEAKS_VERSION="8.24.2"
+          curl -sSL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" | tar -xz -C /usr/local/bin gitleaks
+          gitleaks detect --source . --verbose --redact
+
+      - name: Scan Dependencies (OSV)
+        uses: google/osv-scanner-action/osv-scanner-action@v2.7.1
+        with:
+          scan-args: |-
+            --lockfile=pubspec.lock
 
       - name: Remove environment file
         if: always()

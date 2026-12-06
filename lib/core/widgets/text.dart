@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class TitleText extends StatelessWidget {
-  const TitleText({Key? key, required this.text}) : super(key: key);
+  const TitleText({super.key, required this.text});
   final String text;
 
   @override
@@ -14,7 +14,7 @@ class TitleText extends StatelessWidget {
 }
 
 class ButtonText extends StatelessWidget {
-  const ButtonText({Key? key, required this.text}) : super(key: key);
+  const ButtonText({super.key, required this.text});
   final String text;
 
   @override
@@ -31,8 +31,7 @@ class ButtonText extends StatelessWidget {
 }
 
 class LabelText extends StatelessWidget {
-  const LabelText({Key? key, required this.text, this.color = Colors.black})
-      : super(key: key);
+  const LabelText({super.key, required this.text, this.color = Colors.black});
   final String text;
   final Color color;
 

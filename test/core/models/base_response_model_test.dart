@@ -1,10 +1,10 @@
-import 'package:kasih/core/models/base_response_model.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kasih/core/models/base_response_model.dart';
 
 void main() {
   group('BaseResponse', () {
     test('should create BaseResponse instance with default values', () {
-      final response = BaseResponse();
+      final response = BaseResponse<dynamic>();
 
       expect(response.isSuccessful, false);
       expect(response.message, null);
@@ -28,7 +28,6 @@ void main() {
 
     test('copyWith should return new instance with updated values', () {
       final response = BaseResponse(
-        isSuccessful: false,
         message: 'Initial',
         error: 'InitialError',
         data: 'InitialData',

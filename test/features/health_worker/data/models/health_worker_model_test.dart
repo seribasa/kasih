@@ -1,5 +1,5 @@
-import 'package:kasih/features/health_worker/data/models/clinic_model.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kasih/features/health_worker/data/models/clinic_model.dart';
 import 'package:kasih/features/health_worker/data/models/health_worker_model.dart';
 
 void main() {
@@ -159,10 +159,7 @@ void main() {
       test('omits null values', () {
         final healthWorker = HealthWorkerModel(
           id: '1',
-          clinic: null,
           email: 'test@example.com',
-          schedules: null,
-          practiceSchedules: null,
           kartuKeluarga: '1234567890',
           fullName: 'John Doe',
           nik: '9876543210',
@@ -170,7 +167,6 @@ void main() {
           photoURL: 'http://example.com/photo.jpg',
           profession: 'Doctor',
           date_of_birth: DateTime.parse('1980-01-01T00:00:00.000Z'),
-          place_of_date: null,
         );
 
         final map = healthWorker.toSeribase();

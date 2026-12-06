@@ -1,14 +1,13 @@
+import 'package:flutter/material.dart';
 import 'package:kasih/core/utils/constant.dart';
 import 'package:kasih/core/widgets/spacer.dart';
 import 'package:kasih/core/widgets/text.dart';
-import 'package:flutter/material.dart';
 
 class ErrorContainer extends StatelessWidget {
   final VoidCallback? onRefresh;
   final String? message;
   final String? title;
-  const ErrorContainer({Key? key, this.onRefresh, this.message, this.title})
-      : super(key: key);
+  const ErrorContainer({super.key, this.onRefresh, this.message, this.title});
 
   @override
   Widget build(BuildContext context) {

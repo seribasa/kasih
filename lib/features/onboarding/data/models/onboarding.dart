@@ -31,7 +31,7 @@ class SliderModel {
 }
 
 List<SliderModel> getSlides() {
-  List<SliderModel> slides = [];
+  final List<SliderModel> slides = [];
   SliderModel sliderModel = SliderModel();
 
   //1
@@ -42,7 +42,7 @@ List<SliderModel> getSlides() {
   sliderModel.setImageAssetPath("assets/images/e_patient_logo.png");
   slides.add(sliderModel);
 
-  sliderModel = new SliderModel();
+  sliderModel = SliderModel();
 
   //2
   sliderModel.setDesc(
@@ -52,7 +52,7 @@ List<SliderModel> getSlides() {
   sliderModel.setImageAssetPath("assets/images/e_patient_care.png");
   slides.add(sliderModel);
 
-  sliderModel = new SliderModel();
+  sliderModel = SliderModel();
 
   return slides;
 }

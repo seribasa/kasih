@@ -1,5 +1,5 @@
-import 'package:kasih/core/utils/oauth_redirect.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kasih/core/utils/oauth_redirect.dart';
 
 void main() {
   test('defaults to the Kasih HTTPS callback domain', () {

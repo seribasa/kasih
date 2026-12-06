@@ -1,4 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:formz/formz.dart';
 import 'package:kasih/features/healthy_book/presentation/screens/tabbar_action_screen.dart';
 import 'package:kasih/features/healthy_book/presentation/screens/tabbar_chart_screen.dart';
 import 'package:kasih/features/healthy_book/presentation/screens/tabbar_diagnosa_screen.dart';
@@ -6,16 +9,13 @@ import 'package:kasih/features/healthy_book/presentation/screens/tabbar_table_sc
 import 'package:kasih/features/healthy_book/presentation/screens/tabbar_vaccine_screen.dart';
 import 'package:kasih/features/profile/data/models/child_model.dart';
 import 'package:kasih/injection.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:formz/formz.dart';
 
 import '../../logic/blocs/checkupBloc/checkup_bloc.dart';
 
 class PatientMedicalHistoryScreen extends StatelessWidget {
   final ChildModel? child;
 
-  const PatientMedicalHistoryScreen({Key? key, this.child}) : super(key: key);
+  const PatientMedicalHistoryScreen({super.key, this.child});
 
   @override
   Widget build(BuildContext context) {
@@ -54,13 +54,13 @@ class PatientMedicalHistoryScreen extends StatelessWidget {
 class PatientMedicalHistoryScaffold extends StatelessWidget {
   final ChildModel? child;
 
-  const PatientMedicalHistoryScaffold({Key? key, this.child}) : super(key: key);
+  const PatientMedicalHistoryScaffold({super.key, this.child});
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Container(
+        SizedBox(
           width: double.infinity,
           height: MediaQuery.of(context).size.height / 6,
           child: Card(
@@ -68,7 +68,6 @@ class PatientMedicalHistoryScaffold extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.all(10.0),
               child: Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   ClipOval(
                     child: SizedBox(
@@ -123,7 +122,7 @@ class PatientMedicalHistoryScaffold extends StatelessWidget {
                 length: 5,
                 child: Column(
                   children: [
-                    Container(
+                    ColoredBox(
                       color: Theme.of(context).primaryColor,
                       child: const TabBar(
                         indicatorColor: Colors.white,

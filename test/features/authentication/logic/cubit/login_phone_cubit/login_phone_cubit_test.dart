@@ -1,11 +1,11 @@
 import 'package:bloc_test/bloc_test.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:formz/formz.dart';
 import 'package:kasih/features/authentication/data/models/country_code.dart';
 import 'package:kasih/features/authentication/data/models/otp.dart';
 import 'package:kasih/features/authentication/data/models/phone.dart';
 import 'package:kasih/features/authentication/data/repositories/auth_repository.dart';
 import 'package:kasih/features/authentication/logic/cubit/login_phone_cubit/login_phone_cubit.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:formz/formz.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -220,7 +220,6 @@ void main() {
           () => [
             LoginPhoneState(
               verId: "123456",
-              status: FormzSubmissionStatus.initial,
             ),
           ],
     );

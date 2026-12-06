@@ -1,11 +1,11 @@
 import 'package:bloc_test/bloc_test.dart';
-import 'package:kasih/features/contact/logic/clinic_bloc/clinic_bloc.dart';
-import 'package:kasih/features/contact/data/repositories/clinic_repository.dart';
-import 'package:kasih/core/models/pagination_model.dart';
-import 'package:kasih/features/health_worker/data/models/clinic_model.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:formz/formz.dart';
+import 'package:kasih/core/models/pagination_model.dart';
+import 'package:kasih/features/contact/data/repositories/clinic_repository.dart';
+import 'package:kasih/features/contact/logic/clinic_bloc/clinic_bloc.dart';
+import 'package:kasih/features/health_worker/data/models/clinic_model.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:test/test.dart';
 
 class MockClinicRepository extends Mock implements ClinicRepository {}
 
@@ -73,18 +73,17 @@ void main() {
         ).thenAnswer(
           (_) async => BasePagination<ClinicModel>(
             data: <ClinicModel>[],
-            metadata: MetadataPaginationModel(total: 2, page: 1, perPage: 10),
+            metadata: MetadataPaginationModel(total: 2, perPage: 10),
           ),
         );
         return clinicBloc;
       },
       seed: () => ClinicState(
-        page: 1,
         clinics: BasePagination<ClinicModel>(
           data: <ClinicModel>[
             ClinicModel(id: '1', name: 'Clinic 1', address: 'Address 1'),
           ],
-          metadata: MetadataPaginationModel(total: 2, page: 1, perPage: 10),
+          metadata: MetadataPaginationModel(total: 2, perPage: 10),
         ),
       ),
       act: (bloc) => bloc.add(ChangePage(2)),
@@ -95,7 +94,7 @@ void main() {
             data: <ClinicModel>[
               ClinicModel(id: '1', name: 'Clinic 1', address: 'Address 1'),
             ],
-            metadata: MetadataPaginationModel(total: 2, page: 1, perPage: 10),
+            metadata: MetadataPaginationModel(total: 2, perPage: 10),
           ),
         ),
         ClinicState(
@@ -104,7 +103,7 @@ void main() {
             data: <ClinicModel>[
               ClinicModel(id: '1', name: 'Clinic 1', address: 'Address 1'),
             ],
-            metadata: MetadataPaginationModel(total: 2, page: 1, perPage: 10),
+            metadata: MetadataPaginationModel(total: 2, perPage: 10),
           ),
           statusGetClinic: FormzSubmissionStatus.inProgress,
         ),
@@ -114,7 +113,7 @@ void main() {
             data: <ClinicModel>[
               ClinicModel(id: '1', name: 'Clinic 1', address: 'Address 1'),
             ],
-            metadata: MetadataPaginationModel(total: 2, page: 1, perPage: 10),
+            metadata: MetadataPaginationModel(total: 2, perPage: 10),
           ),
           statusGetClinic: FormzSubmissionStatus.success,
         ),
@@ -125,7 +124,7 @@ void main() {
       'emits new state with updated page when ChangePage is added',
       build: () => clinicBloc,
       act: (bloc) => bloc.add(ChangePage(3)),
-      expect: () => [],
+      expect: () => <ClinicState>[],
     );
 
     blocTest<ClinicBloc, ClinicState>(
@@ -144,15 +143,13 @@ void main() {
       },
       act: (bloc) => bloc.add(ChangeSearch('Clinic')),
       expect: () => [
-        ClinicState(search: 'Clinic', page: 1),
+        ClinicState(search: 'Clinic'),
         ClinicState(
           search: 'Clinic',
-          page: 1,
           statusGetClinic: FormzSubmissionStatus.inProgress,
         ),
         ClinicState(
           search: 'Clinic',
-          page: 1,
           clinics: BasePagination<ClinicModel>(data: <ClinicModel>[]),
           statusGetClinic: FormzSubmissionStatus.success,
         ),

@@ -1,4 +1,4 @@
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:kasih/core/utils/datetime_extension.dart';
 
 void main() {

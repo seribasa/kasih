@@ -31,7 +31,7 @@ class PaymentInitiateRequestModel extends Equatable {
         }
         try {
           return List<ItemModel>.from(
-            data['items'].map((x) => ItemModel.fromSeribase(x)),
+            data['items'].map((dynamic x) => ItemModel.fromSeribase(x)),
           );
         } catch (e) {
           return null;

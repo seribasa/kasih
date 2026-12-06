@@ -1,11 +1,11 @@
-import 'package:kasih/features/healthy_book/data/models/checkup_model.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:kasih/features/healthy_book/data/models/checkup_model.dart';
 
 class TabBarTableScreen extends StatelessWidget {
   final List<CheckupModel>? checkup;
 
-  const TabBarTableScreen({Key? key, this.checkup}) : super(key: key);
+  const TabBarTableScreen({super.key, this.checkup});
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +26,7 @@ class TabBarTableScreen extends StatelessWidget {
         ],
       );
     });
-    if (checkup == null || checkup?.length == 0) {
+    if (checkup == null || checkup!.isEmpty) {
       return Center(child: Text('Belum ada data'));
     }
 

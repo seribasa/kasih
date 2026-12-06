@@ -1,13 +1,12 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:kasih/core/extension.dart';
 import 'package:flutter/material.dart';
+import 'package:kasih/core/extension.dart';
 
 class ProfilePictureFromUrl extends StatelessWidget {
   final String? url;
   final VoidCallback? onPressedCamera;
 
-  const ProfilePictureFromUrl({Key? key, this.url, this.onPressedCamera})
-      : super(key: key);
+  const ProfilePictureFromUrl({super.key, this.url, this.onPressedCamera});
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +18,6 @@ class ProfilePictureFromUrl extends StatelessWidget {
         children: [
           if (isUrlSafe) ...[
             Align(
-              alignment: Alignment.center,
               child: CachedNetworkImage(
                 imageUrl: url ?? emptyString,
                 placeholder: (context, url) =>
@@ -35,7 +33,6 @@ class ProfilePictureFromUrl extends StatelessWidget {
           ],
           if (!isUrlSafe) ...[
             Align(
-              alignment: Alignment.center,
               child: Icon(Icons.photo_outlined, size: 50, color: Colors.grey),
             ),
           ],

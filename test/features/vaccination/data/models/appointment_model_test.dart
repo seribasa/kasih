@@ -1,7 +1,7 @@
+import 'package:flutter_test/flutter_test.dart';
 import 'package:kasih/features/authentication/data/models/user_profile.dart';
 import 'package:kasih/features/health_worker/data/models/health_worker_model.dart';
 import 'package:kasih/features/profile/data/models/child_model.dart';
-import 'package:flutter_test/flutter_test.dart';
 import 'package:kasih/features/vaccination/data/models/appointment_model.dart';
 
 void main() {
@@ -89,9 +89,7 @@ void main() {
     test('toSeribase omits null values', () {
       final appointment = AppointmentModel(
         id: '1',
-        date: null,
         note: 'First appointment',
-        purpose: null,
       );
 
       final map = appointment.toSeribase();

@@ -1,6 +1,6 @@
+import 'package:injectable/injectable.dart';
 import 'package:kasih/core/models/pagination_model.dart';
 import 'package:kasih/features/health_worker/data/models/health_worker_model.dart';
-import 'package:injectable/injectable.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 @injectable
@@ -33,7 +33,7 @@ class HealthWorkerRepository {
 
       final data = fetch.data;
       final result = BasePagination<HealthWorkerModel>(
-        data: data['data']?.map<HealthWorkerModel>((e) {
+        data: data['data']?.map<HealthWorkerModel>((dynamic e) {
           return HealthWorkerModel.fromSeribase(e);
         }).toList(),
         metadata: () {
@@ -45,14 +45,14 @@ class HealthWorkerRepository {
 
       return result;
     } catch (e) {
-      throw e;
+      rethrow;
     }
   }
 
   Future<HealthWorkerModel?> getHealthWorkerById(String id) async {
     try {
       final fetch = await supabaseClient.functions.invoke(
-        'get-health-worker/${id}',
+        'get-health-worker/$id',
         method: HttpMethod.get,
       );
 
@@ -69,7 +69,7 @@ class HealthWorkerRepository {
 
       return result;
     } catch (e) {
-      throw e;
+      rethrow;
     }
   }
 }

@@ -1,16 +1,16 @@
-import 'package:kasih/core/widgets/snackbar_custom.dart';
-import 'package:kasih/routers/route_paths/root_route_paths.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:formz/formz.dart';
 import 'package:go_router/go_router.dart';
+import 'package:kasih/core/widgets/snackbar_custom.dart';
+import 'package:kasih/routers/route_paths/root_route_paths.dart';
 
 import '../../../../core/utils/constant.dart';
 import '../../../../core/widgets/button_custom.dart';
 import '../../logic/cubit/local_auth_cubit/local_auth_cubit.dart';
-import 'package:formz/formz.dart';
 
 class ConfirmPasscodeForm extends StatelessWidget {
-  const ConfirmPasscodeForm({Key? key}) : super(key: key);
+  const ConfirmPasscodeForm({super.key});
 
   @override
   Widget build(BuildContext context) {

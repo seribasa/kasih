@@ -1,8 +1,8 @@
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:injectable/injectable.dart';
 import 'package:kasih/features/payment/data/models/order_model.dart';
 import 'package:kasih/features/vaccination/data/models/appointment_model.dart';
 import 'package:kasih/features/vaccination/data/models/appointment_payment_entity.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:injectable/injectable.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 @injectable
@@ -81,7 +81,6 @@ class AppointmentRepository {
     try {
       final result = await supabaseClient.functions.invoke(
         'api/appointments',
-        method: HttpMethod.post,
         body:
             model.toSeribase()
               ..addAll({'gateway': gateway, 'currency': currency}),

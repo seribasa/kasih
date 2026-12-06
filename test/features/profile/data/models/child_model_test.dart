@@ -1,4 +1,4 @@
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:kasih/features/profile/data/models/child_model.dart';
 
 void main() {
@@ -15,7 +15,7 @@ void main() {
       );
 
       test('returns "Umur belum diisi" when tanggalLahir is null', () {
-        final child = ChildModel(tanggalLahir: null);
+        final child = ChildModel();
         expect(child.umurAnak, 'Umur belum diisi');
       });
     });
@@ -86,7 +86,6 @@ void main() {
           nama: '',
           nik: '',
           tempatLahir: '',
-          tanggalLahir: null,
           jenisKelamin: '',
           golDarah: '',
           photoURL: '',

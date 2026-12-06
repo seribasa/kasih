@@ -1,8 +1,8 @@
-import 'package:kasih/features/authentication/logic/cubit/login_phone_cubit/login_phone_cubit.dart';
-import 'package:kasih/injection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kasih/features/authentication/logic/cubit/login_phone_cubit/login_phone_cubit.dart';
+import 'package:kasih/injection.dart';
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 
 import '../../widgets/otp_form.dart';
@@ -21,7 +21,7 @@ class OTPScreenArguments {
 
 class OTPScreen extends StatelessWidget {
   final OTPScreenArguments state;
-  const OTPScreen({Key? key, required this.state}) : super(key: key);
+  const OTPScreen({super.key, required this.state});
 
   @override
   Widget build(BuildContext context) {

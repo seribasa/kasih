@@ -1,6 +1,6 @@
-import 'package:kasih/features/healthy_book/data/models/checkup_model.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
+import 'package:kasih/features/healthy_book/data/models/checkup_model.dart';
 
 import 'height_chart_data_boy.dart';
 import 'height_chart_data_girl.dart';
@@ -8,16 +8,14 @@ import 'height_chart_data_girl.dart';
 class _LineChart extends StatelessWidget {
   final double? minX;
   final double? maxX;
-  final double? minY;
-  final double? maxY;
+  final double? minY = null;
+  final double? maxY = null;
   final bool isBoy;
   final List<CheckupModel>? listData;
   const _LineChart({
     required this.isShowingMainData,
     required this.minX,
     required this.maxX,
-    this.minY,
-    this.maxY,
     required this.isBoy,
     required this.listData,
   });
@@ -53,7 +51,6 @@ class _LineChart extends StatelessWidget {
             return TouchedSpotIndicatorData(line, FlDotData(show: false));
           }).toList();
         },
-        handleBuiltInTouches: true,
         touchTooltipData: LineTouchTooltipData(
           getTooltipColor: (LineBarSpot touchedBarSpot) => Colors.white,
           fitInsideHorizontally: true,
@@ -80,15 +77,15 @@ class _LineChart extends StatelessWidget {
 
   FlTitlesData get titlesData1 => FlTitlesData(
         bottomTitles: AxisTitles(sideTitles: bottomTitles),
-        rightTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
-        topTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
+        rightTitles: AxisTitles(sideTitles: SideTitles()),
+        topTitles: AxisTitles(sideTitles: SideTitles()),
         leftTitles: AxisTitles(sideTitles: leftTitles()),
       );
 
   FlTitlesData get titlesData2 => FlTitlesData(
         bottomTitles: AxisTitles(sideTitles: bottomTitles),
-        rightTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
-        topTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
+        rightTitles: AxisTitles(sideTitles: SideTitles()),
+        topTitles: AxisTitles(sideTitles: SideTitles()),
         leftTitles: AxisTitles(sideTitles: leftTitles()),
       );
 
@@ -117,7 +114,6 @@ class _LineChart extends StatelessWidget {
 
   SideTitles leftTitles() => SideTitles(
         getTitlesWidget: leftTitleWidgets,
-        showTitles: false,
         interval: 1,
       );
 
@@ -129,8 +125,8 @@ class _LineChart extends StatelessWidget {
     );
 
     return Padding(
-      child: Text(value.toInt().toString(), style: style),
       padding: const EdgeInsets.only(top: 10.0),
+      child: Text(value.toInt().toString(), style: style),
     );
   }
 
@@ -159,7 +155,7 @@ class _LineChart extends StatelessWidget {
         barWidth: 1,
         isStrokeCapRound: true,
         dotData: FlDotData(show: false),
-        belowBarData: BarAreaData(show: false),
+        belowBarData: BarAreaData(),
         spots: (isBoy)
             ? HeightChartDataBoy().listDataLine1()
             : HeightChartDataGirl().listDataLine1(),
@@ -172,7 +168,7 @@ class _LineChart extends StatelessWidget {
         barWidth: 1,
         isStrokeCapRound: true,
         dotData: FlDotData(show: false),
-        belowBarData: BarAreaData(show: false),
+        belowBarData: BarAreaData(),
         spots: (isBoy)
             ? HeightChartDataBoy().listDataLine2()
             : HeightChartDataGirl().listDataLine2(),
@@ -185,7 +181,7 @@ class _LineChart extends StatelessWidget {
         barWidth: 1,
         isStrokeCapRound: true,
         dotData: FlDotData(show: false),
-        belowBarData: BarAreaData(show: false),
+        belowBarData: BarAreaData(),
         spots: (isBoy)
             ? HeightChartDataBoy().listDataLine3()
             : HeightChartDataGirl().listDataLine3(),
@@ -198,7 +194,7 @@ class _LineChart extends StatelessWidget {
         barWidth: 1,
         isStrokeCapRound: true,
         dotData: FlDotData(show: false),
-        belowBarData: BarAreaData(show: false),
+        belowBarData: BarAreaData(),
         spots: (isBoy)
             ? HeightChartDataBoy().listDataLine4()
             : HeightChartDataGirl().listDataLine4(),
@@ -211,7 +207,7 @@ class _LineChart extends StatelessWidget {
         barWidth: 1,
         isStrokeCapRound: true,
         dotData: FlDotData(show: false),
-        belowBarData: BarAreaData(show: false),
+        belowBarData: BarAreaData(),
         spots: (isBoy)
             ? HeightChartDataBoy().listDataLine5()
             : HeightChartDataGirl().listDataLine5(),
@@ -223,8 +219,8 @@ class _LineChart extends StatelessWidget {
         color: Colors.black,
         barWidth: 3,
         isStrokeCapRound: true,
-        dotData: FlDotData(show: true),
-        belowBarData: BarAreaData(show: false),
+        dotData: FlDotData(),
+        belowBarData: BarAreaData(),
         spots: (isBoy)
             ? HeightChartDataBoy().listDataPasienLine(listData!)
             : HeightChartDataGirl().listDataPasienLine(listData!),
@@ -235,10 +231,10 @@ class GrafikTinggiBadan extends StatefulWidget {
   final List<CheckupModel>? listData;
   final bool isBoy;
   const GrafikTinggiBadan({
-    Key? key,
+    super.key,
     required this.listData,
     required this.isBoy,
-  }) : super(key: key);
+  });
 
   @override
   State<StatefulWidget> createState() => GrafikTinggiBadanState();
@@ -260,7 +256,7 @@ class GrafikTinggiBadanState extends State<GrafikTinggiBadan> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return DecoratedBox(
       decoration: const BoxDecoration(borderRadius: BorderRadius.zero),
       child: Padding(
         padding: const EdgeInsets.all(20),
@@ -282,7 +278,7 @@ class GrafikTinggiBadanState extends State<GrafikTinggiBadan> {
           },
           onHorizontalDragUpdate: (dragUpdDet) {
             setState(() {
-              double primDelta = dragUpdDet.primaryDelta ?? 0.0;
+              final double primDelta = dragUpdDet.primaryDelta ?? 0.0;
 
               if (primDelta != 0) {
                 if (primDelta.isNegative) {
@@ -299,8 +295,6 @@ class GrafikTinggiBadanState extends State<GrafikTinggiBadan> {
             isShowingMainData: isShowingMainData,
             maxX: maxX,
             minX: minX,
-            maxY: null,
-            minY: null,
             isBoy: widget.isBoy,
             listData: widget.listData,
           ),

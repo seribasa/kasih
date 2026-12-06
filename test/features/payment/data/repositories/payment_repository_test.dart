@@ -1,13 +1,13 @@
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:kasih/core/models/base_response_model.dart';
+import 'package:kasih/features/payment/data/models/order_model.dart';
 import 'package:kasih/features/payment/data/models/payment_initiate_request_model.dart';
 import 'package:kasih/features/payment/data/models/payment_initiate_response_model.dart';
-import 'package:kasih/features/payment/data/models/order_model.dart';
 import 'package:kasih/features/payment/data/repositories/payment_repository.dart';
-import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class MockSupabaseClient extends Mock implements SupabaseClient {}
 
@@ -62,7 +62,6 @@ void main() {
       when(
         () => mockFunctionsClient.invoke(
           any(),
-          method: HttpMethod.post,
           body: any(named: 'body'),
           headers: any(named: 'headers'),
         ),
@@ -91,7 +90,6 @@ void main() {
       verify(
         () => mockFunctionsClient.invoke(
           'payments/initiate',
-          method: HttpMethod.post,
           body: any(named: 'body'),
           headers: any(named: 'headers'),
         ),
@@ -106,7 +104,6 @@ void main() {
       when(
         () => mockFunctionsClient.invoke(
           any(),
-          method: HttpMethod.post,
           body: any(named: 'body'),
           headers: any(named: 'headers'),
         ),

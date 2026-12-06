@@ -1,16 +1,15 @@
-import 'package:kasih/core/widgets/error.dart';
-import 'package:kasih/features/health_worker/logic/blocs/healthWorkerBloc/health_worker_bloc.dart';
-import 'package:kasih/injection.dart';
-import 'package:kasih/core/widgets/search_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
+import 'package:kasih/core/widgets/error.dart';
+import 'package:kasih/core/widgets/search_bar.dart';
+import 'package:kasih/features/health_worker/logic/blocs/healthWorkerBloc/health_worker_bloc.dart';
+import 'package:kasih/injection.dart';
 
 class HealthWorkerListScreen extends StatelessWidget {
   final String name;
 
-  const HealthWorkerListScreen({Key? key, required this.name})
-    : super(key: key);
+  const HealthWorkerListScreen({super.key, required this.name});
 
   @override
   Widget build(BuildContext context) {
@@ -79,7 +78,7 @@ class _HealthWorkerListScaffoldState extends State<_HealthWorkerListScaffold>
         ),
       ),
       body: SizedBox.expand(
-        child: Container(
+        child: ColoredBox(
           color: Colors.black,
           child: Card(
             margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),

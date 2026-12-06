@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class VerticalSpacer extends StatelessWidget {
-  const VerticalSpacer({Key? key, this.val = 10}) : super(key: key);
+  const VerticalSpacer({super.key, this.val = 10});
   final double val;
 
   @override
@@ -11,7 +11,7 @@ class VerticalSpacer extends StatelessWidget {
 }
 
 class HorizontalSpacer extends StatelessWidget {
-  const HorizontalSpacer({Key? key, this.val = 10}) : super(key: key);
+  const HorizontalSpacer({super.key, this.val = 10});
   final double val;
 
   @override

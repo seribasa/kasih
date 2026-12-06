@@ -1,9 +1,9 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hive/hive.dart';
+import 'package:kasih/core/utils/string_extension.dart';
 import 'package:kasih/features/calendar/data/models/calendar_model.dart';
 import 'package:kasih/features/calendar/data/models/hive_calendar_activity_model.dart';
 import 'package:kasih/features/calendar/data/repositories/calendar_repository.dart';
-import 'package:kasih/core/utils/string_extension.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:hive/hive.dart';
 import 'package:mock_supabase_http_client/mock_supabase_http_client.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
@@ -112,7 +112,7 @@ void main() {
       );
 
       // Assert
-      expect(() async => await result, isA<void>());
+      expect(() async => result, isA<void>());
     });
   });
 
@@ -254,7 +254,7 @@ void main() {
         when(box.values).thenReturn([testEvent]);
 
         final res = calendarRepository.deleteEventLocal(eventModel);
-        expect(() async => await res, isA<void>());
+        expect(() async => res, isA<void>());
       },
     );
 

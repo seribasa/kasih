@@ -65,6 +65,7 @@ dev_dependencies:
   mock_exceptions: ^0.8.2
   flutter_test:
     sdk: flutter
+  flutter_lints: ^5.0.0
   plugin_platform_interface: ^2.1.8
   url_launcher_platform_interface: ^2.3.2
   mocktail: ^1.0.4

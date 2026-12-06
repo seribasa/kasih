@@ -1,4 +1,4 @@
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:kasih/core/extension.dart';
 
 void main() {
@@ -51,7 +51,7 @@ void main() {
       });
 
       test('returns empty string when DateTime is null', () {
-        DateTime? date = null;
+        const DateTime? date = null;
         expect(date.formattedDate(), '');
       });
     });

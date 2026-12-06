@@ -1,14 +1,13 @@
 import 'package:bloc/bloc.dart';
-import 'package:kasih/core/models/pagination_model.dart';
-import 'package:kasih/features/health_worker/data/models/clinic_model.dart';
 import 'package:equatable/equatable.dart';
 import 'package:formz/formz.dart';
 import 'package:injectable/injectable.dart';
+import 'package:kasih/core/models/pagination_model.dart';
+import 'package:kasih/features/health_worker/data/models/clinic_model.dart';
 
 import '../../data/repositories/clinic_repository.dart';
 
 part 'clinic_event.dart';
-
 part 'clinic_state.dart';
 
 @injectable
@@ -36,7 +35,7 @@ class ClinicBloc extends Bloc<ClinicEvent, ClinicState> {
     add(GetClinics());
   }
 
-  void _onGetClinics(GetClinics event, Emitter<ClinicState> emit) async {
+  Future<void> _onGetClinics(GetClinics event, Emitter<ClinicState> emit) async {
     emit(state.copyWith(statusGetClinic: FormzSubmissionStatus.inProgress));
     try {
       final clinics = await clinicRepository.getClinics(

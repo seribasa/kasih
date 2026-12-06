@@ -1,3 +1,7 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:kasih/core/utils/assets_constant.dart';
 import 'package:kasih/core/utils/constant.dart';
 import 'package:kasih/core/utils/themes/padding_constant.dart';
@@ -5,23 +9,19 @@ import 'package:kasih/core/widgets/spacer.dart';
 import 'package:kasih/core/widgets/text.dart';
 import 'package:kasih/core/widgets/top_app_bar.dart';
 import 'package:kasih/routers/route_paths/root_route_paths.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/utils/themes/shape.dart';
 import '../../../../core/widgets/button_custom.dart';
 import '../../../authentication/logic/bloc/authentication_bloc/authentication_bloc.dart';
 
 class ProfilePage extends StatelessWidget {
-  const ProfilePage({Key? key}) : super(key: key);
+  const ProfilePage({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBarPeltops(title: 'Profil'),
-      body: Container(
+      body: ColoredBox(
         color: Colors.black,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -60,10 +60,10 @@ class ProfilePage extends StatelessWidget {
 }
 
 class _LogoutButton extends StatelessWidget {
-  const _LogoutButton({Key? key}) : super(key: key);
+  const _LogoutButton();
 
   void _showLogoutDialog(BuildContext context) {
-    showDialog(
+    showDialog<void>(
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(

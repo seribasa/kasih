@@ -22,7 +22,6 @@ void main() {
         final updatedMetadata = MetadataPaginationModel(
           total: 200,
           page: 3,
-          perPage: 20,
         );
         final updatedPagination = pagination.copyWith(
           metadata: updatedMetadata,
@@ -53,7 +52,7 @@ void main() {
       });
 
       test('returns a new instance with updated page', () {
-        final metadata = MetadataPaginationModel(page: 1);
+        final metadata = MetadataPaginationModel();
         final updatedMetadata = metadata.copyWith(page: 2);
 
         expect(updatedMetadata.page, 2);
@@ -62,7 +61,7 @@ void main() {
       });
 
       test('returns a new instance with updated perPage', () {
-        final metadata = MetadataPaginationModel(perPage: 20);
+        final metadata = MetadataPaginationModel();
         final updatedMetadata = metadata.copyWith(perPage: 30);
 
         expect(updatedMetadata.perPage, 30);
@@ -73,8 +72,6 @@ void main() {
       test('returns the same instance if no parameters are provided', () {
         final metadata = MetadataPaginationModel(
           total: 100,
-          page: 1,
-          perPage: 20,
         );
         final updatedMetadata = metadata.copyWith();
 

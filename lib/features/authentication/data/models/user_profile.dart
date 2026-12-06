@@ -19,7 +19,7 @@ class UserProfile extends Equatable {
   final String? noKK;
   final String? noKTP;
 
-  UserProfile({
+  const UserProfile({
     this.dadBloodType,
     this.momBloodType,
     this.dadJob,

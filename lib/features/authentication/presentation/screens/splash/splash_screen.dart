@@ -1,9 +1,9 @@
-import 'package:kasih/core/widgets/snackbar_custom.dart';
 import 'package:flutter/material.dart';
+import 'package:kasih/core/widgets/snackbar_custom.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class SplashScreen extends StatefulWidget {
-  const SplashScreen({Key? key}) : super(key: key);
+  const SplashScreen({super.key});
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
@@ -15,11 +15,10 @@ class _SplashScreenState extends State<SplashScreen> {
     super.initState();
     final permission = Permission.notification.request();
     permission.then((status) {
-      if (status.isGranted == false) {
-        snackbarCustom(
-          'Izinkan notifikasi untuk menerima pemberitahuan',
-        ).show(context);
-      }
+      if (!mounted || status.isGranted) return;
+      snackbarCustom(
+        'Izinkan notifikasi untuk menerima pemberitahuan',
+      ).show(context);
     });
   }
 

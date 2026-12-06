@@ -118,8 +118,17 @@ jobs:
             }
             core.setOutput('release_tag', tag);
 
+  static_analysis:
+    permissions:
+      contents: read
+      security-events: write
+      pull-requests: write
+    uses: ./.github/workflows/flutter_ci.yml
+    with:
+      upload_artifacts: false
+
   android:
-    needs: prepare
+    needs: [prepare, static_analysis]
     uses: ./.github/workflows/development_apk.yml
     secrets: inherit
     with:
@@ -131,7 +140,7 @@ jobs:
       build_number: ${{ needs.prepare.outputs.build_number }}
 
   ios:
-    needs: prepare
+    needs: [prepare, static_analysis]
     uses: ./.github/workflows/development_ios.yml
     secrets: inherit
     with:

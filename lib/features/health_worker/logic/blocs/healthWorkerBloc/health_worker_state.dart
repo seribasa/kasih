@@ -15,7 +15,7 @@ class HealthWorkerState extends Equatable {
     this.statusGetHealthWorkers = FormzSubmissionStatus.initial,
   });
 
-  copyWith({
+  HealthWorkerState copyWith({
     int? page,
     int? perPage,
     String? search,

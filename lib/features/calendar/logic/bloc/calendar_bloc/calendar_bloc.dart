@@ -2,12 +2,12 @@ import 'dart:collection';
 import 'dart:developer';
 
 import 'package:bloc/bloc.dart';
-import 'package:kasih/features/calendar/data/models/calendar_model.dart';
-import 'package:kasih/core/utils/datetime_extension.dart';
-import 'package:kasih/core/utils/string_extension.dart';
 import 'package:equatable/equatable.dart';
 import 'package:formz/formz.dart';
 import 'package:injectable/injectable.dart';
+import 'package:kasih/core/utils/datetime_extension.dart';
+import 'package:kasih/core/utils/string_extension.dart';
+import 'package:kasih/features/calendar/data/models/calendar_model.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 import '../../../../../core/extension.dart';
@@ -15,7 +15,6 @@ import '../../../../../services/notifications.dart';
 import '../../../data/repositories/calendar_repository.dart';
 
 part 'calendar_event.dart';
-
 part 'calendar_state.dart';
 
 @injectable
@@ -37,7 +36,7 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
     on<SetActivityForm>(_onSetAddActivity);
   }
 
-  void _onCalendarEventLoaded(
+  Future<void> _onCalendarEventLoaded(
     CalendarEventLoaded event,
     Emitter<CalendarState> emit,
   ) async {
@@ -60,32 +59,32 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
     }
   }
 
-  void _onSetSelectedDate(
+  Future<void> _onSetSelectedDate(
     SetSelectedDate event,
     Emitter<CalendarState> emit,
   ) async {
     emit(state.copyWith(selectedDate: event.selectedDate));
   }
 
-  void _onSetFocusedDate(
+  Future<void> _onSetFocusedDate(
     SetFocusedDate event,
     Emitter<CalendarState> emit,
   ) async {
     emit(state.copyWith(focusedDate: event.focusedDate));
   }
 
-  void _onSetCurrentPageDate(
+  Future<void> _onSetCurrentPageDate(
     SetCurrentPageDate event,
     Emitter<CalendarState> emit,
   ) async {
     emit(state.copyWith(currentPageDate: event.currentPageDate));
   }
 
-  void _onSetFormat(SetFormat event, Emitter<CalendarState> emit) async {
+  Future<void> _onSetFormat(SetFormat event, Emitter<CalendarState> emit) async {
     emit(state.copyWith(format: event.format));
   }
 
-  void _onAddEvent(AddEvent event, Emitter<CalendarState> emit) async {
+  Future<void> _onAddEvent(AddEvent event, Emitter<CalendarState> emit) async {
     try {
       emit(state.copyWith(statusAddEvent: FormzSubmissionStatus.inProgress));
       final response = await calendarRepository.setEvent(event.event);
@@ -106,14 +105,13 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
         await notificationService.scheduledNotification(
           idNotif,
           'Pengingat jadwal',
-          'Aktivitas: ' + response.activity.orEmpty,
+          'Aktivitas: ${response.activity.orEmpty}',
           response.date.orNow,
         );
       }
       emit(
         state.copyWith(
           statusAddEvent: FormzSubmissionStatus.initial,
-          dateTimeForm: null,
           activityForm: emptyString,
         ),
       );
@@ -124,7 +122,7 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
     }
   }
 
-  void _onUpdateEvent(UpdateEvent event, Emitter<CalendarState> emit) async {
+  Future<void> _onUpdateEvent(UpdateEvent event, Emitter<CalendarState> emit) async {
     try {
       emit(state.copyWith(statusUpdateEvent: FormzSubmissionStatus.inProgress));
       final response = await calendarRepository.updateEvent(event.event);
@@ -147,14 +145,13 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
         await notificationService.scheduledNotification(
           idNotif,
           'Pengingat jadwal',
-          'Aktivitas: ' + response.activity.orEmpty,
+          'Aktivitas: ${response.activity.orEmpty}',
           response.date.orNow,
         );
       }
       emit(
         state.copyWith(
           statusUpdateEvent: FormzSubmissionStatus.initial,
-          dateTimeForm: null,
           activityForm: emptyString,
         ),
       );
@@ -165,7 +162,7 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
     }
   }
 
-  void _onDeleteEvent(DeleteEvent event, Emitter<CalendarState> emit) async {
+  Future<void> _onDeleteEvent(DeleteEvent event, Emitter<CalendarState> emit) async {
     try {
       emit(state.copyWith(statusDeleteEvent: FormzSubmissionStatus.inProgress));
       await calendarRepository.deleteEvent(event.event.documentID.orEmpty);
@@ -187,7 +184,6 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
       emit(
         state.copyWith(
           statusDeleteEvent: FormzSubmissionStatus.initial,
-          dateTimeForm: null,
           activityForm: emptyString,
         ),
       );
@@ -198,11 +194,11 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
     }
   }
 
-  void _onSetAddDate(SetDateTimeForm event, Emitter<CalendarState> emit) async {
+  Future<void> _onSetAddDate(SetDateTimeForm event, Emitter<CalendarState> emit) async {
     emit(state.copyWith(dateTimeForm: event.value));
   }
 
-  void _onSetAddActivity(
+  Future<void> _onSetAddActivity(
     SetActivityForm event,
     Emitter<CalendarState> emit,
   ) async {

@@ -1,14 +1,14 @@
 import 'dart:io';
 
 import 'package:bloc_test/bloc_test.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:formz/formz.dart';
 import 'package:kasih/core/utils/list_constant.dart';
 import 'package:kasih/features/profile/data/models/child_model.dart';
 import 'package:kasih/features/profile/data/repositories/child_repository.dart';
 import 'package:kasih/features/profile/logic/blocs/childBloc/child_profile_bloc.dart';
-import 'package:formz/formz.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
-import 'package:test/test.dart';
 
 import 'child_profile_bloc_test.mocks.dart';
 
@@ -18,7 +18,7 @@ void main() {
   const parentId = 'parentId';
   const name = 'name';
   const placeOfBirth = 'placeOfBirth';
-  final dateOfBirth = DateTime(2021, 1, 1);
+  final dateOfBirth = DateTime(2021);
   const identityNumber = '1111111111111111';
   final bloodType = ListConstant.TYPE_BLOOD[0];
   final genderType = ListConstant.GENDER[0];
@@ -211,7 +211,6 @@ void main() {
       act: (bloc) => bloc.add(UpdateProfileEvent()),
       expect: () => [
         ChildProfileState(
-          statusUpdate: FormzSubmissionStatus.initial,
           child: child,
         ),
         ChildProfileState(
@@ -223,7 +222,6 @@ void main() {
           statusUpdate: FormzSubmissionStatus.success,
         ),
         ChildProfileState(
-          statusUpdate: FormzSubmissionStatus.initial,
           child: child,
         ),
         ChildProfileState(
@@ -261,7 +259,7 @@ void main() {
 
     blocTest<ChildProfileBloc, ChildProfileState>(
       "failed throw FormatException when child data is null",
-      seed: () => ChildProfileState(child: null),
+      seed: () => ChildProfileState(),
       build: () {
         when(
           mockChildRepository.updateChild(child),
@@ -315,7 +313,7 @@ void main() {
         when(
           mockChildRepository.updateChild(
             child.copyWith(
-              tanggalLahir: null, // Invalid date of birth
+              
             ),
           ),
         ).thenThrow(FormatException('Tanggal lahir tidak boleh kosong'));
@@ -324,16 +322,16 @@ void main() {
       act: (bloc) => bloc.add(UpdateProfileEvent()),
       seed: () => ChildProfileState(
         child: child.copyWith(
-          tanggalLahir: null,
+          
         ), // Set initial state with invalid date of birth
       ),
       expect: () => [
         ChildProfileState(
-          child: child.copyWith(tanggalLahir: null),
+          child: child.copyWith(),
           statusUpdate: FormzSubmissionStatus.inProgress,
         ),
         ChildProfileState(
-          child: child.copyWith(tanggalLahir: null),
+          child: child.copyWith(),
           statusUpdate: FormzSubmissionStatus.failure,
           errorMessage: 'Tanggal lahir tidak boleh kosong',
         ),
@@ -371,7 +369,6 @@ void main() {
           statusCreate: FormzSubmissionStatus.success,
         ),
         ChildProfileState(
-          statusCreate: FormzSubmissionStatus.initial,
           child: child,
         ),
         ChildProfileState(
@@ -388,7 +385,7 @@ void main() {
 
     blocTest<ChildProfileBloc, ChildProfileState>(
       "failed throw FormatException when child data is null",
-      seed: () => ChildProfileState(child: null),
+      seed: () => ChildProfileState(),
       build: () {
         when(
           mockChildRepository.setChild(child),
@@ -465,7 +462,7 @@ void main() {
         when(
           mockChildRepository.setChild(
             child.copyWith(
-              tanggalLahir: null, // Invalid date of birth
+              
             ),
           ),
         ).thenThrow(FormatException('Tanggal lahir tidak boleh kosong'));
@@ -474,16 +471,16 @@ void main() {
       act: (bloc) => bloc.add(CreateProfileEvent()),
       seed: () => ChildProfileState(
         child: child.copyWith(
-          tanggalLahir: null,
+          
         ), // Set initial state with invalid date of birth
       ),
       expect: () => [
         ChildProfileState(
-          child: child.copyWith(tanggalLahir: null),
+          child: child.copyWith(),
           statusCreate: FormzSubmissionStatus.inProgress,
         ),
         ChildProfileState(
-          child: child.copyWith(tanggalLahir: null),
+          child: child.copyWith(),
           statusCreate: FormzSubmissionStatus.failure,
           errorMessage: 'Tanggal lahir tidak boleh kosong',
         ),
@@ -524,7 +521,6 @@ void main() {
         ),
         ChildProfileState(
           child: child.copyWith(photoURL: url),
-          statusUpdateAvatar: FormzSubmissionStatus.initial,
         ),
         ChildProfileState(
           child: child.copyWith(photoURL: url),

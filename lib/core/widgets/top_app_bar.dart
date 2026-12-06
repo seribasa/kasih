@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 
 class AppBarPeltops extends StatelessWidget implements PreferredSizeWidget {
   const AppBarPeltops({
-    Key? key,
+    super.key,
     required this.title,
     this.actions,
     this.leading,
@@ -18,8 +18,7 @@ class AppBarPeltops extends StatelessWidget implements PreferredSizeWidget {
     this.toolbarOpacity = 1.0,
     this.bottomOpacity = 1.0,
     this.automaticallyImplyLeading = true,
-  }) : preferredSize = const Size.fromHeight(kToolbarHeight),
-       super(key: key);
+  }) : preferredSize = const Size.fromHeight(kToolbarHeight);
 
   final String title;
   final List<Widget>? actions;

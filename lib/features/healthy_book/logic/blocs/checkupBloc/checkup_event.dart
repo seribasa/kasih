@@ -7,7 +7,7 @@ abstract class CheckupEvent extends Equatable {
 class OnGetCheckupsEvent extends CheckupEvent {
   final String? childId;
 
-  OnGetCheckupsEvent({this.childId});
+  const OnGetCheckupsEvent({this.childId});
 
   @override
   List<Object?> get props => [childId];

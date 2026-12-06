@@ -1,11 +1,11 @@
 import 'dart:developer';
 
 import 'package:bloc/bloc.dart';
-import 'package:kasih/core/utils/constant.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:formz/formz.dart';
 import 'package:injectable/injectable.dart';
+import 'package:kasih/core/utils/constant.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../data/models/passcode.dart';
@@ -27,7 +27,7 @@ class LocalAuthCubit extends Cubit<LocalAuthState> {
     emit(state.copyWith(confirmPasscode: codeConfirm));
   }
 
-  void _setPasscode(int passcode) async {
+  Future<void> _setPasscode(int passcode) async {
     if (state.passcode.isNotValid || state.confirmPasscode.isNotValid) {
       return emit(
         state.copyWith(
@@ -56,11 +56,11 @@ class LocalAuthCubit extends Cubit<LocalAuthState> {
     }
   }
 
-  void getPasscode() async {
+  Future<void> getPasscode() async {
     emit(state.copyWith(statusGet: FormzSubmissionStatus.inProgress));
     try {
-      int? passcode = sharedPreferences.getInt('passCode');
-      debugPrint("**************" + passcode.toString());
+      final int? passcode = sharedPreferences.getInt('passCode');
+      debugPrint("**************$passcode");
       final code = Passcode.dirty(passcode.toString());
       emit(
         state.copyWith(
@@ -78,7 +78,7 @@ class LocalAuthCubit extends Cubit<LocalAuthState> {
     }
   }
 
-  void checkPasscode(String passcode) async {
+  Future<void> checkPasscode(String passcode) async {
     if (passcode.isEmpty) {
       return emit(
         state.copyWith(
@@ -89,8 +89,8 @@ class LocalAuthCubit extends Cubit<LocalAuthState> {
     }
     emit(state.copyWith(statusGet: FormzSubmissionStatus.inProgress));
     try {
-      int? savedPasscode = sharedPreferences.getInt('passCode');
-      debugPrint("**************" + savedPasscode.toString());
+      final int? savedPasscode = sharedPreferences.getInt('passCode');
+      debugPrint("**************$savedPasscode");
       if (savedPasscode == int.parse(passcode)) {
         emit(state.copyWith(statusGet: FormzSubmissionStatus.success));
       } else {
@@ -112,13 +112,13 @@ class LocalAuthCubit extends Cubit<LocalAuthState> {
     }
   }
 
-  void confirmPasscode() async {
+  Future<void> confirmPasscode() async {
     emit(state.copyWith(statusSet: FormzSubmissionStatus.inProgress));
 
     final String passcode = state.passcode.value;
     final String confirmPasscode = state.confirmPasscode.value;
     if (passcode == confirmPasscode) {
-      _setPasscode(int.parse(passcode));
+      await _setPasscode(int.parse(passcode));
     } else {
       emit(
         state.copyWith(
@@ -129,7 +129,7 @@ class LocalAuthCubit extends Cubit<LocalAuthState> {
     }
   }
 
-  void destroyPasscode() async {
+  Future<void> destroyPasscode() async {
     emit(state.copyWith(statusDelete: FormzSubmissionStatus.inProgress));
     try {
       await sharedPreferences.remove('passCode');

@@ -1,15 +1,15 @@
-import 'package:kasih/core/widgets/error.dart';
-import 'package:kasih/features/contact/logic/clinic_bloc/clinic_bloc.dart';
-import 'package:kasih/injection.dart';
-import 'package:kasih/core/widgets/search_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
+import 'package:kasih/core/widgets/error.dart';
+import 'package:kasih/core/widgets/search_bar.dart';
+import 'package:kasih/features/contact/logic/clinic_bloc/clinic_bloc.dart';
+import 'package:kasih/injection.dart';
 
 class ClinicListScreen extends StatelessWidget {
-  final name;
+  final String name;
 
-  const ClinicListScreen({Key? key, this.name = 'klinik'}) : super(key: key);
+  const ClinicListScreen({super.key, this.name = 'klinik'});
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +23,7 @@ class ClinicListScreen extends StatelessWidget {
 class _ClinicListScaffold extends StatefulWidget {
   final String name;
 
-  const _ClinicListScaffold(this.name, {Key? key}) : super(key: key);
+  const _ClinicListScaffold(this.name);
 
   @override
   State<_ClinicListScaffold> createState() => _ClinicListScaffoldState();
@@ -77,7 +77,7 @@ class _ClinicListScaffoldState extends State<_ClinicListScaffold>
         ),
       ),
       body: SizedBox.expand(
-        child: Container(
+        child: ColoredBox(
           color: Colors.black,
           child: Card(
             margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),

@@ -1,8 +1,8 @@
 import 'package:bloc/bloc.dart';
-import 'package:kasih/features/healthy_book/data/models/checkup_model.dart';
 import 'package:equatable/equatable.dart';
 import 'package:formz/formz.dart';
 import 'package:injectable/injectable.dart';
+import 'package:kasih/features/healthy_book/data/models/checkup_model.dart';
 
 import '../../../data/repositories/checkup_repository.dart';
 
@@ -15,7 +15,7 @@ class CheckupBloc extends Bloc<CheckupEvent, CheckupState> {
   CheckupBloc(this.repository) : super(CheckupState()) {
     on<OnGetCheckupsEvent>(_onGetCheckups);
   }
-  void _onGetCheckups(
+  Future<void> _onGetCheckups(
     OnGetCheckupsEvent event,
     Emitter<CheckupState> emit,
   ) async {

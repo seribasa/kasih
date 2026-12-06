@@ -1,11 +1,12 @@
-import '../../../../../core/widgets/button_custom.dart';
-import '../../../../../routers/route_paths/auth_route_paths.dart';
-import '../../../logic/bloc/authentication_bloc/authentication_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 import 'package:go_router/go_router.dart';
+import 'package:keyboard_dismisser/keyboard_dismisser.dart';
+
+import '../../../../../core/widgets/button_custom.dart';
+import '../../../../../routers/route_paths/auth_route_paths.dart';
+import '../../../logic/bloc/authentication_bloc/authentication_bloc.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
@@ -39,8 +40,6 @@ class _LoginScaffold extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.all(20),
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Image.asset(
                   'assets/images/e_patient_logo.png',

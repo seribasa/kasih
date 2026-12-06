@@ -1,19 +1,18 @@
-import 'package:kasih/features/healthy_book/data/models/checkup_model.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:kasih/features/healthy_book/data/models/checkup_model.dart';
 
 class TabBarVaccineScreen extends StatelessWidget {
   final List<CheckupModel>? checkup;
 
-  const TabBarVaccineScreen({Key? key, this.checkup}) : super(key: key);
+  const TabBarVaccineScreen({super.key, this.checkup});
 
   @override
   Widget build(BuildContext context) {
-    if (checkup == null || checkup?.length == 0) {
+    if (checkup == null || checkup!.isEmpty) {
       return Center(child: Text('Belum ada data'));
     }
     return SingleChildScrollView(
-      scrollDirection: Axis.vertical,
       child: Padding(
         padding: const EdgeInsets.all(20.0),
         child: DataTable(
@@ -40,7 +39,7 @@ class TabBarVaccineScreen extends StatelessWidget {
                   DataCell(Text(data.jenisVaksin ?? '')),
                 ],
               );
-            }).toList(),
+            }),
           ],
         ),
       ),

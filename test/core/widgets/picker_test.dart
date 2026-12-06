@@ -60,7 +60,7 @@ void main() {
               onPressed: () async {
                 await Picker.pickDate(
                   context,
-                  currentTime: DateTime(1985, 1, 1),
+                  currentTime: DateTime(1985),
                 );
               },
               child: const Text('Pick Default'),

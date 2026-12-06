@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:kasih/features/profile/data/models/child_model.dart';
 import 'package:injectable/injectable.dart';
+import 'package:kasih/features/profile/data/models/child_model.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 @injectable
@@ -27,9 +27,9 @@ class ChildRepository {
   }
 
   Future<ChildModel> setChild(ChildModel anak) async {
-    final _currentUser = supabaseClient.auth.currentUser;
+    final currentUser = supabaseClient.auth.currentUser;
     try {
-      final data = anak.copyWith(parentId: _currentUser?.id);
+      final data = anak.copyWith(parentId: currentUser?.id);
       final result = await supabaseClient
           .from(_tableName)
           .insert(data.toSeribaseMap())
@@ -45,9 +45,9 @@ class ChildRepository {
   }
 
   Future<ChildModel> updateChild(ChildModel anak) async {
-    final _currentUser = supabaseClient.auth.currentUser;
+    final currentUser = supabaseClient.auth.currentUser;
     try {
-      final data = anak.copyWith(parentId: _currentUser?.id);
+      final data = anak.copyWith(parentId: currentUser?.id);
       if (anak.id == null) throw 'ID anak tidak ditemukan';
       await supabaseClient
           .from(_tableName)
@@ -68,13 +68,13 @@ class ChildRepository {
   Future<String> _uploadImage(File file, String id) async {
     try {
       await supabaseClient.storage.from('avatars').upload(
-            '$id',
+            id,
             file,
-            fileOptions: const FileOptions(cacheControl: '3600', upsert: true),
+            fileOptions: const FileOptions(upsert: true),
             retryAttempts: 3,
           );
       final fullPath =
-          await supabaseClient.storage.from('avatars').getPublicUrl('$id');
+          supabaseClient.storage.from('avatars').getPublicUrl(id);
       await CachedNetworkImage.evictFromCache(fullPath);
       return fullPath;
     } catch (e) {
@@ -84,7 +84,7 @@ class ChildRepository {
 
   Future<List<FileObject>> _deleteImage(String id) async {
     try {
-      return await supabaseClient.storage.from('avatars').remove(['$id']);
+      return await supabaseClient.storage.from('avatars').remove([id]);
     } catch (e) {
       rethrow;
     }
@@ -100,7 +100,7 @@ class ChildRepository {
           .from(_tableName)
           .update({'avatar_url': url})
           .eq('id', id)
-          .catchError((e) {
+          .catchError((Object e) {
             _deleteImage(id);
             throw e;
           });

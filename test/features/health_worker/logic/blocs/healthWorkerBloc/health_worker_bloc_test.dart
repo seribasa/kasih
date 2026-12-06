@@ -1,11 +1,11 @@
 import 'package:bloc_test/bloc_test.dart';
-import 'package:kasih/features/health_worker/logic/blocs/healthWorkerBloc/health_worker_bloc.dart';
-import 'package:kasih/features/health_worker/data/repositories/health_worker_repository.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:formz/formz.dart';
 import 'package:kasih/core/models/pagination_model.dart';
 import 'package:kasih/features/health_worker/data/models/health_worker_model.dart';
-import 'package:formz/formz.dart';
+import 'package:kasih/features/health_worker/data/repositories/health_worker_repository.dart';
+import 'package:kasih/features/health_worker/logic/blocs/healthWorkerBloc/health_worker_bloc.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:test/test.dart';
 
 class MockHealthWorkerRepository extends Mock
     implements HealthWorkerRepository {}
@@ -76,7 +76,7 @@ void main() {
       'emits new state with updated page when ChangePage is added',
       build: () => healthWorkerBloc,
       act: (bloc) => bloc.add(ChangePage(2)),
-      expect: () => [],
+      expect: () => <HealthWorkerState>[],
     );
 
     blocTest<HealthWorkerBloc, HealthWorkerState>(
@@ -96,15 +96,13 @@ void main() {
       },
       act: (bloc) => bloc.add(ChangeSearch('John')),
       expect: () => [
-        HealthWorkerState(search: 'John', page: 1),
+        HealthWorkerState(search: 'John'),
         HealthWorkerState(
           search: 'John',
-          page: 1,
           statusGetHealthWorkers: FormzSubmissionStatus.inProgress,
         ),
         HealthWorkerState(
           search: 'John',
-          page: 1,
           statusGetHealthWorkers: FormzSubmissionStatus.success,
           healthWorkers: BasePagination<HealthWorkerModel>(
             data: <HealthWorkerModel>[],
@@ -126,16 +124,15 @@ void main() {
       ).thenAnswer(
         (_) async => BasePagination<HealthWorkerModel>(
           data: <HealthWorkerModel>[],
-          metadata: MetadataPaginationModel(total: 2, page: 1, perPage: 10),
+          metadata: MetadataPaginationModel(total: 2, perPage: 10),
         ),
       );
       return healthWorkerBloc;
     },
     seed: () => HealthWorkerState(
-      page: 1,
       healthWorkers: BasePagination<HealthWorkerModel>(
         data: <HealthWorkerModel>[HealthWorkerModel(id: '1')],
-        metadata: MetadataPaginationModel(total: 2, page: 1, perPage: 10),
+        metadata: MetadataPaginationModel(total: 2, perPage: 10),
       ),
     ),
     act: (bloc) => bloc.add(ChangePage(2)),
@@ -144,14 +141,14 @@ void main() {
         page: 2,
         healthWorkers: BasePagination<HealthWorkerModel>(
           data: <HealthWorkerModel>[HealthWorkerModel(id: '1')],
-          metadata: MetadataPaginationModel(total: 2, page: 1, perPage: 10),
+          metadata: MetadataPaginationModel(total: 2, perPage: 10),
         ),
       ),
       HealthWorkerState(
         page: 2,
         healthWorkers: BasePagination<HealthWorkerModel>(
           data: <HealthWorkerModel>[HealthWorkerModel(id: '1')],
-          metadata: MetadataPaginationModel(total: 2, page: 1, perPage: 10),
+          metadata: MetadataPaginationModel(total: 2, perPage: 10),
         ),
         statusGetHealthWorkers: FormzSubmissionStatus.inProgress,
       ),
@@ -159,7 +156,7 @@ void main() {
         page: 2,
         healthWorkers: BasePagination<HealthWorkerModel>(
           data: <HealthWorkerModel>[HealthWorkerModel(id: '1')],
-          metadata: MetadataPaginationModel(total: 2, page: 1, perPage: 10),
+          metadata: MetadataPaginationModel(total: 2, perPage: 10),
         ),
         statusGetHealthWorkers: FormzSubmissionStatus.success,
       ),

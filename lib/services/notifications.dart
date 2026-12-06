@@ -9,7 +9,7 @@ class NotificationService extends ChangeNotifier {
 
   Future<bool?> initialize() async {
     final localNotificationPlugin = FlutterLocalNotificationsPlugin();
-    localNotificationPlugin
+    await localNotificationPlugin
         .resolvePlatformSpecificImplementation<
             AndroidFlutterLocalNotificationsPlugin>()
         ?.requestNotificationsPermission();
@@ -19,7 +19,7 @@ class NotificationService extends ChangeNotifier {
       android: androidSetting,
       iOS: iosSetting,
     );
-    return await localNotificationPlugin.initialize(initSetting);
+    return localNotificationPlugin.initialize(initSetting);
   }
 
   Future<void> instantNotification({
@@ -29,20 +29,18 @@ class NotificationService extends ChangeNotifier {
   }) async {
     final channelId = "instant_notification_id";
     final channelName = "instant_notification_channel";
-    var android = AndroidNotificationDetails(
+    final android = AndroidNotificationDetails(
       channelId,
       channelName,
       importance: Importance.max,
       priority: Priority.high,
-      playSound: true,
-      enableVibration: true,
       enableLights: true,
       styleInformation: DefaultStyleInformation(true, true),
     );
-    var ios = DarwinNotificationDetails();
-    var platform = NotificationDetails(android: android, iOS: ios);
+    final ios = DarwinNotificationDetails();
+    final platform = NotificationDetails(android: android, iOS: ios);
 
-    return await _flutterLocalNotificationsPlugin.show(
+    return _flutterLocalNotificationsPlugin.show(
       0,
       title,
       body,
@@ -56,7 +54,7 @@ class NotificationService extends ChangeNotifier {
     String? body,
     String? payload,
   }) async {
-    var bigPicture = BigPictureStyleInformation(
+    final bigPicture = BigPictureStyleInformation(
       DrawableResourceAndroidBitmap("ic_launcher"),
       largeIcon: DrawableResourceAndroidBitmap("ic_launcher"),
       contentTitle: title,
@@ -67,14 +65,14 @@ class NotificationService extends ChangeNotifier {
 
     final channelId = "image_notification_id";
     final channelName = "image_notification_channel";
-    var android = AndroidNotificationDetails(
+    final android = AndroidNotificationDetails(
       channelId,
       channelName,
       styleInformation: bigPicture,
     );
-    var platform = NotificationDetails(android: android);
+    final platform = NotificationDetails(android: android);
 
-    return await _flutterLocalNotificationsPlugin.show(
+    return _flutterLocalNotificationsPlugin.show(
       0,
       title,
       body,
@@ -90,12 +88,11 @@ class NotificationService extends ChangeNotifier {
   }) async {
     final channelId = "stylish_notification_id";
     final channelName = "stylish_notification_channel";
-    var android = AndroidNotificationDetails(
+    final android = AndroidNotificationDetails(
       channelId,
       channelName,
       color: Colors.black,
       enableLights: true,
-      enableVibration: true,
       largeIcon: DrawableResourceAndroidBitmap("ic_launcher"),
       styleInformation: MediaStyleInformation(
         htmlFormatContent: true,
@@ -103,9 +100,9 @@ class NotificationService extends ChangeNotifier {
       ),
     );
 
-    var platform = NotificationDetails(android: android);
+    final platform = NotificationDetails(android: android);
 
-    return await _flutterLocalNotificationsPlugin.show(
+    return _flutterLocalNotificationsPlugin.show(
       0,
       title,
       body,
@@ -122,18 +119,16 @@ class NotificationService extends ChangeNotifier {
   ) async {
     final channelId = "scheduled_notification_id";
     final channelName = "scheduled_notification_channel";
-    var android = AndroidNotificationDetails(
+    final android = AndroidNotificationDetails(
       channelId,
       channelName,
       enableLights: true,
-      playSound: true,
-      enableVibration: true,
     );
 
-    var ios = DarwinNotificationDetails();
+    final ios = DarwinNotificationDetails();
 
-    var platform = NotificationDetails(android: android, iOS: ios);
-    return await _flutterLocalNotificationsPlugin.zonedSchedule(
+    final platform = NotificationDetails(android: android, iOS: ios);
+    return _flutterLocalNotificationsPlugin.zonedSchedule(
       id,
       title,
       body,
@@ -146,10 +141,10 @@ class NotificationService extends ChangeNotifier {
   }
 
   Future<void> cancelNotification(int id) async {
-    return await _flutterLocalNotificationsPlugin.cancel(id);
+    return _flutterLocalNotificationsPlugin.cancel(id);
   }
 
   Future<void> cancelNotificationAll() async {
-    return await _flutterLocalNotificationsPlugin.cancelAll();
+    return _flutterLocalNotificationsPlugin.cancelAll();
   }
 }

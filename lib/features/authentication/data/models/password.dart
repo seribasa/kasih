@@ -14,7 +14,7 @@ class Password extends FormzInput<String, PasswordValidationError> {
   const Password.initial() : super.pure('');
 
   /// {@macro password}
-  const Password.dirty([String value = '']) : super.dirty(value);
+  const Password.dirty([super.value = '']) : super.dirty();
 
   static final _passwordRegExp = RegExp(
     r'^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9]).{8,}$',

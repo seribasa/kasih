@@ -1,9 +1,9 @@
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:injectable/injectable.dart';
 import 'package:kasih/core/models/base_response_model.dart';
 import 'package:kasih/features/payment/data/models/payment_initiate_request_model.dart';
 import 'package:kasih/features/payment/data/models/payment_initiate_response_model.dart';
-import 'package:injectable/injectable.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 import '../models/order_model.dart';
 
@@ -40,7 +40,6 @@ class PaymentRepository {
               .toSeribase();
       final fetch = await supabaseClient.functions.invoke(
         'payments/initiate',
-        method: HttpMethod.post,
         body: requestBody,
         headers: {
           'Content-Type': 'application/json',
@@ -61,7 +60,7 @@ class PaymentRepository {
 
       return result;
     } catch (e) {
-      throw e;
+      rethrow;
     }
   }
 
@@ -89,7 +88,7 @@ class PaymentRepository {
 
       return result;
     } catch (e) {
-      throw e;
+      rethrow;
     }
   }
 }

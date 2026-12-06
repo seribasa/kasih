@@ -1,13 +1,13 @@
-import 'package:kasih/routers/route_paths/profile_route_paths.dart';
-import 'package:kasih/routers/route_paths/root_route_paths.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:kasih/routers/route_paths/profile_route_paths.dart';
+import 'package:kasih/routers/route_paths/root_route_paths.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({Key? key}) : super(key: key);
+  const HomeScreen({super.key});
 
   @override
-  _HomeScreenState createState() => _HomeScreenState();
+  State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
@@ -22,7 +22,7 @@ class _HomeScreenState extends State<HomeScreen> {
         title: Text('Utama', style: TextStyle(fontWeight: FontWeight.w700)),
         centerTitle: true,
       ),
-      body: Container(
+      body: ColoredBox(
         color: Colors.black,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -109,7 +109,7 @@ class TombolMenu extends StatelessWidget {
   final IconData? icon;
   final String? label;
 
-  TombolMenu({Key? key, this.icon, this.label, this.onTap}) : super(key: key);
+  const TombolMenu({super.key, this.icon, this.label, this.onTap});
 
   @override
   Widget build(BuildContext context) {

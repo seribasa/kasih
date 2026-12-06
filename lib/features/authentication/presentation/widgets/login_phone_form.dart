@@ -1,20 +1,21 @@
 import 'package:country_code_picker/country_code_picker.dart';
-import 'package:kasih/core/utils/constant.dart';
-import 'package:kasih/features/authentication/presentation/screens/auth/otp_screen.dart';
-import 'package:kasih/core/widgets/snackbar_custom.dart';
-import 'package:kasih/routers/route_paths/auth_route_paths.dart';
-import 'package:kasih/core/utils/string_extension.dart';
-import 'package:go_router/go_router.dart';
-import '../../../../core/widgets/button_custom.dart';
-import '../../../../core/widgets/text_form_custom.dart';
-import '../../../../core/utils/dismiss_keyboard.dart';
-import '../../logic/cubit/login_phone_cubit/login_phone_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
+import 'package:go_router/go_router.dart';
+import 'package:kasih/core/utils/constant.dart';
+import 'package:kasih/core/utils/string_extension.dart';
+import 'package:kasih/core/widgets/snackbar_custom.dart';
+import 'package:kasih/features/authentication/presentation/screens/auth/otp_screen.dart';
+import 'package:kasih/routers/route_paths/auth_route_paths.dart';
+
+import '../../../../core/utils/dismiss_keyboard.dart';
+import '../../../../core/widgets/button_custom.dart';
+import '../../../../core/widgets/text_form_custom.dart';
+import '../../logic/cubit/login_phone_cubit/login_phone_cubit.dart';
 
 class LoginPhoneForm extends StatelessWidget {
-  const LoginPhoneForm({Key? key}) : super(key: key);
+  const LoginPhoneForm({super.key});
   @override
   Widget build(BuildContext context) {
     return BlocListener<LoginPhoneCubit, LoginPhoneState>(
@@ -97,9 +98,6 @@ class _PhoneInput extends StatelessWidget {
                           .read<LoginPhoneCubit>()
                           .countryCodeChanged(countryCode.dialCode.orEmpty),
                   initialSelection: 'ID',
-                  showCountryOnly: false,
-                  showOnlyCountryWhenClosed: false,
-                  alignLeft: false,
                 ),
                 Expanded(
                   child: TextFormCustom(
@@ -136,10 +134,6 @@ class _LoginButton extends StatelessWidget {
     return BlocBuilder<LoginPhoneCubit, LoginPhoneState>(
       builder: (context, state) {
         return ButtonCustom(
-          child: const Text(
-            'Kirim Kode OTP',
-            style: TextStyle(fontSize: 15.0, color: Colors.white),
-          ),
           loading: state.status.isInProgress,
           onPressed:
               state.phone.isValid && state.countryCode.isValid
@@ -148,6 +142,10 @@ class _LoginButton extends StatelessWidget {
                     context.read<LoginPhoneCubit>().sendOtp();
                   }
                   : null,
+          child: const Text(
+            'Kirim Kode OTP',
+            style: TextStyle(fontSize: 15.0, color: Colors.white),
+          ),
         );
       },
     );

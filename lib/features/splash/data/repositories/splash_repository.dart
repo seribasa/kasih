@@ -7,9 +7,9 @@ class SplashRepository {
   SplashRepository(this.sharedPreferences);
 
   Future<bool> isSeen() async {
-    bool _seen = (sharedPreferences.getBool('isSplashSeen') ?? false);
+    final bool seen = (sharedPreferences.getBool('isSplashSeen') ?? false);
 
-    if (_seen) {
+    if (seen) {
       return true;
     } else {
       await sharedPreferences.setBool('isSplashSeen', true);

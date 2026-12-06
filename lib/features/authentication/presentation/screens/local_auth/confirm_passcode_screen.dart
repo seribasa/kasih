@@ -1,8 +1,9 @@
-import '../../widgets/confirm_passcode_form.dart';
 import 'package:flutter/material.dart';
 
+import '../../widgets/confirm_passcode_form.dart';
+
 class ConfirmPasscodeScreen extends StatelessWidget {
-  const ConfirmPasscodeScreen({Key? key}) : super(key: key);
+  const ConfirmPasscodeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

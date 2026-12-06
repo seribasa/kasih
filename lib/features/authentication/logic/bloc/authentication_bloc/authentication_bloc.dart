@@ -2,13 +2,15 @@ import 'dart:async';
 import 'dart:developer';
 
 import 'package:bloc/bloc.dart';
-import 'package:kasih/features/splash/data/repositories/splash_repository.dart';
+import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
+import 'package:kasih/features/splash/data/repositories/splash_repository.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+
 import '../../../data/models/user_profile.dart';
 import '../../../data/repositories/auth_repository.dart';
-import 'package:equatable/equatable.dart';
+
 part 'authentication_event.dart';
 part 'authentication_state.dart';
 
@@ -55,17 +57,17 @@ class AuthenticationBloc
     });
   }
 
-  void _splash() async {
+  Future<void> _splash() async {
     Future.delayed(const Duration(seconds: 3), () {
       add(AppStarted());
     });
   }
 
-  void _onAppStarted(
+  Future<void> _onAppStarted(
     AppStarted event,
     Emitter<AuthenticationState> emit,
   ) async {
-    print('AppStarted');
+    log('AppStarted');
     emit(Loading());
     try {
       final isSignedIn = await authRepository.isSignedIn();
@@ -85,7 +87,7 @@ class AuthenticationBloc
     }
   }
 
-  void _onLoggedIn(LoggedIn event, Emitter<AuthenticationState> emit) async {
+  Future<void> _onLoggedIn(LoggedIn event, Emitter<AuthenticationState> emit) async {
     emit(Loading());
     final data = await authRepository.getUser();
     if (data == null) {
@@ -95,12 +97,12 @@ class AuthenticationBloc
     emit(Authenticated(user: data));
   }
 
-  void _onLoggedOut(LoggedOut event, Emitter<AuthenticationState> emit) async {
+  Future<void> _onLoggedOut(LoggedOut event, Emitter<AuthenticationState> emit) async {
     emit(Loading());
     final isSeenOnboarding = await splashRepository.isSeen();
     await authRepository.signOut().then((_) {
       emit(Unauthenticated(isSeenOnboarding: isSeenOnboarding));
-    }).catchError((error) {
+    }).catchError((Object error) {
       log(error.toString(), name: 'Error LoggedOut');
       emit(
         const AuthenticationError(

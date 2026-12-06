@@ -1,14 +1,14 @@
 import 'package:country_code_picker/country_code_picker.dart';
-import 'package:kasih/injection.dart';
-import 'package:kasih/routers/router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:kasih/injection.dart';
+import 'package:kasih/routers/router.dart';
 
 import 'features/authentication/logic/bloc/authentication_bloc/authentication_bloc.dart';
 
 class App extends StatelessWidget {
-  const App({Key? key}) : super(key: key);
+  const App({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +20,7 @@ class App extends StatelessWidget {
 }
 
 class AppView extends StatefulWidget {
-  const AppView({Key? key}) : super(key: key);
+  const AppView({super.key});
 
   @override
   State<AppView> createState() => _AppViewState();
@@ -39,13 +39,9 @@ class _AppViewState extends State<AppView> {
         scaffoldBackgroundColor: Colors.white,
         colorScheme: const ColorScheme.light(
           primary: Colors.black,
-          onPrimary: Colors.white,
           secondary: Colors.black,
           onSecondary: Colors.white,
-          surface: Colors.white,
-          onSurface: Colors.black,
           error: Colors.black,
-          onError: Colors.white,
         ),
         appBarTheme: const AppBarTheme(
           backgroundColor: Colors.black,
@@ -57,8 +53,7 @@ class _AppViewState extends State<AppView> {
           color: Colors.white,
           surfaceTintColor: Colors.transparent,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.zero,
-            side: BorderSide(color: Colors.black),
+            side: BorderSide(),
           ),
         ),
         elevatedButtonTheme: ElevatedButtonThemeData(
@@ -66,7 +61,7 @@ class _AppViewState extends State<AppView> {
             backgroundColor: Colors.black,
             foregroundColor: Colors.white,
             shape: const RoundedRectangleBorder(
-              borderRadius: BorderRadius.zero,
+              
             ),
           ),
         ),
@@ -74,7 +69,7 @@ class _AppViewState extends State<AppView> {
           style: TextButton.styleFrom(
             foregroundColor: Colors.black,
             shape: const RoundedRectangleBorder(
-              borderRadius: BorderRadius.zero,
+              
             ),
           ),
         ),
@@ -83,15 +78,13 @@ class _AppViewState extends State<AppView> {
           fillColor: Colors.white,
           border: OutlineInputBorder(
             borderRadius: BorderRadius.zero,
-            borderSide: BorderSide(color: Colors.black),
           ),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.zero,
-            borderSide: BorderSide(color: Colors.black),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.zero,
-            borderSide: BorderSide(color: Colors.black, width: 2),
+            borderSide: BorderSide(width: 2),
           ),
         ),
         tabBarTheme: const TabBarThemeData(
@@ -103,32 +96,30 @@ class _AppViewState extends State<AppView> {
           backgroundColor: Colors.white,
           surfaceTintColor: Colors.transparent,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.zero,
-            side: BorderSide(color: Colors.black),
+            side: BorderSide(),
           ),
         ),
         floatingActionButtonTheme: const FloatingActionButtonThemeData(
           backgroundColor: Colors.black,
           foregroundColor: Colors.white,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+          shape: RoundedRectangleBorder(),
         ),
         bottomSheetTheme: const BottomSheetThemeData(
           backgroundColor: Colors.white,
           surfaceTintColor: Colors.transparent,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+          shape: RoundedRectangleBorder(),
         ),
         popupMenuTheme: const PopupMenuThemeData(
           color: Colors.white,
           surfaceTintColor: Colors.transparent,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.zero,
-            side: BorderSide(color: Colors.black),
+            side: BorderSide(),
           ),
         ),
         snackBarTheme: const SnackBarThemeData(
           backgroundColor: Colors.black,
           contentTextStyle: TextStyle(color: Colors.white),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+          shape: RoundedRectangleBorder(),
           behavior: SnackBarBehavior.floating,
         ),
         fontFamily: 'Nunito',

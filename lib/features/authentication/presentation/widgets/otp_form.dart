@@ -1,21 +1,21 @@
 import 'dart:async';
 
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:formz/formz.dart';
+import 'package:go_router/go_router.dart';
 import 'package:kasih/core/utils/constant.dart';
 import 'package:kasih/core/widgets/button_custom.dart';
 import 'package:kasih/core/widgets/snackbar_custom.dart';
 import 'package:kasih/routers/route_paths/route_paths.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../logic/bloc/authentication_bloc/authentication_bloc.dart';
 import '../../logic/cubit/login_phone_cubit/login_phone_cubit.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:formz/formz.dart';
 
 class OTPForm extends StatefulWidget {
-  const OTPForm({Key? key}) : super(key: key);
+  const OTPForm({super.key});
   @override
-  _OTPFormState createState() => _OTPFormState();
+  State<OTPForm> createState() => _OTPFormState();
 }
 
 class _OTPFormState extends State<OTPForm> {
@@ -141,7 +141,7 @@ class _OTPFormState extends State<OTPForm> {
 }
 
 class _OTPCodeInput extends StatefulWidget {
-  const _OTPCodeInput({Key? key}) : super(key: key);
+  const _OTPCodeInput();
 
   @override
   State<_OTPCodeInput> createState() => _OTPCodeInputState();
@@ -187,17 +187,13 @@ class _OTPCodeInputState extends State<_OTPCodeInput> {
 }
 
 class _LoginButton extends StatelessWidget {
-  const _LoginButton({Key? key}) : super(key: key);
+  const _LoginButton();
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<LoginPhoneCubit, LoginPhoneState>(
       builder: (context, state) {
         return ButtonCustom(
           loading: state.status.isInProgress,
-          child: const Text(
-            AppConstant.VERIFY,
-            style: TextStyle(fontSize: 15.0, color: Colors.white),
-          ),
           onPressed:
               state.status.isInProgress
                   ? null
@@ -208,6 +204,10 @@ class _LoginButton extends StatelessWidget {
                       snackbarCustom(AppConstant.OTP_NOT_VALID).show(context);
                     }
                   },
+          child: const Text(
+            AppConstant.VERIFY,
+            style: TextStyle(fontSize: 15.0, color: Colors.white),
+          ),
         );
       },
     );

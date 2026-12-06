@@ -24,7 +24,7 @@ class Picker {
       initialDate = lastDate;
     }
 
-    return await showDatePicker(
+    return showDatePicker(
       context: context,
       initialDate: initialDate,
       firstDate: firstDate,

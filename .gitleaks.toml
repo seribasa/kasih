@@ -1,0 +1,9 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allow synthetic test fixtures in unit test files"
+paths = [
+  '''^\.github/scripts/app-store-connect\.test\.mjs$''',
+  '''^test/features/payment/data/repositories/payment_repository_test\.dart$''',
+]

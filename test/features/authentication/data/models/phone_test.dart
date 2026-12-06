@@ -106,8 +106,8 @@ void main() {
 
     group('Invalid Phone Numbers', () {
       test('rejects empty string', () {
-        expect(const Phone.dirty('').isValid, false);
-        expect(const Phone.dirty('').error, PhoneValidationError.invalid);
+        expect(const Phone.dirty().isValid, false);
+        expect(const Phone.dirty().error, PhoneValidationError.invalid);
       });
 
       test('rejects numbers that are too short (< 6 digits)', () {

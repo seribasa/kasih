@@ -1,6 +1,6 @@
+import 'package:equatable/equatable.dart';
 import 'package:kasih/core/extension.dart';
 import 'package:kasih/features/health_worker/data/models/clinic_model.dart';
-import 'package:equatable/equatable.dart';
 
 class HealthWorkerModel extends Equatable {
   final String? id;
@@ -14,7 +14,9 @@ class HealthWorkerModel extends Equatable {
   final String? phoneNumber;
   final String? photoURL;
   final String? profession;
+  // ignore: non_constant_identifier_names
   final DateTime? date_of_birth;
+  // ignore: non_constant_identifier_names
   final String? place_of_date;
   final String? bookingFee;
 
@@ -30,7 +32,9 @@ class HealthWorkerModel extends Equatable {
     this.phoneNumber,
     this.photoURL,
     this.profession,
+    // ignore: non_constant_identifier_names
     this.date_of_birth,
+    // ignore: non_constant_identifier_names
     this.place_of_date,
     this.bookingFee,
   });

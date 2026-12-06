@@ -74,7 +74,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     });
   }
 
-  void _onProfileGetEvent(
+  Future<void> _onProfileGetEvent(
     ProfileGetEvent event,
     Emitter<ProfileState> emit,
   ) async {
@@ -89,7 +89,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     }
   }
 
-  void _onProfileUpdateEvent(
+  Future<void> _onProfileUpdateEvent(
     ProfileUpdateEvent event,
     Emitter<ProfileState> emit,
   ) async {
@@ -121,7 +121,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     }
   }
 
-  void _onProfileUpdateAvatarEvent(
+  Future<void> _onProfileUpdateAvatarEvent(
     ProfileUpdateAvatarEvent event,
     Emitter<ProfileState> emit,
   ) async {
@@ -136,7 +136,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     }
   }
 
-  void _onVerifyEmailEvent(
+  Future<void> _onVerifyEmailEvent(
     VerifyEmailEvent event,
     Emitter<ProfileState> emit,
   ) async {

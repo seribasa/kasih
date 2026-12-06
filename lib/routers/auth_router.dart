@@ -1,3 +1,4 @@
+import 'package:go_router/go_router.dart';
 import 'package:kasih/features/authentication/presentation/screens/auth/login_email_screen.dart';
 import 'package:kasih/features/authentication/presentation/screens/auth/login_phone_screen.dart';
 import 'package:kasih/features/authentication/presentation/screens/auth/login_screen.dart';
@@ -5,7 +6,6 @@ import 'package:kasih/features/authentication/presentation/screens/auth/otp_scre
 import 'package:kasih/features/authentication/presentation/screens/auth/register_screen.dart';
 import 'package:kasih/features/authentication/presentation/screens/auth/reset_email_password.dart';
 import 'package:kasih/routers/route_paths/auth_route_paths.dart';
-import 'package:go_router/go_router.dart';
 
 class AuthRouter {
   static List<RouteBase> routes = [

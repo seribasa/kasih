@@ -4,8 +4,10 @@ import 'package:flutter_svg/svg.dart';
 import '../../../../core/utils/constant.dart';
 
 class PesanPage extends StatefulWidget {
+  const PesanPage({super.key});
+
   @override
-  _PesanPageState createState() => _PesanPageState();
+  State<PesanPage> createState() => _PesanPageState();
 }
 
 class _PesanPageState extends State<PesanPage> {
@@ -22,7 +24,7 @@ class _PesanPageState extends State<PesanPage> {
         ),
       ),
       body: SizedBox.expand(
-        child: Container(
+        child: ColoredBox(
           color: Colors.black,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),

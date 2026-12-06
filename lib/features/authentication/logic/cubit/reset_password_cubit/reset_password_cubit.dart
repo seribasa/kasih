@@ -1,9 +1,10 @@
 import 'package:bloc/bloc.dart';
-import 'package:injectable/injectable.dart';
-import '../../../data/models/email.dart';
-import '../../../data/repositories/auth_repository.dart';
 import 'package:equatable/equatable.dart';
 import 'package:formz/formz.dart';
+import 'package:injectable/injectable.dart';
+
+import '../../../data/models/email.dart';
+import '../../../data/repositories/auth_repository.dart';
 
 part 'reset_password_state.dart';
 

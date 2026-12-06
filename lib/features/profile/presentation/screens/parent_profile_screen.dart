@@ -1,21 +1,21 @@
-import 'package:kasih/core/extension.dart';
-import 'package:kasih/core/loading.dart';
-import 'package:kasih/core/utils/list_constant.dart';
-import 'package:kasih/core/widgets/error.dart';
-import 'package:kasih/core/widgets/picker.dart';
-import 'package:kasih/core/widgets/spacer.dart';
-import 'package:kasih/core/widgets/text.dart';
-import 'package:kasih/core/widgets/top_app_bar.dart';
-import 'package:kasih/features/authentication/logic/bloc/authentication_bloc/authentication_bloc.dart';
-import 'package:kasih/injection.dart';
-import 'package:kasih/core/widgets/button_custom.dart';
-import 'package:kasih/core/widgets/image_picker.dart';
-import 'package:kasih/core/widgets/snackbar_custom.dart';
-import 'package:kasih/core/widgets/text_form_custom.dart';
-import 'package:kasih/core/utils/dismiss_keyboard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
+import 'package:kasih/core/extension.dart';
+import 'package:kasih/core/loading.dart';
+import 'package:kasih/core/utils/dismiss_keyboard.dart';
+import 'package:kasih/core/utils/list_constant.dart';
+import 'package:kasih/core/widgets/button_custom.dart';
+import 'package:kasih/core/widgets/error.dart';
+import 'package:kasih/core/widgets/image_picker.dart';
+import 'package:kasih/core/widgets/picker.dart';
+import 'package:kasih/core/widgets/snackbar_custom.dart';
+import 'package:kasih/core/widgets/spacer.dart';
+import 'package:kasih/core/widgets/text.dart';
+import 'package:kasih/core/widgets/text_form_custom.dart';
+import 'package:kasih/core/widgets/top_app_bar.dart';
+import 'package:kasih/features/authentication/logic/bloc/authentication_bloc/authentication_bloc.dart';
+import 'package:kasih/injection.dart';
 
 import '../../../../core/pair.dart';
 import '../../../../core/utils/constant.dart';
@@ -24,7 +24,7 @@ import '../../../../core/widgets/profile_picture.dart';
 import '../../logic/blocs/parentBloc/profile_bloc.dart';
 
 class ParentProfileScreen extends StatelessWidget {
-  const ParentProfileScreen({Key? key}) : super(key: key);
+  const ParentProfileScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -207,7 +207,7 @@ class ParentProfileScreen extends StatelessWidget {
 }
 
 class _SaveButton extends StatelessWidget {
-  const _SaveButton({Key? key}) : super(key: key);
+  const _SaveButton();
 
   @override
   Widget build(BuildContext context) {
@@ -229,18 +229,18 @@ class _SaveButton extends StatelessWidget {
 class _PhotoProfile extends StatelessWidget {
   final String? url;
 
-  const _PhotoProfile({Key? key, required this.url}) : super(key: key);
+  const _PhotoProfile({required this.url});
 
   @override
   Widget build(BuildContext context) {
-    final _currentUser =
+    final currentUser =
         (context.read<AuthenticationBloc>().state is Authenticated)
             ? (context.read<AuthenticationBloc>().state as Authenticated).user
             : null;
     final bloc = context.read<ProfileBloc>();
-    final url = _currentUser?.avatarURL ?? this.url;
+    final url = currentUser?.avatarURL ?? this.url;
     final isVerified =
-        _currentUser?.email != null && _currentUser?.verified == true;
+        currentUser?.email != null && currentUser?.verified == true;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 5),
       child: Column(

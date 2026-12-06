@@ -1,5 +1,5 @@
-import 'package:kasih/core/utils/datetime_extension.dart';
 import 'package:equatable/equatable.dart';
+import 'package:kasih/core/utils/datetime_extension.dart';
 
 class ChildModel extends Equatable {
   final String? id;
@@ -13,9 +13,9 @@ class ChildModel extends Equatable {
   final String? photoURL;
 
   String get umurAnak {
-    if (this.tanggalLahir.isNull) return 'Umur belum diisi';
+    if (tanggalLahir.isNull) return 'Umur belum diisi';
 
-    final diff = DateTime.now().difference(this.tanggalLahir.orNow);
+    final diff = DateTime.now().difference(tanggalLahir.orNow);
     final years = diff.inDays / 365;
     final months = (diff.inDays % 365) / 30;
     return '${years.floor()} tahun, ${months.floor()} bulan';

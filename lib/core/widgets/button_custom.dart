@@ -5,11 +5,11 @@ class ButtonCustom extends StatelessWidget {
   final Function? onPressed;
   final bool loading;
   const ButtonCustom({
-    Key? key,
+    super.key,
     required this.child,
     required this.onPressed,
     this.loading = false,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

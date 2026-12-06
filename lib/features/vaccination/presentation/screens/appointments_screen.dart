@@ -1,19 +1,19 @@
-import 'package:kasih/features/authentication/logic/bloc/authentication_bloc/authentication_bloc.dart';
-import 'package:kasih/features/vaccination/data/models/appointment_model.dart';
-import 'package:kasih/injection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:kasih/features/authentication/logic/bloc/authentication_bloc/authentication_bloc.dart';
+import 'package:kasih/features/vaccination/data/models/appointment_model.dart';
+import 'package:kasih/injection.dart';
 
 import '../../../../routers/route_paths/vaccination_route_paths.dart';
 import '../../logic/blocs/appointmentBloc/appointment_bloc.dart';
 
 class AppointmentsScreen extends StatelessWidget {
-  final page;
+  final dynamic page;
 
-  const AppointmentsScreen({Key? key, this.page}) : super(key: key);
+  const AppointmentsScreen({super.key, this.page});
 
   @override
   Widget build(BuildContext context) {

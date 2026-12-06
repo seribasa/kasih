@@ -1,14 +1,13 @@
 import 'dart:io';
 
-import 'package:mock_supabase_http_client/mock_supabase_http_client.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:kasih/features/authentication/data/repositories/auth_repository.dart';
-import 'package:supabase_flutter/supabase_flutter.dart' as supabase;
-import 'package:flutter_test/flutter_test.dart' as flutter_test;
-import 'package:url_launcher_platform_interface/url_launcher_platform_interface.dart';
+import 'package:mock_supabase_http_client/mock_supabase_http_client.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' as supabase;
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:url_launcher_platform_interface/url_launcher_platform_interface.dart';
 
 import '../../../../mocks/url_launcher.mock.dart';
 
@@ -25,7 +24,7 @@ class MockGoTrueClient extends Mock implements supabase.GoTrueClient {}
 class MockUser extends Mock implements supabase.User {}
 
 void main() {
-  flutter_test.TestWidgetsFlutterBinding.ensureInitialized();
+  TestWidgetsFlutterBinding.ensureInitialized();
   late SharedPreferences sharedPreferences;
   late AuthRepository authRepository;
   late SupabaseClient mockSupabase;
