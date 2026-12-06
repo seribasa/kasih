@@ -211,15 +211,15 @@ void main() {
     );
   });
 
-  group("verIdChanged", () {
+  group("otpPhoneChanged", () {
     blocTest<LoginPhoneCubit, LoginPhoneState>(
-      'verIdChanged: verId valid',
+      'otpPhoneChanged: otpPhone valid',
       build: () => LoginPhoneCubit(authRepository),
-      act: (cubit) => cubit.verIdChanged("123456"),
+      act: (cubit) => cubit.otpPhoneChanged("123456"),
       expect:
           () => [
             LoginPhoneState(
-              verId: "123456",
+              otpPhone: "123456",
               status: FormzSubmissionStatus.initial,
             ),
           ],
@@ -243,7 +243,7 @@ void main() {
     );
 
     blocTest<LoginPhoneCubit, LoginPhoneState>(
-      'emits inProgress then success with verId when valid',
+      'emits inProgress then success with otpPhone when valid',
       build: () {
         when(
           authRepository.signInWithPhone(phone: '+62$phone'),
@@ -267,13 +267,29 @@ void main() {
               phone: Phone.dirty(phone),
               countryCode: CountryCode.dirty(countryCode),
               status: FormzSubmissionStatus.success,
-              verId: '+62$phone',
+              otpPhone: '+62$phone',
             ),
           ],
       verify: (_) {
         verify(
           authRepository.signInWithPhone(phone: '+62$phone'),
         ).called(1);
+      },
+    );
+
+    blocTest<LoginPhoneCubit, LoginPhoneState>(
+      'ignores sendOtp when already inProgress',
+      build: () => LoginPhoneCubit(authRepository),
+      seed:
+          () => LoginPhoneState(
+            phone: Phone.dirty(phone),
+            countryCode: CountryCode.dirty(countryCode),
+            status: FormzSubmissionStatus.inProgress,
+          ),
+      act: (cubit) => cubit.sendOtp(),
+      expect: () => <LoginPhoneState>[],
+      verify: (_) {
+        verifyZeroInteractions(authRepository);
       },
     );
   });
@@ -295,7 +311,7 @@ void main() {
     );
 
     blocTest<LoginPhoneCubit, LoginPhoneState>(
-      'uses state.verId over recomputing formatted phone',
+      'uses state.otpPhone over recomputing formatted phone',
       build: () {
         when(
           authRepository.verifyPhoneOtp(
@@ -310,7 +326,7 @@ void main() {
             phone: Phone.dirty(phone),
             countryCode: CountryCode.dirty(countryCode),
             otpCode: OTP.dirty(otp),
-            verId: '+629999999999',
+            otpPhone: '+629999999999',
           ),
       act: (cubit) => cubit.verifyOtp(),
       expect:
@@ -319,14 +335,14 @@ void main() {
               phone: Phone.dirty(phone),
               countryCode: CountryCode.dirty(countryCode),
               otpCode: OTP.dirty(otp),
-              verId: '+629999999999',
+              otpPhone: '+629999999999',
               status: FormzSubmissionStatus.inProgress,
             ),
             LoginPhoneState(
               phone: Phone.dirty(phone),
               countryCode: CountryCode.dirty(countryCode),
               otpCode: OTP.dirty(otp),
-              verId: '+629999999999',
+              otpPhone: '+629999999999',
               status: FormzSubmissionStatus.success,
             ),
           ],
@@ -336,11 +352,54 @@ void main() {
         ).called(1);
       },
     );
+
+    blocTest<LoginPhoneCubit, LoginPhoneState>(
+      'emits failure when otpPhone is missing',
+      build: () => LoginPhoneCubit(authRepository),
+      seed:
+          () => LoginPhoneState(
+            phone: Phone.dirty(phone),
+            countryCode: CountryCode.dirty(countryCode),
+            otpCode: OTP.dirty(otp),
+          ),
+      act: (cubit) => cubit.verifyOtp(),
+      expect:
+          () => [
+            LoginPhoneState(
+              phone: Phone.dirty(phone),
+              countryCode: CountryCode.dirty(countryCode),
+              otpCode: OTP.dirty(otp),
+              status: FormzSubmissionStatus.failure,
+              errorMessage: 'Sesi OTP tidak valid',
+            ),
+          ],
+      verify: (_) {
+        verifyZeroInteractions(authRepository);
+      },
+    );
+
+    blocTest<LoginPhoneCubit, LoginPhoneState>(
+      'ignores verifyOtp when already inProgress',
+      build: () => LoginPhoneCubit(authRepository),
+      seed:
+          () => LoginPhoneState(
+            phone: Phone.dirty(phone),
+            countryCode: CountryCode.dirty(countryCode),
+            otpCode: OTP.dirty(otp),
+            otpPhone: '+629999999999',
+            status: FormzSubmissionStatus.inProgress,
+          ),
+      act: (cubit) => cubit.verifyOtp(),
+      expect: () => <LoginPhoneState>[],
+      verify: (_) {
+        verifyZeroInteractions(authRepository);
+      },
+    );
   });
 
   group("resendOtp", () {
     blocTest<LoginPhoneCubit, LoginPhoneState>(
-      'uses state.verId to resend OTP',
+      'uses state.otpPhone to resend OTP',
       build: () {
         when(
           authRepository.resendPhoneOtp(phone: '+628888888888'),
@@ -351,13 +410,36 @@ void main() {
           () => LoginPhoneState(
             phone: Phone.dirty(phone),
             countryCode: CountryCode.dirty(countryCode),
-            verId: '+628888888888',
+            otpPhone: '+628888888888',
           ),
       act: (cubit) => cubit.resendOtp(),
       verify: (_) {
         verify(
           authRepository.resendPhoneOtp(phone: '+628888888888'),
         ).called(1);
+      },
+    );
+
+    blocTest<LoginPhoneCubit, LoginPhoneState>(
+      'emits failure when otpPhone is missing on resendOtp',
+      build: () => LoginPhoneCubit(authRepository),
+      seed:
+          () => LoginPhoneState(
+            phone: Phone.dirty(phone),
+            countryCode: CountryCode.dirty(countryCode),
+          ),
+      act: (cubit) => cubit.resendOtp(),
+      expect:
+          () => [
+            LoginPhoneState(
+              phone: Phone.dirty(phone),
+              countryCode: CountryCode.dirty(countryCode),
+              status: FormzSubmissionStatus.failure,
+              errorMessage: 'Sesi OTP tidak valid',
+            ),
+          ],
+      verify: (_) {
+        verifyZeroInteractions(authRepository);
       },
     );
   });

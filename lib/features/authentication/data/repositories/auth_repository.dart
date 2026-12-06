@@ -63,9 +63,17 @@ class AuthRepository {
 
   Future<void> insertUserToDatabase({required UserProfile user}) async {
     try {
-      await supabaseClient.auth.updateUser(UserAttributes(email: user.email));
+      if (supabaseClient.auth.currentUser == null) {
+        throw Exception('User not authenticated');
+      }
+      if (user.email != null && user.email!.isNotEmpty) {
+        await supabaseClient.auth.updateUser(UserAttributes(email: user.email));
+      }
+      final userId = supabaseClient.auth.currentUser?.id;
+      if (userId == null) {
+        throw Exception('User not authenticated');
+      }
       final userResult = user.toSeribaseMap();
-      final userId = supabaseClient.auth.currentUser!.id;
       return await supabaseClient
           .from(_tableName)
           .update(userResult)
@@ -128,13 +136,14 @@ class AuthRepository {
 
   Future<void> updateUserAvatar(String url) async {
     try {
-      if (supabaseClient.auth.currentUser == null) {
+      final userId = supabaseClient.auth.currentUser?.id;
+      if (userId == null) {
         throw Exception('User not found');
       }
       await supabaseClient
           .from(_tableName)
           .update({'avatar_url': url})
-          .eq('user_id', supabaseClient.auth.currentUser!.id);
+          .eq('user_id', userId);
     } catch (e) {
       log(e.toString());
       rethrow;

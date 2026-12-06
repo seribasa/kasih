@@ -27,6 +27,10 @@ class _OTPFormState extends State<OTPForm> {
   void startTimer() {
     _timer?.cancel();
     _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (!mounted) {
+        _timer?.cancel();
+        return;
+      }
       if (seconds > 0) {
         setState(() {
           seconds--;
